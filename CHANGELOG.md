@@ -2,10 +2,13 @@
 
 ---
 
-## v3z — 2026-11-12
+## v3z1 — 2026-12-05
 
 ### Changed
-- **Single Android tab** — the separate "Mobile Apps" tab is gone; every Android app now sits under the "Android" tab (the "All" tab is unchanged).
+- **King Estate is live** — its card now has a Google Play button.
+- **Closed Testing badge** — Android apps still in Play closed testing show a "Closed Testing" badge instead of "Soon".
+- **Card order** — Google Play apps first (King Calc, RecruitLens, KingEstate), then Bookmark Tab Manager, then the remaining apps.
 
 ### New
-- **Google Play button on King Calc** — its card now links to the Play Store listing.
+- **King Player** card added.
+- **Index button** on every app card whose folder has an index page.

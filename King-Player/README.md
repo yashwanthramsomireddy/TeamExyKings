@@ -6,7 +6,7 @@ Free forever · No ads · No subscription · No login · No tracking
 
 - **Package:** `com.teamexykings.kingplayer`
 - **Repo:** `king-player` (private)
-- **Current version:** 3.0.0 (versionCode 38)
+- **Current version:** 3.0.1 (versionCode 39)
 
 ---
 

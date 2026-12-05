@@ -12,13 +12,17 @@ Part of the King Ecosystem by **TeamExyKings**.
 - **Installed tab** — every app on the device with icon, version, size and last-updated date.
 - **Archived tab** — everything already saved in your backup folder, with the same detail.
 - **Multi-select backup** — tick as many apps as you like, tap BACKUP, watch live progress.
-- **Split APK support** — apps delivered as App Bundles are archived complete as one `.apks` file.
-- **Restore** — reinstall any archived package through Android's own installer.
+- **One tappable file per app** — every backup is a single `.apk`. Split archiving is available
+  as an opt-in setting, which produces `.apks` files that cannot be installed by tapping.
 - **Share** — send an APK to another device or app through the system share sheet.
-- **Uninstall** — remove selected apps from the Installed tab (Android confirms each one).
+- **Open backup folder** — jumps your files app to the backup folder, which is how you put an
+  app back: tap the APK and Android's own installer handles it.
 - **Search and sort** — by name, size or date, on both tabs.
 - **Pitch black AMOLED theme** by default, plus Dark and Light.
-- **No internet permission at all.** Nothing is collected, nothing is sent.
+- **Update notice** — a one-time popup on Home and a card on About when a newer version is on
+  Google Play, via the Play in-app update library (no network call of the app's own).
+- **Exit confirmation** — back clears a search or selection first, then asks before closing.
+- **No `INTERNET` permission.** Nothing is collected, nothing is sent.
 
 ## The one real limit
 
@@ -38,10 +42,11 @@ included, so a restored app starts out empty. That is an Android restriction, no
 | Navigation | Navigation Compose |
 | Preferences | AndroidX DataStore |
 | Storage | Storage Access Framework (`DocumentsContract`) |
-| Install / query | `PackageManager`, `PackageInstaller` |
+| Package query | `PackageManager` |
+| Update check | `com.google.android.play:app-update-ktx` |
 | Splash | AndroidX SplashScreen API |
 | Build | AGP 8.9.1, Gradle 8.11.1, JDK 17 |
-| SDK | compileSdk 35, targetSdk 35, minSdk 26 |
+| SDK | compileSdk 36, targetSdk 36, minSdk 26 |
 
 ---
 
@@ -63,7 +68,7 @@ included, so a restored app starts out empty. That is an Android restriction, no
 │     │  │  ├─ BackupRepository.kt SAF backup, archive listing, index file
 │     │  │  ├─ SettingsStore.kt    DataStore-backed settings
 │     │  │  └─ model/Models.kt
-│     │  ├─ install/ApkInstaller.kt install + PackageInstaller status receiver
+│     │  ├─ update/UpdateChecker.kt Play in-app update query
 │     │  ├─ ui/
 │     │  │  ├─ AppNav.kt
 │     │  │  ├─ about/AboutScreen.kt
@@ -119,18 +124,27 @@ gradlew bundleRelease
 
 ## Google Play notes
 
-Two permissions need the sensitive-permission declaration in Play Console. Both map to the
-**"Backup and restore"** permitted use, which is exactly what this app does:
+One permission needs the sensitive-permission declaration in Play Console, under the
+**"Backup and restore"** permitted use:
 
 | Permission | Why it is needed |
 |---|---|
 | `QUERY_ALL_PACKAGES` | Listing the apps you can back up is the app's core function. |
-| `REQUEST_INSTALL_PACKAGES` | Needed to reinstall an archived APK from the Archived tab. |
 
-Expect the review to look closely at both. The store listing and in-app FAQ both state the
-root limitation plainly, which is the kind of thing reviewers check for.
+### Do not add an installer back
 
-No other permissions are requested — no internet, no storage, no location.
+v1.x held `REQUEST_INSTALL_PACKAGES` and used a `PackageInstaller` session to reinstall archived
+APKs. Google Play Protect flagged the app as harmful on a real device because of it. Google's
+hostile-downloader criteria cover code that "contains code that could download and install apps",
+and a backup tool that enumerates every package, reads APKs out of `/data/app` and installs them
+is the exact behavioural fingerprint of a malware dropper.
+
+v2.0.0 removed the installer, the permission and the uninstall action. Restoring is the user's own
+job through their files app. **Do not reintroduce any of it** — the app gets flagged again.
+
+No other permissions are requested — no storage, no location, and the app declares no `INTERNET`
+permission. After adding the Play update library, confirm that in Android Studio's **Merged
+Manifest** tab before each upload.
 
 ---
 

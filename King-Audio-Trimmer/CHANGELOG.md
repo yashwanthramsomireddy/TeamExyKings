@@ -1,16 +1,9 @@
 # Changelog
 
-## 1.1.0 (versionCode 3) — 11 Nov 2026
+## 1.6.0 (versionCode 8) — 4 Dec 2026
 
-- New Home screen: branded header with About (i), FAQ (?) and Settings icons, animated hero card, tool tiles (Merge tracks, Ringtone maker, Video to audio, Convert format) and richer recent files
-- MP3 and other long files open far faster: the editor opens immediately and the waveform draws progressively (decoder loop and PCM copy optimised, waveform cached for next time, exact length corrected for VBR MP3s)
-- New Merge tracks screen: add many files, reorder, trim each, gap or crossfade, mixed formats, save as one file
-- Editor: Remove selection mode, undo/redo, exact time entry, cursor with Start here / End here, zoom buttons, loop, edge previews, quick 15/30/60 s select, Trim silence, file info
-- Effects: volume ±24 dB, normalize, speed 0.5–2×, reverse (plus the existing fades)
-- More output formats: Original (lossless cut for MP3, M4A/AAC and Opus), M4A, AAC (.aac), Opus (OGG), FLAC, WAV — with bitrate, sample rate and mono/stereo choices; FLAC/Opus shown only when the phone can encode them
-- Save to Music, Ringtones, Notifications or Alarms; title/artist/album tags; Share after saving; cancel button during export
-- Video to audio: pick a video and edit or save its sound
-- Exactly 8 accent colours; Black is hidden on dark themes and White on the light theme; default theme Pitch Black with White accent
-- Settings now has About and FAQ entries as well
-- About: Visit Website opens teamexykings.in; policies and Share use teamexykings.in/King-Audio-Trimmer/; Credits updated
-- FAQ rewritten for the new features
+- New: save as MP3 (96–320 kbps) in the editor, video to audio, Merge and ringtone/notification/alarm saves, using a bundled LAME encoder (LGPL)
+- Fixed: video to audio with an .mp4 failed with "The selected range contains no audio" when the start was 0 s (lossless cut no longer seeks when it is already at the first sample; if a cut still copies nothing, the app re-encodes automatically)
+- Updated androidx.fragment to 1.8.9 (Google Play flagged 1.1.0 as outdated)
+- Native libraries are 16 KB page aligned and release builds include native debug symbols
+- FAQ and Credits updated for MP3 / LAME

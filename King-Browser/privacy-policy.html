@@ -11,54 +11,105 @@
   .updated { color:#a0a0a0; font-size:0.9rem; margin-bottom: 32px; }
   h2 { margin-top: 36px; font-size: 1.2rem; }
   p, li { color:#d0d0d0; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
   a { color:#00e5ff; }
+  .notice { background:#121212; border:1px solid #2a2a2a; border-radius:12px; padding:16px 20px; margin: 20px 0; }
+  .notice p { color:#e8e8e8; margin:0; }
+  strong { color:#fff; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid #2a2a2a; color:#d0d0d0; }
+  th { color:#fff; }
+  code { background:#121212; padding:1px 6px; border-radius:6px; color:#e8e8e8; }
 </style>
 </head>
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="updated">King Browser · Last updated: 9 November 2026</p>
+  <p class="updated">King Browser · Last updated: 5 December 2026</p>
 
-  <p>King Browser is developed by Yashwanth Ram Somireddy under the TeamExyKings brand. This policy explains what King Browser does and does not do with your data.</p>
+  <p>King Browser is developed by Yashwanth Ram Somireddy (Chennai, Tamil Nadu, India) under the TeamExyKings brand. This policy explains what King Browser does with your information, in plain language. For anything below, "we" means the developer.</p>
 
-  <h2>What King Browser does not do</h2>
+  <div class="notice">
+    <p><strong>King Browser is built for users aged 18 and over.</strong> We don't knowingly collect data from children, and the app has no features directed at children. If you believe a child has used the app, contact us and we'll help.</p>
+  </div>
+
+  <h2>The short version</h2>
   <ul>
-    <li>No account or sign-in is required to use the app.</li>
-    <li>No analytics or usage tracking is built into the app.</li>
-    <li>No advertising, and no data is sold or shared with advertisers.</li>
-    <li>No data about the pages you visit is sent to TeamExyKings or any third party by the app itself.</li>
+    <li>No account is needed. King Browser has no ads and no analytics or tracking of its own, and we don't receive your browsing history, bookmarks or settings.</li>
+    <li>Your bookmarks, history, downloads list and settings live on your device only.</li>
+    <li>Google sign-in and Drive backup are optional, and only happen when you tap them.</li>
+    <li>The bundled BTM extension makes a few network requests of its own. They are listed honestly under "BTM extension" below.</li>
   </ul>
 
-  <h2>Internet permission</h2>
-  <p>King Browser requests the Internet permission because it is a web browser — loading any page you navigate to requires network access. This permission is used only to load the pages you choose to visit, fetch your chosen search engine's results, and (for the BTM extension) its own normal operation. No other permission is requested by the app.</p>
+  <h2>Information we collect</h2>
+  <p>King Browser does not collect personal information and has no server of its own that receives your data. We never receive the pages you visit, your searches, your bookmarks or your settings. As with any app on Google Play, Google may give us aggregated, anonymous statistics and crash reports through the Play Console; these do not identify you.</p>
 
   <h2>What's stored on your device</h2>
-  <p>Your bookmarks, browsing history, downloaded-file list, and app settings (theme, font, accent colour, default search engine) are stored locally on your device only. None of this is uploaded anywhere by King Browser automatically. A local Backup you create is saved only to the location you choose on your own device or cloud storage.</p>
-
-  <h2>Optional Google Drive backup</h2>
-  <p>King Browser works fully without ever signing in. If you choose to, Settings has an optional "Sign in with Google" / "Backup to Drive" feature. If you use it:</p>
+  <p>The following is stored locally on your device only, and is removed when you delete it in the app or uninstall King Browser:</p>
   <ul>
-    <li>You sign in with your Google account using Google's own sign-in flow. King Browser never sees or stores your Google password.</li>
-    <li>King Browser requests access only to a private, app-specific storage area of your Google Drive (the "appDataFolder" scope) — not your regular Drive files, and not visible to you or any other app in your normal Drive file list.</li>
-    <li>Tapping "Backup to Drive" uploads the same bookmarks/settings data as the local Backup feature to that private area. Tapping "Restore from Drive" downloads it back.</li>
-    <li>This only happens when you tap those buttons — nothing is backed up automatically or in the background.</li>
-    <li>You can sign out at any time from Settings, and can revoke King Browser's Drive access at any time from your Google Account's security settings.</li>
+    <li>Bookmarks (title, address, folder, date saved), browsing history, the list of files you downloaded, and app settings (theme, font, accent colour, search engine, address bar position, quick-toggle choice, tracking-protection and HTTPS-only choices, optional custom home page).</li>
+    <li>Cookies, cached files and site data saved by the websites you visit, kept by the browser engine like any browser.</li>
   </ul>
+  <p>You can clear history, cookies and site data, and cached files at any time in <strong>Settings → Clear browsing data</strong>. A backup you create (King_bookmarks.html) is saved only to the place you choose.</p>
+
+  <h2>Permissions</h2>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td>Internet, network state</td><td>To load the pages you visit and to know whether you are online.</td></tr>
+    <tr><td>Camera, microphone, audio settings</td><td>Only when a website you are visiting asks to use them (for example a video call or voice input). King Browser shows an Allow/Block prompt and Android asks as well. King Browser itself never records or stores camera or microphone data.</td></tr>
+    <tr><td>Location (precise and approximate)</td><td>Only when a website asks for it (for example "near me" in a map) and you allow it. Your location goes to that website, not to us. Your Allow/Block answer for a site is remembered on your device (not in private tabs) until you clear it in Settings → Clear browsing data → Site permissions.</td></tr>
+  </table>
+  <p>You can change these at any time in Android Settings → Apps → King Browser → Permissions. King Browser does not request access to your contacts, messages, photos or files; downloads are saved to your Downloads folder.</p>
+
+  <h2>What the browser engine and the sites you visit receive</h2>
+  <p>When you load a page, the website, its servers and its advertisers or analytics providers receive the information any website receives, such as your IP address and browser details. Your search engine (Google by default, or the one you pick) receives what you search. Your network provider, school or employer may also see which sites you connect to. King Browser uses Mozilla's GeckoView engine, which may also download security data in the background, such as lists used for phishing, malware and tracker protection, from services run by Mozilla or Google. These requests are made by the engine; we don't operate those services and don't receive anything from them. See Mozilla's and Google's own privacy policies for details.</p>
+
+  <h2>Tracking protection and HTTPS-only mode</h2>
+  <p>Settings lets you set Tracking protection to Off, Standard (default) or Strict, which uses the engine's Enhanced Tracking Protection to block known trackers. HTTPS-only mode upgrades pages to a secure connection and warns before opening a page that has none. These reduce what third parties can learn about you but cannot make browsing anonymous.</p>
 
   <h2>Private tabs</h2>
-  <p>Pages visited in a private tab are not added to your browsing history.</p>
+  <p>In a private tab, pages are not added to your history, cookies and site data are not kept after the tab session ends, files downloaded in that tab are deleted when you close it, and screenshots and the recent-apps preview are blocked. Bookmarks you save while in a private tab are kept. Private tabs do not hide your activity from the websites you visit, your network provider or your employer.</p>
 
-  <h2>Extensions</h2>
-  <p>King Browser bundles the Bookmark Tab Manager (BTM) extension, enabled by default. BTM operates within the pages you browse to provide its bookmark/tab-management features; it does not add any additional data collection beyond what's described in this policy.</p>
+  <h2>Optional Google sign-in and Drive backup</h2>
+  <p>King Browser works fully without signing in. If you choose "Sign in with Google" in Settings:</p>
+  <ul>
+    <li>You sign in with Google's own flow. King Browser never sees or stores your Google password. It reads your Google account email address to show you which account is connected, and to ask Google for Drive access for that account. The email address stays on your device and is not sent to us.</li>
+    <li>King Browser asks for the Drive <code>drive.file</code> permission. This lets it see and manage <strong>only files and folders it creates itself</strong>: a folder named <code>king_browser</code> containing <code>King_bookmarks.html</code>. It cannot see or open anything else in your Drive.</li>
+    <li>"Backup to Drive" uploads your bookmarks (titles, addresses, folders and dates) in that file. Your browsing history, settings, passwords and cookies are never uploaded. "Restore from Drive" downloads the file and adds any missing bookmarks. Nothing runs automatically.</li>
+    <li>The backup stays in your Drive until you delete it, using <strong>Settings → Cloud Backup → Delete cloud backup</strong> or by deleting the folder in Drive. You can sign out at any time, and you can remove King Browser's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    <li>We do not receive, store or share this data. It goes directly between your device and your Google Drive.</li>
+  </ul>
+  <p>King Browser's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Information from Google APIs is used only to provide the backup and restore feature you asked for. It is not used for advertising, not sold, and not shared with other parties, and no person at TeamExyKings reads it.</p>
+
+  <h2>BTM extension</h2>
+  <p>King Browser bundles the Bookmark Tab Manager (BTM) extension, also made by us, and turns it on by default. BTM provides your new-tab page and bookmark tools and stores its own data on your device. Depending on which BTM features you use, BTM makes these network requests:</p>
+  <ul>
+    <li><strong>Install/update notice:</strong> when BTM is installed or updated, it sends our server a small message containing only the event type (install or update), the browser type and the BTM version. It contains no account, device identifier or browsing information, though our server will see the connection's IP address as any server does.</li>
+    <li><strong>Site icons:</strong> to show icons for your bookmarks, BTM asks Google's favicon service for the icon of each site's domain name, so Google sees those domain names.</li>
+    <li><strong>Weather and location widget (if you use it):</strong> BTM may ask for your location, which you can allow or block. If allowed, the coordinates are sent to Open-Meteo (weather) and OpenStreetMap Nominatim (place name).</li>
+    <li><strong>Other optional features:</strong> background photos (Unsplash), currency rates (Frankfurter), announcements and suggestions from our server, and AI features that use a key you supply yourself. Each only runs if you use that feature.</li>
+    <li><strong>BTM Pro (optional paid features):</strong> if you activate a licence, BTM sends your licence key and a device identifier derived from your device and browser settings to our licence server to check the licence. This is used only to verify the licence and the device limit.</li>
+  </ul>
+  <p>The third-party services above have their own privacy policies. BTM's own privacy policy is on <a href="https://teamexykings.in">teamexykings.in</a>.</p>
+
+  <h2>Update checks</h2>
+  <p>King Browser uses Google's Play In-App Updates library to check whether a newer version is on Google Play. This only works for copies installed from Google Play and is handled by Google Play.</p>
 
   <h2>Third-party websites</h2>
-  <p>Like any browser, King Browser lets you visit third-party websites. Those sites have their own privacy practices, which this policy does not cover.</p>
+  <p>Like any browser, King Browser lets you visit third-party websites. Those sites have their own privacy practices, which this policy does not cover, and you are responsible for the sites you choose to visit. See the <a href="terms-of-service.html">Terms of Use</a>.</p>
+
+  <h2>How long we keep data, and your choices</h2>
+  <p>We don't hold your data, so there is nothing on our side to keep or delete. On your device, you control everything: delete bookmarks, history and downloads in the app, use Clear browsing data, or uninstall the app to remove all local data. Cloud backup data stays in your Google Drive until you delete it (see above). Depending on where you live (for example the EU/UK GDPR or India's Digital Personal Data Protection Act), you may have rights to access, correct or delete personal data held about you. If you think we hold anything about you, write to us and we'll respond.</p>
+
+  <h2>Security</h2>
+  <p>Your data stays inside Android's app sandbox on your device. Web traffic uses HTTPS wherever the site supports it, and the optional Drive backup uses Google's secure sign-in and encrypted connections. No method of storage or transmission is perfectly secure, and we cannot guarantee absolute security.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If this policy changes, the updated version will be posted on this page with a new "Last updated" date.</p>
+  <p>If this policy changes, the updated version is posted here with a new "Last updated" date. If a change is significant, we'll also mention it in the app's release notes.</p>
 
   <h2>Contact</h2>
-  <p>Questions about this policy can be sent to <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>.</p>
+  <p>Questions or requests about this policy: <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>. Developer: Yashwanth Ram Somireddy, TeamExyKings, Chennai, India.</p>
 </main>
 </body>
 </html>

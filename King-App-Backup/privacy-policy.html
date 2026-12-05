@@ -30,12 +30,12 @@
 <div class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="meta">King App Backup · TeamExyKings · Last updated 12 November 2026</p>
+  <p class="meta">King App Backup · TeamExyKings · Last updated 20 November 2026</p>
 
   <div class="box">
     <p style="margin:0"><strong>In short:</strong> King App Backup collects nothing, sends nothing and
-    stores nothing about you. It has no internet permission, no account and no analytics. Every file it
-    writes stays in the folder you chose, on your own device.</p>
+    stores nothing about you. It has no account and no analytics, and it makes no network requests of
+    its own. Every file it writes stays in the folder you chose, on your own device.</p>
   </div>
 
   <h2>1. Who this policy is from</h2>
@@ -66,12 +66,22 @@
     <li><strong>Query all packages</strong> — listing the apps you can back up is the entire purpose of
       the app, so it needs to see which apps are installed. Under Google Play's policy this is declared
       for the permitted "backup and restore" use.</li>
-    <li><strong>Request install packages</strong> — needed so you can reinstall an archived APK from the
-      Archived tab. Android still shows its own confirmation every time, and you can withdraw this
-      permission in system settings at any time.</li>
   </ul>
-  <p>The app does <strong>not</strong> request internet access, location, contacts, camera, microphone or
-  broad storage access.</p>
+  <p>The app does <strong>not</strong> request location, contacts, camera, microphone or broad storage
+  access. It also does not hold the install-packages permission and contains no code that installs or
+  removes any app: putting an app back is a file you tap in your own files app, handled by Android's
+  installer.</p>
+
+  <h2>4a. Checking for updates</h2>
+  <p>When you open the app, it asks the Google Play Store app already installed on your device whether a
+  newer version of King App Backup exists, using Google's in-app update library. This is a local request
+  to the Play Store app, not a network call made by King App Backup, and the only thing it returns is a
+  version number. No information about you or your device is sent by this app. The check is skipped
+  silently if the app was not installed from Google Play.</p>
+  <p>Google Play's own handling of your data is covered by
+  <a href="https://policies.google.com/privacy">Google's privacy policy</a>, not this one. The only thing
+  the app records as a result is a single number stored on your device: the version whose update notice
+  you have already answered, so the notice is shown only once.</p>
 
   <h2>5. Files the app creates</h2>
   <p>In the folder you choose, the app writes APK files (and <code>.apks</code> archives for apps delivered
@@ -83,9 +93,10 @@
   <p>The app is a general-purpose utility, is not directed at children, and collects no data from anyone.</p>
 
   <h2>7. Third parties</h2>
-  <p>The app bundles no advertising, analytics or tracking libraries. It uses only Google's AndroidX and
-  Jetpack libraries, which run locally and send nothing anywhere. If you tap a link in the app, your
-  browser opens it and that site's own policy then applies.</p>
+  <p>The app bundles no advertising, analytics or tracking libraries. It uses Google's AndroidX and
+  Jetpack libraries, which run locally, and Google's in-app update library, which talks only to the Play
+  Store app on your device as described above. If you tap a link in the app, your browser or the Play
+  Store opens it and that service's own policy then applies.</p>
 
   <h2>8. Your rights</h2>
   <p>Because no data is collected, there is nothing for us to access, correct, export or erase. All app

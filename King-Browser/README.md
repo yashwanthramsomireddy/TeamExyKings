@@ -1,6 +1,6 @@
 # King Browser
 
-A lightweight, private Android browser under the TeamExyKings brand. Free forever, no ads, no subscription, no login required, no analytics, no tracking. Google sign-in is available but entirely optional — see "Optional: Google Drive backup setup" below.
+A lightweight, private Android browser under the TeamExyKings brand. Free forever, no ads, no subscription, no login required, no analytics or tracking in the browser itself. Google sign-in is available but entirely optional — see "Optional: Google Drive backup setup" below.
 
 ## Stack
 
@@ -13,7 +13,7 @@ A lightweight, private Android browser under the TeamExyKings brand. Free foreve
 
 ## Before you build
 
-1. **BTM extension build.** `app/src/main/assets/extensions/btm/` currently only has a README placeholder. Copy BTM's packaged Firefox-build files (manifest.json + everything it references) into that folder before testing the Extensions screen — see the README there for details. Until you do, the Extensions screen will correctly show "needs manual install" rather than crashing.
+1. **BTM extension build.** BTM is already bundled in `app/src/main/assets/extensions/btm/` (manifest.json plus its scripts and assets) and installs as a built-in extension on first launch.
 2. **Signing.** Add to your **user-level** `~/.gradle/gradle.properties` (not this project's `gradle.properties`):
    ```
    KINGBROWSER_UPLOAD_STORE_FILE=/absolute/path/to/your/keystore.jks
@@ -26,16 +26,17 @@ A lightweight, private Android browser under the TeamExyKings brand. Free foreve
 
 ## Optional: Google Drive backup setup
 
-Drive backup is opt-in — the app builds and runs fully without this. Skip this section if you just want to test the browser first; "Sign in with Google" will simply fail gracefully until you do this.
+Drive backup is opt-in — the app builds and runs fully without this. "Sign in with Google" shows a readable error until the setup below is done (a SHA-1 mismatch reports "developer error").
 
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (or reuse one of your existing TeamExyKings ones, e.g. the one you set up for BTM's OAuth consent screen).
-2. Enable the **Google Drive API** for that project (APIs & Services → Library).
-3. Configure the **OAuth consent screen** (same place you did this for BTM) — add the `drive.appdata` scope.
-4. Under **Credentials → Create Credentials → OAuth client ID**, create an **Android** client:
-   - Package name: `com.teamexykings.kingbrowser`
-   - SHA-1 fingerprint: run `keytool -list -v -keystore <your-keystore>.jks -alias <your-alias>` and paste the SHA-1 shown. Do this once for your **debug** keystore (for testing) and once for your **release/upload** keystore (for the signed build) — you'll need two Android OAuth client entries, one per SHA-1.
-   - No client ID needs to be pasted into the app's code — Google Play Services resolves it automatically from your device's installed app signature + package name matching what you registered.
-5. That's it — no server, no Supabase. The whole Drive flow is on-device: Google Sign-In handles auth, and the Drive `appDataFolder` scope stores the backup JSON in a hidden, per-app area of the user's Drive.
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (or reuse a TeamExyKings one).
+2. Enable the **Google Drive API** (APIs & Services → Library).
+3. Configure the **OAuth consent screen** — add the `.../auth/drive.file` scope (non-sensitive: the app only sees files it creates itself). While the app is in Testing, add your testers' Google accounts under **Test users**.
+4. Under **Credentials → Create Credentials → OAuth client ID**, create **Android** clients for package `com.teamexykings.kingbrowser`, one per SHA-1:
+   - your **debug** keystore (for local testing),
+   - your **upload** keystore (`keytool -list -v -keystore <your-keystore>.jks -alias <your-alias>`),
+   - the **Play App Signing** key (Play Console → Test and release → Setup → App signing → "App signing key certificate" SHA-1). Builds installed from Google Play are re-signed with this key, so this is the one that matters for testers.
+   - No client ID goes in the code — Play Services matches package name + SHA-1.
+5. No server involved. Backups are one file, `King_bookmarks.html`, in a `king_browser` folder in the user's Drive.
 
 ## Project layout
 
@@ -47,27 +48,34 @@ app/src/main/java/com/teamexykings/kingbrowser/
     db/         Room entities + DAOs (bookmarks, history, downloads)
     repo/       Repositories wrapping the DAOs
     settings/   DataStore-backed settings repository
-    backup/     Backup/Restore JSON format + import/export logic
-  drive/        Optional Google Sign-In + Drive appDataFolder backup/restore
+    backup/     Chrome/Firefox-compatible bookmarks.html import/export — also
+                the backup format (King_bookmarks.html)
+  drive/        Optional Google Sign-In + Drive backup/restore/delete
   viewmodel/    One ViewModel per screen + the manual ViewModelFactory
   ui/
     theme/      Pitch Black / White / System theme, accent colour, 5 fonts
     components/ Shared pill buttons, rounded cards
     screens/    Browser, Tabs, Bookmarks, History, Downloads, Extensions,
-                Settings, About (+ Credits popup), FAQ
+                Settings, Clear browsing data, About (+ Credits popup), FAQ
 index.html,        Web pages for teamexykings.in/King-Browser/
 privacy-policy.html,
-terms-of-Service.html
+terms-of-service.html
 docs/store-assets/ icon-512.png, feature-graphic-1024x500.png — for the
                    Play Console store listing
 ```
 
-## Known gaps in this v1.0.1 build (expected — report anything beyond these)
+## Known gaps in this v1.0.8 build (expected — report anything beyond these)
 
-- Extensions beyond BTM aren't supported yet (by design, per your scoping decision — only a small bundled set, added later).
-- Drive backup needs the Cloud Console setup above before "Sign in with Google" will succeed — until then it'll just fail to sign in, which is expected, not a bug.
-- Drive/backup is a manual snapshot (Back up now / Restore), not continuous per-bookmark sync yet — see the feature roadmap for the planned "In your Google Account" vs "Only on this device" split.
-- Desktop (Electron) companion app isn't started yet — Android ships first per your instruction.
+- Extensions beyond BTM aren't supported yet (by design).
+- Drive backup needs the Cloud Console setup above before "Sign in with Google" will succeed. It also uses Google's older GoogleSignIn library, which is deprecated but still works; migrating to Credential Manager + AuthorizationClient is planned.
+- Backup is bookmarks only (King_bookmarks.html). Settings and history are not backed up. Restore adds missing bookmarks and never deletes existing ones.
+- Bookmark folders are a flat label on each bookmark — no empty folders, no nesting. Importing nested folders flattens them to the innermost folder name.
+- The bookmarks database changed in v1.0.3 without a real migration (`fallbackToDestructiveMigration()` — see `AppDatabase.kt`). Fine while in closed testing; bookmarks are wiped if the database version changes again.
+- Camera/microphone/location: each request asks Allow/Block. Location answers are remembered per site (regular tabs only) and cleared via Clear browsing data → Site permissions; camera/microphone are asked every time. There is no per-site permission manager screen yet. File-upload pickers on web pages are not implemented.
+- Tracking protection and HTTPS-only apply through GeckoView settings (Enhanced Tracking Protection level, HTTPS-only mode); they were written against the GeckoView API without a compile check in the build sandbox, so report any build error or no-op.
+- The update-available check only works for builds installed from Google Play.
+- The pull-down-to-reveal-tabs gesture opens as a simple overlay rather than tracking your finger continuously.
+- The bundled BTM extension makes its own small network requests (install/update notice, favicons, optional weather/Pro licence) — documented in the Privacy Policy.
 
 ## Testing & reporting back
 

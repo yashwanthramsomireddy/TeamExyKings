@@ -2,9 +2,11 @@
 
 All notable changes to King Browser are documented here. This file tracks the current release only.
 
-## [1.0.1] - 2026-11-11
+## [1.0.8] - 2026-12-05
 
-- About and FAQ now also reachable as icon-labelled entries right next to Settings in the overflow (⋮) menu, in addition to their existing place inside Settings.
-- Incognito tabs now block screenshots and hide app content in the Recents/app-switcher thumbnail (`FLAG_SECURE`), active only while a private tab is on screen.
-- Policy links updated: Visit Website now points to `https://teamexykings.in/`; Privacy Policy and Terms of Service now point to the `King-Browser/` folder on the site.
-- Confirmed: BTM already loads automatically on cold app launch (not just on "+" new tab) — the first tab the app opens on startup resolves to BTM's dashboard the same way a manual new tab does.
+### Changed
+- Location Allow/Block answers are remembered per site in regular tabs, so BTM's weather widget no longer asks on every new tab. The dialog names the built-in extension "Bookmark Tab Manager" instead of showing its internal id. Private tabs still ask each time. New "Site permissions" option in Clear browsing data resets the saved answers.
+- History can be cleared for the last 24 hours, 7 days, 30 days or all time, from the History screen's bin icon (with confirmation) and from Clear browsing data. Cookies/site data, cache and site permissions can only be cleared for all time.
+- Settings is organised into collapsible groups: Appearance, Browsing, Privacy & security, Backup & cloud.
+- Settings → Extensions shows the running and bundled BTM version.
+- Privacy Policy and FAQ updated for the above.

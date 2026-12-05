@@ -4,26 +4,19 @@ All notable changes to King App Backup are recorded here.
 Only the latest released version is kept in this file; the full history lives in the app's
 Changelog dialog (About → Changelog).
 
-## [1.0.0] — 12 November 2026
+## [2.1.1] — 3 December 2026
 
-**versionCode 1 · versionName 1.0.0**
+**versionCode 6 · versionName 2.1.1**
 
-### Added
-- Installed tab listing every app on the device with icon, version, size and last-updated date.
-- Archived tab listing everything already saved in the backup folder.
-- Multi-select backup with a progress overlay and a per-run summary (saved / skipped / failed).
-- Storage Access Framework folder picker — one folder, granted by you, nothing else readable.
-- Split APK support: apps delivered as App Bundles are archived as a single `.apks` file.
-- Restore from the Archived tab — single APKs through Android's installer, `.apks` bundles through
-  a PackageInstaller session.
-- Share selected packages through the system share sheet.
-- Uninstall selected apps from the Installed tab, queued one at a time.
-- Search and sort (name, size, date) on both tabs.
-- Settings: backup path, theme, keep old version apk, show system apps, back up split APKs.
-- About screen with website, privacy policy, terms of use, changelog, credits, support, rate and share.
-- FAQ screen with categories and search.
-- Pitch black AMOLED theme by default, plus Dark and Light.
+### Changed
+- **Support / Contact email** now opens with the subject and body pre-filled:
+  subject `King App Backup Support/Request - dd/MM/yyyy, h:mm:ss am/pm`, and a body with a
+  description prompt plus device details (app name, version and code, device, Android version
+  and API level, sent time). The subject and body are placed in the `mailto:` link itself as well
+  as in the intent extras, so Gmail no longer opens an empty message. A toast appears if no mail
+  app is installed.
 
-### Notes
-- No internet permission. Nothing is collected, nothing is sent.
-- Without root access Android only permits the APK to be copied — app data is not part of a backup.
+### Fixed
+- Play Console warning that `androidx.fragment:fragment:1.1.0` is outdated: a current
+  `androidx.fragment` (1.8.8) is now declared directly so the old transitive version is no longer
+  used.

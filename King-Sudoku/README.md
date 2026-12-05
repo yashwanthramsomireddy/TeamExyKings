@@ -11,9 +11,10 @@ A free, offline, ad-free Sudoku app for Android, built under the TeamExyKings br
 - Daily Puzzle: generated on-device from the date, fully offline, with its own streak
 - Stats & Streaks: played/won per difficulty, best times, daily streaks
 - Auto-save: the current game (board, notes, timer, mistakes) survives an app kill
-- Pitch Black (default), White, and System theme, 5 font choices, accent colour picker
+- Pitch Black (default), White, and System theme, 5 font choices, accent colour picker, 6 board grid themes
 - Local Backup / Restore to a single JSON file via the system file picker &mdash; no cloud
-- No ads, no subscription, no login, no analytics, no tracking
+- No ads, no subscription, no analytics, no tracking; no login needed to play
+- Optional Google Play Games Services sign-in: per-difficulty best-time leaderboards and achievements
 
 ## Tech Stack
 

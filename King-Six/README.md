@@ -4,7 +4,7 @@
 A ball-by-ball cricket scorer for backyard, club and street cricket. Google sign-in, all data on your phone, no ads, no tracking.
 
 By **TeamExyKings** · built by Yashwanth Ram Somireddy · https://teamexykings.in
-Package `com.teamexykings.kingsix` · version **1.8.0 (versionCode 17)** · PRIVATE repository, no public licence file.
+Package `com.teamexykings.kingsix` · version **1.9.1 (versionCode 19)** · PRIVATE repository, no public licence file.
 
 ## How it works (1.8.0)
 - **Mandatory Google sign-in** (Credential Manager) exchanged with Supabase Auth. Internet is needed to sign in, subscribe and delete the account; scoring works offline.

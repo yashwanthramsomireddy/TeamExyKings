@@ -3,8 +3,8 @@
 Packing checklists that reset and reuse — a free, offline Android app under the **TeamExyKings** brand.
 
 - **Package:** `com.teamexykings.kingtravelcheck`
-- **Version:** 1.0.0 (versionCode 1)
-- **Min SDK:** 26 · **Target/Compile SDK:** 35
+- **Version:** 1.1.2 (versionCode 5)
+- **Min SDK:** 26 · **Target/Compile SDK:** 36
 - Free forever · no ads · no subscription · no sign-in · no tracking · no internet permission
 
 ---
@@ -21,10 +21,13 @@ Packing checklists that reset and reuse — a free, offline Android app under th
 | Housekeeping | Archive / restore trips, remove packed items, share a checklist as plain text |
 | Backup | Export all trips to JSON, restore by merge or replace |
 | Theme | Pitch black (default), Dark, Light, Follow system — white accent |
+| About | Website, privacy policy, terms, changelog, bordered credits popup, support email, rate us, share, Play developer page |
+| Updates | Play In-App Updates check; card in About, one-time popup per version on home; updating happens in the Play Store |
+| Exit | Back on the trips list asks before closing |
 
 ## Stack
 
-Kotlin · Jetpack Compose · Material 3 · MVVM with manual ViewModel factories (no Hilt) · DataStore Preferences · Navigation Compose · kotlinx.serialization · SplashScreen API
+Kotlin · Jetpack Compose · Material 3 · MVVM with manual ViewModel factories (no Hilt) · DataStore Preferences · Navigation Compose · kotlinx.serialization · SplashScreen API · Google Play In-App Updates
 AGP 8.9.1 · Gradle 8.11.1 · Kotlin 2.1.0 · Compose BOM 2024.12.01
 
 ## Project layout
@@ -41,12 +44,12 @@ app/
   src/main/AndroidManifest.xml
   src/main/java/com/teamexykings/kingtravelcheck/
     MainActivity.kt
-    data/        Models.kt · TripTemplates.kt · TripRepository.kt · SettingsRepository.kt
+    data/        Models.kt · TripTemplates.kt · TripRepository.kt · SettingsRepository.kt · Changelog.kt · UpdateChecker.kt
     ui/          KingTravelApp.kt (nav)
       theme/     Color.kt · Theme.kt · Type.kt
       components/Common.kt
-      screens/   TripsScreen · NewTripScreen · TripDetailScreen · SettingsScreen · AboutScreen · FaqScreen
-      vm/        TripsViewModel · TripDetailViewModel · SettingsViewModel
+      screens/   TripsScreen · NewTripScreen · TripDetailScreen · SettingsScreen · AboutScreen · ChangelogScreen · FaqScreen
+      vm/        TripsViewModel · TripDetailViewModel · SettingsViewModel · UpdateViewModel
     util/        Utils.kt
   src/main/res/  drawable · mipmap-anydpi-v26 · values · xml
 index.html
@@ -54,7 +57,7 @@ privacy-policy.html
 terms-of-service.html
 STORE_LISTING.md
 CHANGELOG.md
-RELEASE_NOTES_1.0.0.md
+RELEASE_NOTES_1.1.2.md
 LICENSE
 docs/store-assets/   app-icon-512.png · feature-graphic-1024x500.png
 ```
@@ -90,6 +93,8 @@ The release build type only attaches the signing config when `KINGTRAVEL_UPLOAD_
 ## Data & privacy
 
 Everything lives in two DataStore Preferences files inside the app sandbox (`king_travel_trips`, `king_travel_settings`). No `INTERNET` permission is declared and no runtime permissions are requested. Backup files go only where the user picks them through the Storage Access Framework.
+
+The update check (`data/UpdateChecker.kt`) uses Google's Play In-App Updates library, which reaches the installed Play Store app over IPC rather than the network — that is why no `INTERNET` permission is needed. It returns a version number and nothing else, and only when the build was installed from Google Play; a sideloaded or debug build gets `null` and shows no card or popup. The versionCode of a prompt already shown is kept in `king_travel_settings` so it is shown once per version.
 
 ---
 

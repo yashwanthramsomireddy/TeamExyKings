@@ -3,30 +3,38 @@
 All notable changes to King Grid are recorded here.
 This project uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] — 2026-11-12
+## [1.1.1] — 2026-12-03
 
-versionCode 1 · versionName 1.0.0 · first release
+versionCode 3 · versionName 1.1.1
 
-### Added
-- Photo splitting into ten grid layouts: 1×2, 2×1, 1×3, 3×1, 2×2, 2×3, 3×2, 3×3, 4×3 and 4×4.
-- Live preview with the grid drawn over the cropped photo and every tile numbered.
-- Carousel numbering (reading order) and feed-grid numbering (reversed, so posting 1 to N rebuilds
-  the picture on a profile grid).
-- Square tiles option: centre-crop for perfect squares, or off to keep the photo's proportions.
-- Full-resolution tile extraction with `BitmapRegionDecoder`, with a whole-bitmap fallback for
-  formats that cannot be region-decoded.
-- Per-tile EXIF rotation handling, so portrait photos come out upright.
-- Saving to Pictures/KingGrid in a dated folder per split, with numbered filenames and staggered
-  timestamps so the gallery sorts tiles in posting order.
-- Share all tiles, and open the set in the gallery.
-- Settings: output format (JPEG/PNG), JPEG quality, default layout, default numbering, default
-  square-tiles, tile numbers in preview, haptic feedback, reset.
-- About screen with website, privacy policy, terms of use, FAQ, credits, support mail and share.
-- FAQ screen with search and categories.
-- Pitch-black AMOLED theme with a white accent, and the SplashScreen API on launch.
-- Home screen with About, FAQ and Settings icons, quick layouts and a how-it-works card.
+### Changed
+- **Support / Contact email rewritten.** The mail now opens with a standard TeamExyKings
+  subject and body:
+
+  ```
+  Subject: King Grid Support/Request - 03/12/2026, 10:12:48 pm
+
+  Hi Yashwanth,
+
+  I require support/feature request:
+  Description:
+
+  Device details:
+  App: King Grid 1.1.1 (3)
+  Device: samsung SM-S908E
+  Android: 16 (API 36)
+  Sent: 2026-12-03 22:12
+  ```
+
+  App name and version are read from `BuildConfig`, so they can never drift from the build.
+
+### Fixed
+- **Gmail opened an empty draft.** The subject and body were only set as intent extras, which
+  Gmail ignores. They are now also encoded into the `mailto:` URI with `Uri.encode`, and still
+  passed as extras for mail apps that read those instead.
 
 ### Notes
-- No permissions are requested on Android 10 and later; Android 9 and older declare only the legacy
-  storage write permission needed to save into the gallery.
-- No network code, no analytics, no account.
+- Added a Gradle constraint raising `androidx.fragment:fragment` to 1.9.1. King Grid does not
+  use Fragment directly — an old version arrives transitively and Google Play reported it as an
+  outdated SDK. A constraint raises the resolved version without adding Fragment to the app.
+- No change to features, permissions, data handling or the Data Safety answers.

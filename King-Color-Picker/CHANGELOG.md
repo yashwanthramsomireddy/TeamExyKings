@@ -2,6 +2,40 @@
 
 All notable changes to King Color Picker are documented here.
 
+## [1.3.4] — 2026-12-03
+
+### Added
+- New **Contact Support** button on the About screen. It opens your mail app with a pre-filled email to the developer: subject "King Color Picker Support/Request" plus date and time, and a body with a space for your description followed by basic device details (app version, device make/model, Android version, send time). No data is sent automatically — you review the email and press send yourself.
+
+## [1.3.3] — 2026-11-27
+
+### Fixed
+- Hold / Copy / Save buttons on the camera screen wrapped their labels onto two lines ("Sav / e") on narrower or higher-density screens (Galaxy S9, S22, S26). Reduced the buttons' inner padding and forced single-line labels so all three fit side by side on any width.
+
+## [1.3.2] — 2026-11-27
+
+### Fixed
+- Pre-emptively fixed the same outdated `androidx.fragment:fragment:1.1.0` transitive dependency reported by Play Console for King Info — this app pulls it in from the same `app-update-ktx` library, so it would have surfaced the same warning here too. Added a direct dependency on a current fragment version.
+
+## [1.3.1] — 2026-11-26
+
+### Changed
+- Exit App confirmation dialog is now pitch black with a 1px white outline, matching the rest of the app's black/white look, instead of the plain system dialog style.
+
+## [1.3.0] — 2026-11-19
+
+### Fixed
+- About/FAQ screen-opening animation felt sluggish (~1.2s delay) — `androidx.navigation:navigation-compose:2.8.0` introduced default animated enter/exit transitions for `composable()` destinations (older versions switched instantly). Added explicit short fade transitions (120ms) at the `NavHost` level so navigation feels snappy again.
+- Back press on the camera (home) screen closed the app instantly with no confirmation. Added an "Exit App?" confirmation dialog, themed to the app's black/white look, with "No, Stay" and "Yes, Exit".
+
+### Added
+- In-app Changelog screen, linked from About, listing version history newest-first (this screen).
+- Credits popup is now a custom dialog with a 1px border (white in the black theme) instead of the plain system dialog.
+- "Rate Us" button in About, directly above Share — opens the app's own Google Play listing.
+- "Explore More Apps" button in About, directly after Share — opens the TeamExyKings developer profile on Google Play.
+- Update-available notice: About now shows a highlighted "An update is available" card with an "Update on Google Play" button whenever Google Play reports a newer version. The home screen also shows a one-time popup (Update / Later) the first time a given version is detected — dismissing either way marks that version as seen so it won't show again until a still-newer version appears. Uses Google Play's In-App Updates library (`com.google.android.play:app-update-ktx`); no internet permission needed, and it only works for a Play-installed build (a sideloaded build shows nothing).
+- Privacy policy and FAQ updated to describe the update check.
+
 ## [1.2.1] — 2026-11-11
 
 ### Changed

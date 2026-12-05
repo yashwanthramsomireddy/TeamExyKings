@@ -3,66 +3,78 @@
 All notable changes to King Player are recorded here.
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] — 2026-11-20
+## [3.0.0] — 2026-12-05
 
-**versionCode 1 · versionName 1.0.0 · first release**
+**versionCode 38 · versionName 3.0.0**
 
-### Music
-- Library sub-tabs — **Favourites, Playlists, Tracks, Albums** — in a Samsung-Music-style scrollable row, where the selected tab grows and whitens instead of carrying an underline
-- Local audio library scanned through MediaStore (MP3, FLAC, AAC/M4A, WAV, OGG/Opus and more)
-- Albums grid grouped out of the scanned library, with Release / Name / Artist / Track count sorting, and an album page with its own art header
-- Favourites: heart any track from the list or from Now Playing; stored on the device, independent of playlists
-- Now Playing with album art, title, artist, seek bar and prev / next / play-pause / shuffle / repeat
-- Three-band equalizer (bass / mid / treble) with Normal, Rock, Pop, Jazz, Classical and Bass Boost presets
-- Playlists: create, rename, add and remove tracks, stored on-device
-- Search and sort across the library; shuffle all
+The five queued builds, 3.0 through 3.4, shipped together. The always-on-top
+video overlay was dropped: PiP covers it, so `SYSTEM_ALERT_WINDOW` is not
+requested and the permission list is unchanged.
 
-### Visualizer
-- **Edge visualizer** — a comet that runs around the screen border, clockwise, anti-clockwise or both ways at once, following the corner radius rather than faking four straight bars
-- Four-corner rainbow arcs as an alternative, or both styles together
-- Colour presets: Spectrum, Aurora, Sunset, Ice, Ember, Neon, Mono, and From artwork
-- Three custom colour slots with a hue / saturation / brightness picker and quick swatches
-- Adjustable thickness, speed, corner radius, trail length and glow, with a live preview in settings
-- Optional "show on every screen" mode that keeps the edge light running across the whole app while a track plays
-- Optional audio-reactive mode, off by default
+### Added — library
 
-### Classic skin player
-- **Classic player** in the spirit of the old skinnable desktop players: main transport panel, equalizer panel and playlist panel, each with a two-tone bevel and an inset LCD
-- Monospaced readout with elapsed time, a marquee track line, approximate bitrate from the file itself, format and duration
-- Spectrum inside the LCD, fed by the real band energies when the audio-reactive mode is on
-- Equalizer faders driving the device's own bands, one per band, with the classic +12 / 0 / -12 scale and a PRESETS menu
-- Four skins — King Black, Classic Blue, Green Machine, Graphite — selectable in Settings or from the player's SKIN button
-- Settings → Player chooses Modern or Classic as the Now Playing layout
+- **Artists tab**, with a page per artist: their tracks, play and shuffle.
+  Grouped out of the already-scanned tracks rather than queried separately,
+  and grouped on the folded artist name rather than MediaStore's artist id —
+  that id keys on the raw tag, so one differently-cased or space-padded
+  spelling was enough to list the same artist twice.
+- **Sort on every list**, each one remembering its own order: Tracks,
+  Favourites, each folder, each album, each artist and each playlist. Three
+  new orders for tracks — by artist, by album, by play count.
+- **Playlists get an order of their own**, `PlaylistOrder`, which includes
+  *As arranged* and defaults to it. Choosing a sort is a way of looking at a
+  playlist, not an edit to it: the stored running order is never rewritten.
+- **A–Z fast scroll**, a letter rail down the right of long lists. Shown only
+  on lists actually sorted by name — a rail down a date-sorted list jumps to a
+  letter and lands among rows beginning with anything.
+- **Most played**, counted on the device. A track counts once it has played
+  about thirty seconds, or half its length if it is under a minute.
+- **Go to artist** in the track menu, beside the existing Go to album.
 
-### Home-screen widget
-- Widget with album art, title, artist, progress, elapsed/total time and prev / play-pause / next
-- Follows the chosen skin; one generated layout per skin, since RemoteViews cannot restyle a progress bar at runtime
-- Updates on every playback change and ticks while playing; costs nothing when no widget is placed
+### Added — playback
 
-### Appearance
-- Backgrounds tinted from the current album art — Now Playing, album pages and the mini player — at Subtle, Medium, Vivid or Off, always blended back toward black so the app stays AMOLED-dark
-- Pitch-black theme throughout, matching King Calc
+- **Resume points for everything.** Every track over a minute and every video
+  is picked up where it was left, not just the last video watched. The point
+  clears itself once the position leaves the range worth remembering.
+- **A–B repeat.** One button: press for A, press for B, press to stop.
+  Enforced inside the playback service rather than the UI, so it keeps looping
+  with the screen off — which is the whole use of it.
+- **Background video audio** (off by default). A video's sound stops when you
+  leave the player unless this is on. Previously it kept playing, because the
+  player lives in the service and nothing told it to stop.
+- **Skip silence**, through the service's audio pipeline.
 
-### Video
-- Local video library scanned through MediaStore (MP4, MKV, AVI, MOV, WebM, 3GP and more)
-- Full-screen player with gesture controls: brightness on the left half, volume on the right half, sideways to seek, double-tap to skip ten seconds
-- Subtitle support for `.srt`, `.ass`, `.ssa` and `.vtt`, loaded automatically from a sidecar file or picked manually
-- Aspect ratio toggle: Fit, Fill and Zoom
-- Picture-in-Picture, entered automatically on leaving the app or from the player button
-- Resume a video where you left it
+### Added — elsewhere
 
-### Playback
-- Single shared ExoPlayer for both tabs, so video audio survives a screen lock
-- Foreground service with MediaSession — background and lock-screen playback with notification controls
-- Audio focus handling and pause on headphone disconnect
-- Sleep timer
+- **Launcher shortcuts**: shuffle everything, resume, favourites, videos.
+- **Quick Settings tile** for play/pause, reading the same state as the
+  widget and the notification.
+- **Ringtone preview**, played on the stream the slot will really use — so an
+  alarm previews at alarm volume, which is the question actually being asked.
+- **Accent colours**: eight presets, a custom hue, or one taken from the cover
+  of whatever is playing. The background stays pitch black in every case.
 
-### App
-- Navigation drawer plus FAQ, About, sleep timer and Settings in the top bar
-- About, FAQ, Changelog, Credits, Settings, Visualizer and Player screens
-- Changelog lists every release newest first, with the latest flagged
-- Credits open as a bordered panel rather than a stock dialog
-- "More from TeamExyKings" opens the Play developer page
-- Exit confirmation on back, so a stray back press no longer drops out of the app mid-browse
-- Update check through Google Play: an update card at the bottom of About and a one-time popup on Home per released version
-- Free forever, no ads, no subscription, no login, no tracking
+### Fixed
+
+- **Opening a file with King Player did nothing.** The `VIEW` filter has been
+  in the manifest since the first build and the intent was passed all the way
+  into the composition — and then dropped. Files now play, matched against the
+  library where possible so they arrive with their artist, artwork and folder
+  queue, and played straight from the URI when they are not in it.
+- **A shortcut or file opened while the app was already running was ignored.**
+  `onNewIntent` called `setIntent` and stopped; the composition had captured
+  the launch intent once and never looked again.
+- **The track list scanned itself once per row.** Every row called
+  `indexOfFirst` over the whole list to find its own index — quadratic in the
+  number of tracks. Now `itemsIndexed`.
+
+### Internal
+
+- `PlayStatsRepository`, a fourth DataStore for counts and resume points, and
+  part of the backup file. An older backup simply has no entry for it.
+- `PlayStatsCodec`, `PlayCountGate`, `AbMarkers` and `FastScroll` are
+  Android-free and unit-tested: 110 assertions covering ids past 2^53, seeks,
+  loops, marks placed out of order, accented and non-Latin titles.
+- `memcheck.py` keyed objects by name alone, so two files with a private
+  `object Keys` overwrote each other and every reference in the loser was
+  reported as undeclared. Now keyed by name and file.

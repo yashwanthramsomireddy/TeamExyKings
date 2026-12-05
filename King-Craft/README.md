@@ -2,11 +2,11 @@
 
 Free, offline PDF and image tools for Android, by **TeamExyKings**.
 
-- **PDF Tools**: merge, split / extract pages, reorder / rotate / delete pages, compress, watermark, page numbers, lock / unlock with password, extract text, place a drawn signature image or text.
+- **PDF Tools**: merge (PDFs and images), split / extract pages (as PDF, JPG or PNG), PDF to images, reorder / rotate / delete pages, compress, watermark, page numbers, lock / unlock with password, extract text, place a drawn signature image or text.
 - **Image Resizer**: exact width x height (px / cm / mm / in), max file size in KB, fit / fill & crop / pad / stretch, editable presets, JPEG / PNG / WebP, optional metadata keep, before and after preview.
 - **OCR**: image to text, on device (English).
 - **Image to PDF**: gallery photos or camera scan, reorder and rotate, A4 / Letter / fit-to-image.
-- Themes: Pitch Black (default), Dark, White, System, Custom, accent picker. About, FAQ and donate (Razorpay / PayPal, opens in the browser).
+- Themes: Pitch Black (default), Dark, White, System, Custom, accent picker. About and FAQ.
 
 No ads. No tracking. No accounts. **No INTERNET permission**: files never leave the phone.
 

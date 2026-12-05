@@ -2,6 +2,47 @@
 
 All notable changes to King Info are documented here.
 
+## [1.5.5] — 2026-12-03
+
+### Added
+- New **Contact Support** button on the About screen. It opens your mail app with a pre-filled email to the developer: subject "King Info Support/Request" plus date and time, and a body with a space for your description followed by basic device details (app version, device make/model, Android version, send time). No data is sent automatically — you review the email and press send yourself.
+
+## [1.5.4] — 2026-11-27
+
+### Fixed
+- Play Console flagged `androidx.fragment:fragment:1.1.0` as outdated — a very old transitive dependency pulled in by the Play In-App Updates library (`app-update-ktx`), not something declared directly in the project. Added a direct dependency on a current fragment version so it wins Gradle's resolution and replaces the old one in the build.
+
+## [1.5.3] — 2026-11-26
+
+### Fixed
+- Camera count could be inflated on some Samsung flagships (reported "8 cameras" on a Galaxy S22 Ultra that has 5): a lens that's both listed as its own top-level camera id AND nested inside another camera's hidden physical-lens list was being counted twice. It's now only shown once, nested under its parent.
+- Renamed the summary to "Camera IDs Reported by Android" with a short note explaining that this reflects what the device's own camera system reports, which can differ from the phone's marketing spec sheet — some phones (several Motorola models among them) genuinely don't expose a secondary lens through Android's public camera API at all, which no app can work around.
+- Updated the FAQ to cover both directions of this mismatch.
+
+## [1.5.2] — 2026-11-21
+
+### Fixed
+- Multi-lens rear cameras (e.g. 4-lens Samsung flagships like the S22 Ultra) could show fewer cameras than the phone actually has. The logic never silently drops a lens Android reports anymore: a lens whose details can't be read now still shows as "Detected" instead of disappearing, and a new "Cameras Detected" count at the top of the Cameras section lets you confirm at a glance whether every lens on the phone's spec sheet was found.
+- Note: Android's public Camera2 API doesn't guarantee every physical lens is independently queryable on every phone — some OEM camera systems only expose their secondary lenses in ways no third-party app, King Info included, can read in full detail. Where that's the case, the lens now still appears (as "Detected") rather than vanishing, so you can at least see Android found it.
+
+## [1.5.1] — 2026-11-20
+
+### Fixed
+- Play Console flagged the app as unavailable on devices without WiFi hardware (`android.hardware.wifi` was being auto-required because the manifest declares `ACCESS_WIFI_STATE`). Added explicit `<uses-feature android:required="false">` declarations for WiFi, Bluetooth, telephony, and location, so the same pre-review check won't resurface for those either — King Info just shows "not available" on devices missing any of this hardware, as intended.
+
+## [1.5.0] — 2026-11-19
+
+### Fixed
+- Back press on the menu (home) screen closed the app instantly with no confirmation. Added an "Exit App?" confirmation dialog, themed to the app's black/white look, with "No, Stay" and "Yes, Exit".
+
+### Added
+- In-app Changelog screen, linked from About, listing version history newest-first (this screen).
+- Credits popup is now a custom dialog with a 1px border (white in the black theme) instead of the plain system dialog.
+- "Rate Us" button in About, directly above Share — opens the app's own Google Play listing.
+- "Explore More Apps" button in About, directly after Share — opens the TeamExyKings developer profile on Google Play.
+- Update-available notice: About now shows a highlighted "An update is available" card with an "Update on Google Play" button whenever Google Play reports a newer version. The home screen also shows a one-time popup (Update / Later) the first time a given version is detected — dismissing either way marks that version as seen so it won't show again until a still-newer version appears. Uses Google Play's In-App Updates library (`com.google.android.play:app-update-ktx`); no internet permission needed, and it only works for a Play-installed build (a sideloaded build shows nothing).
+- Privacy policy and FAQ updated to describe the update check.
+
 ## [1.4.1] — 2026-11-11
 
 ### Fixed

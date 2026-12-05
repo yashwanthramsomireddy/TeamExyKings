@@ -1,10 +1,10 @@
 # King Compass
 
 A compass, bubble level and inclinometer in one pitch-black Android app.
-Free forever, no ads, no tracking, no login, fully offline.
+Free forever, no ads, no tracking, no login; every measurement is offline.
 
 **Package:** `com.teamexykings.kingcompass`
-**Current version:** 1.0.0 (versionCode 1)
+**Current version:** 1.1.1 (versionCode 3)
 **Brand:** TeamExyKings — built by Yashwanth Ram Somireddy
 
 ---
@@ -28,7 +28,7 @@ Free forever, no ads, no tracking, no login, fully offline.
 - Navigation Compose
 - AndroidX SplashScreen API
 - AGP 8.9.1, Gradle 8.11.1, JDK 17
-- `compileSdk` 35 · `targetSdk` 35 · `minSdk` 24
+- `compileSdk` 36 · `targetSdk` 36 · `minSdk` 24
 
 ---
 
@@ -47,6 +47,7 @@ app/
   src/main/
     AndroidManifest.xml
     java/com/teamexykings/kingcompass/
+      AppInfo.kt                     App name, support address, version
       KingCompassApplication.kt      App class + manual AppContainer
       MainActivity.kt
       data/                          Settings model + DataStore repository
@@ -56,17 +57,19 @@ app/
         KingCompassViewModel.kt      One VM shared by all tool screens
         components/                  Shared cards, buttons, top bar, haptics
         compass/ level/ incline/     The three tools
-        calibration/ settings/ faq/ about/
+        calibration/ settings/ faq/
+        about/                       About, Changelog popup, Credits popup
+      update/                        Play in-app update check
         theme/                       Pitch-black colour scheme + type
     res/                             Icons, themes, strings
 docs/
   store-assets/                      icon-512.png, feature-graphic-1024x500.png
-  PLAY_STORE_LISTING.md
+  STORE_LISTING.md
 index.html                           Landing page
 privacy-policy.html
 terms-of-service.html
 CHANGELOG.md
-RELEASE_NOTES_1.0.0.md
+RELEASE_NOTES_1.1.1.md
 ```
 
 ---
@@ -124,8 +127,25 @@ out unsigned, so the properties are only needed on the machine that ships builds
 ## Permissions
 
 `VIBRATE` only, for the haptic tick, and it is switchable in Settings.
-No internet, no location, no storage, no camera. Motion sensors need no
-runtime permission on Android.
+No location, storage or camera, and no INTERNET permission declared by the app.
+Motion sensors need no runtime permission on Android.
+
+## Update notice
+
+King Compass uses Google's Play In-App Update library (`com.google.android.play:app-update`)
+to ask the installed Play Store app whether a newer build exists. No server of
+ours is contacted. It only ever reports something when the app was installed
+from Google Play — including a closed-testing track — so a sideloaded or debug
+build silently shows nothing, and every failure path resolves to "no update".
+
+When one is found, About ends with a highlighted card and an **Update on Google
+Play** button, and the Compass tab shows a one-time popup with **Update** and
+**Later**. Both answers mark that versionCode as seen (`seen_update_version` in
+DataStore), so it never returns for that release; a newer release gets one
+prompt of its own.
+
+Adding the library means a Gradle sync on first open. Worth checking the
+**Merged Manifest** tab afterwards to see what the Play library contributes.
 
 ---
 

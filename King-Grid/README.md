@@ -7,7 +7,7 @@ gallery, numbered in the order it should be posted. Built for Instagram multi-po
 grids. Free forever, no ads, no subscription, no login, fully offline.
 
 **Package:** `com.teamexykings.kinggrid`
-**Current version:** 1.0.0 (versionCode 1)
+**Current version:** 1.1.1 (versionCode 3)
 **Brand:** TeamExyKings
 
 ---
@@ -23,10 +23,17 @@ grids. Free forever, no ads, no subscription, no login, fully offline.
 - **Full-resolution tiles** — cut straight from the original file with `BitmapRegionDecoder`, so a
   48 MP photo never has to be held in memory in one piece.
 - **EXIF-aware** — photos shot in portrait are turned upright automatically, per tile.
-- **Saved in order** — each tile is written a second apart and numbered in its filename, so sorting
-  by date or by name both give posting order.
+- **Named splits** — you name each split and the tiles become `name_1`, `name_2` … in a folder of
+  the same name, under `Downloads/King-Grid` (or `Pictures/King-Grid`, set in Settings). Reusing a
+  name creates `name_2` rather than overwriting.
+- **Saved in order** — each tile carries its own DATE_TAKEN and DATE_MODIFIED, one second apart and
+  ascending with the tile number, so sorting by date or by name both give posting order. Splits of
+  ten tiles or more pad the number to two digits.
 - **Share all tiles** at once, or open the set in the gallery.
-- **No permissions on Android 10+** — the system photo picker and MediaStore do the work.
+- **Update notices** — About shows whether a newer version is live, and Home announces each new
+  version once. Uses Google's Play In-App Updates library; King Grid makes no network calls itself.
+- **Exit confirmation** — a back press on Home asks before closing. Can be turned off in Settings.
+- **No runtime permissions on Android 10+** — the system photo picker and MediaStore do the work.
 
 ## Tech stack
 
@@ -39,8 +46,9 @@ grids. Free forever, no ads, no subscription, no login, fully offline.
 | Persistence | DataStore (Preferences) |
 | Imaging | `BitmapRegionDecoder`, AndroidX `ExifInterface` |
 | Splash | AndroidX Core SplashScreen API |
+| Updates | Google Play In-App Updates (`com.google.android.play:app-update`) |
 | Build | AGP 8.9.1 · Gradle 8.11.1 · JDK 17 |
-| SDK | compileSdk 35 · targetSdk 35 · minSdk 24 |
+| SDK | compileSdk 36 · targetSdk 36 · minSdk 24 |
 
 ## Project layout
 
@@ -56,12 +64,13 @@ app/
   src/main/AndroidManifest.xml
   src/main/java/com/teamexykings/kinggrid/
     MainActivity.kt
-    core/       ImageSplitter.kt · MediaSaver.kt · AppLinks.kt
-    data/       GridPreset.kt · SettingsRepository.kt
-    vm/         EditorViewModel.kt · SettingsViewModel.kt
+    core/       ImageSplitter.kt · MediaSaver.kt · TileNaming.kt · UpdateChecker.kt · AppLinks.kt
+    data/       GridPreset.kt · SettingsRepository.kt · ChangelogData.kt
+    vm/         EditorViewModel.kt · SettingsViewModel.kt · UpdateViewModel.kt
     ui/         KingGridApp.kt
-      components/ Common.kt · GridPreview.kt
-      screens/    HomeScreen.kt · EditorScreen.kt · SettingsScreen.kt · AboutScreen.kt · FaqScreen.kt
+      components/ Common.kt · GridPreview.kt · Dialogs.kt
+      screens/    HomeScreen.kt · EditorScreen.kt · SettingsScreen.kt · AboutScreen.kt ·
+                  FaqScreen.kt · ChangelogScreen.kt
       theme/      Color.kt · Theme.kt · Type.kt
   src/main/res/  drawable · mipmap-* · values · xml
 index.html
@@ -69,7 +78,7 @@ privacy-policy.html
 terms-of-service.html
 README.md
 CHANGELOG.md
-RELEASE_NOTES_1.0.0.md
+RELEASE_NOTES_1.1.1.md
 STORE_LISTING.md
 LICENSE
 docs/store-assets/  play_icon_512.png · play_feature_graphic_1024x500.png
@@ -121,3 +130,13 @@ Screenshots still need to be captured from a device.
 ---
 
 © 2026 Yashwanth Ram Somireddy · TeamExyKings. All rights reserved.
+
+## Releasing a new version
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Add the release at the **top** of `CHANGELOG` in
+   `app/src/main/java/com/teamexykings/kinggrid/data/ChangelogData.kt` — that list is what the
+   in-app Changelog screen shows, and the installed version is marked automatically.
+3. Update `CHANGELOG.md` and add `RELEASE_NOTES_<version>.md`.
+4. Once the new build is live on a Play track, installs from Play show the update card in About and
+   a one-time popup on Home.

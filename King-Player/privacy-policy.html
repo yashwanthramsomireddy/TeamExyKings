@@ -62,7 +62,7 @@
     <li><strong>Notifications</strong> — to show the playback notification with play, pause, previous and next.</li>
     <li><strong>Wake lock</strong> — to stop the system suspending playback mid-track.</li>
     <li>The home-screen widget reads only what is already playing and stores nothing of its own.</li>
-    <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>) — <strong>optional and off by default.</strong> Android's audio Visualizer API requires this permission even when an app only reads the levels of its own playback. It is used solely to drive the audio-reactive mode of the corner visualizer. The app is never asked for it unless you turn that mode on in Settings, no audio is recorded, nothing is written to storage, and nothing is transmitted. Leaving it off loses nothing but the beat-matched pulse; the animation still runs on a time-based curve.</li>
+    <li><strong>No microphone permission.</strong> King Player does not declare <code>RECORD_AUDIO</code> and cannot record audio. The visuals that move with the music read the player's own output as it plays, inside the app, which needs no permission at all. Earlier versions did declare it, because Android's Visualizer API required it even to read an app's own playback; that API is no longer used.</li>
   </ul>
 
   <h2>5. Internet access and the update check</h2>

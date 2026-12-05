@@ -25,8 +25,12 @@ Free forever. No ads, no subscription, no sign-in, no tracking.
   metric or imperial, five date layouts, 12- or 24-hour clock.
 - **EXIF GPS tags** written into the file as well, so maps and photo managers
   can place the shot.
+- **Frame shape**: Full (default, fills the screen), 16:9, 4:3 or 1:1. The
+  sensor shoots 4:3 and narrower shapes are centre-cropped from it, so 4:3
+  keeps the most pixels and the widest view.
 - **True preview.** The viewfinder overlay is drawn by the same renderer that
-  writes the saved file, so what you line up is what you get.
+  writes the saved file, and the photo is cropped to exactly the viewfinder's
+  shape, so what you line up is what you get.
 - **Photos land in your gallery** under `Pictures/King GPS Camera`.
 - **Settings backup and restore** as a plain local JSON file.
 - **Pitch-black AMOLED theme** throughout, white accent only.
@@ -44,6 +48,7 @@ Free forever. No ads, no subscription, no sign-in, no tracking.
 | Settings | AndroidX DataStore (Preferences) |
 | Camera | AndroidX CameraX |
 | Location | Google Play services location, falling back to `LocationManager` |
+| Updates | Google Play In-App Update library (detection only) |
 | Addresses | Android's built-in `Geocoder` |
 | Metadata | AndroidX ExifInterface |
 | Images | Coil |
@@ -51,7 +56,7 @@ Free forever. No ads, no subscription, no sign-in, no tracking.
 | Build | AGP 8.9.1, Gradle 8.11.1, Kotlin 2.1.0 |
 
 - `applicationId` — `com.teamexykings.kinggpscamera`
-- `minSdk` 26 · `targetSdk` 35 · `compileSdk` 35
+- `minSdk` 26 · `targetSdk` 36 · `compileSdk` 36
 
 ---
 
@@ -109,7 +114,35 @@ so the stamp is drawn in place rather than onto a second full-size copy — on a
 high-megapixel sensor that single choice is what keeps the app inside its memory
 budget.
 
+### Update notices
+
+`data/UpdateChecker.kt` asks Google Play whether a newer version code is
+published. The app never downloads or installs anything itself: it shows a
+single prompt on the home screen and a card at the bottom of About, and
+"Update" just opens the store listing.
+
+The dismissed version code is kept in DataStore (`dismissed_update_version`),
+so a prompt never repeats for a release the user has already waved away, while
+a later release prompts once more. On a build that did not come from Google
+Play the check returns `Unknown` and the UI stays silent rather than guessing.
+
 ---
+
+## Targeting Android 16 (API 36)
+
+Two platform behaviour changes apply now that `targetSdk` is 36:
+
+- **Edge-to-edge is enforced** and can no longer be opted out of. Already
+  handled — `enableEdgeToEdge()` plus `statusBarsPadding()` and
+  `navigationBarsPadding()` on the overlay controls.
+- **`screenOrientation` is ignored on displays ≥ 600dp.** The manifest still
+  locks portrait, which continues to hold on phones but is ignored on tablets
+  and unfolded foldables. The viewfinder derives its frame from the real
+  measured constraints, so the layout adapts rather than breaking; the controls
+  are simply tighter in landscape.
+
+`compileSdk = 36` with AGP 8.9.1 builds but emits a "not fully tested" warning.
+Bumping AGP to 8.11 or newer clears it; it is only noise otherwise.
 
 ## Building
 

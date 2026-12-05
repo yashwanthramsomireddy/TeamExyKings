@@ -1,8 +1,7 @@
 # Changelog
 
-## 1.6.1 (versionCode 16)
+## 1.10.0 (versionCode 26)
 
-- Stability: guards against the app showing a blank black screen after returning from the background (fresh redraw on resume, window colour follows the theme, picture memory freed when the app is hidden). The last crash, if any, is kept on the phone and offered in the Support email.
-- Home: Info (About) and ? (FAQ) icons next to Settings. About and FAQ are still in Settings too.
-- Password boxes (Lock, Unlock, Extract text, anywhere a PDF password is typed) now have a show / hide eye.
-- About links now use the King-Craft website folder: Visit Website opens teamexykings.in, Privacy and Terms open teamexykings.in/King-Craft/.
+- New PDF to images tool (PDF Tools > Convert): save all or chosen pages as JPG or PNG at 150, 200 or 300 dpi, one image per page. Pages are rendered one at a time and very large pages are capped to a safe size.
+- Split or extract pages: new "Save as" choice for extracted pages: PDF, JPG or PNG.
+- FAQ entry for saving PDF pages as images.

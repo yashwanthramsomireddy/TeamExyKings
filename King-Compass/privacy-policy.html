@@ -33,7 +33,7 @@
   <p class="meta">King Compass · com.teamexykings.kingcompass<br>Last updated: 12 November 2026 · Effective: 12 November 2026</p>
 
   <div class="callout">
-    <p>King Compass collects nothing, stores nothing about you, and sends nothing anywhere. The app has no internet permission, so it could not transmit data even if it tried.</p>
+    <p>King Compass collects nothing and stores nothing about you. No server of ours is ever contacted. The only outside contact the app makes at all is asking the Google Play Store app already on your phone whether a newer version exists.</p>
   </div>
 
   <h2>1. Who this covers</h2>
@@ -60,7 +60,12 @@
   <ul>
     <li><strong>VIBRATE</strong> — produces the short haptic tick when the heading crosses a cardinal point or the bubble centres. It can be turned off in Settings, and it grants no access to any data.</li>
   </ul>
-  <p>King Compass requests no other permission. It has no INTERNET permission, no location permission, no storage permission and no camera permission.</p>
+  <p>King Compass requests no other permission. It declares no INTERNET permission of its own, and has no location, storage or camera permission.</p>
+
+  <h2>5a. Update checks</h2>
+  <p>King Compass uses Google's <strong>Play In-App Update</strong> library to find out whether a newer version has been published. This works by asking the Google Play Store app already installed on your device — the app makes no network request of its own and sends nothing to the developer.</p>
+  <p>Anything that leaves your device in the course of that check is handled by Google Play under <a href="https://policies.google.com/privacy">Google's privacy policy</a>, in the same way as any other Play Store update check for any app on your phone. Google's documentation notes that this service may use device metadata and the app's version to work out whether an update applies. The developer receives none of it.</p>
+  <p>The check only returns anything when the app was installed from Google Play. A sideloaded build simply never sees an update notice. If the check fails for any reason — no connection, no Play Store — the app carries on silently with no notice and no error.</p>
 
   <h2>6. Third parties</h2>
   <p>King Compass contains no advertising SDK, no analytics SDK, no crash-reporting SDK and no social or login SDK. No third party receives data from this app.</p>

@@ -130,6 +130,22 @@
   </section>
 
   <section>
+    <h2>4a. Update checks</h2>
+    <p>The app uses Google's Play In-App Update library to ask the Play Store
+    whether a newer version has been published. That check is handled by Google
+    Play services on your device and tells the app only whether an update
+    exists and its version number.</p>
+    <p>No personal information is sent by the app as part of this, and the
+    developer receives nothing from it. The app never downloads or installs an
+    update by itself — it shows a prompt once per published version and, if you
+    tap Update, simply opens the Play Store listing. Communication with Google
+    Play is covered by
+    <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+    <p>On a device without the Play Store, or an install that did not come from
+    Google Play, the check silently does nothing.</p>
+  </section>
+
+  <section>
     <h2>5. Where your photos go</h2>
     <p>Finished photos are written to your device's own picture storage, in a
     folder named <strong>King GPS Camera</strong> inside <strong>Pictures</strong>.
@@ -176,11 +192,13 @@
     <h2>7. Third parties</h2>
     <p>The app contains no advertising network, no analytics library and no
     social media SDK. Nothing in it profiles you or builds an audience segment.</p>
-    <p>It does use Google Play services location on devices that have it, to
-    get a better position fix. That component is part of the Google Play
-    services framework already on your phone and operates under Google's own
-    privacy policy. On devices without Google Play services the app falls back
-    to Android's built-in location provider.</p>
+    <p>It does use two Google Play components: Play services location on
+    devices that have it, to get a better position fix, and the Play In-App
+    Update library to notice that a newer version has been published. Both are
+    part of the Google Play framework already on your phone and operate under
+    Google's own privacy policy. On devices without Google Play services the
+    app falls back to Android's built-in location provider and the update check
+    does nothing.</p>
   </section>
 
   <section>

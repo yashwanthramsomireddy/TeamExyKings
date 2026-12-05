@@ -1,26 +1,25 @@
 # Changelog
 
 All notable changes to KingLog. Versions follow `MAJOR.MINOR.PATCH`; the Android `versionCode` goes up by one for every build you ship.
-Only the latest version is kept here. Earlier versions are in git history. Install notes and pre-release reminders for this build are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+Only the latest version is kept here. Earlier versions are in git history, and the in-app list of every version is `core/Changelog.kt` (About ▸ Changelog). Install notes and pre-release reminders for this build are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
-## [2.3.0] (versionCode 13): 2026-11-11
-
-### Changed
-- **Compact is now the default layout** (`Prefs.Defaults.DENSITY = UiDensity.COMPACT`). The two choices in Settings ▸ Appearance ▸ Layout are now called **Roomy** and **Compact** (`SettingsParts.DENSITY_LABELS`); the stored names (`DEFAULT`, `COMPACT`) are unchanged, so nothing is migrated. A person who never touched the setting sees Compact after updating; anyone who picked a layout keeps it. *Reset settings to default* returns it to Compact.
-- **Compact Home keeps its charts.** The Finance line, the Fuel bars and the Vault bar are no longer hidden in Compact; they are drawn smaller (`HomeCards.kt`: line 46 dp instead of 64 dp, bars 20 dp instead of 26 dp, vault bar 24 dp instead of 32 dp). Only the spacing and the logo tile shrink.
-- **About ▸ Visit Website** opens `https://teamexykings.in/` (`Config.SITE_URL`, shown as `teamexykings.in`). Privacy Policy, Terms of Use, FAQ and Delete your data keep opening `https://teamexykings.in/King-Log/...` (`Config.PAGES`).
-- **Website:** `icon-192.png` is redrawn as a rounded dark tile with a larger mark (`tools/logo_geometry.py` `tile_svg`, `tools/make_icons.py`; `apple-touch-icon.png` and `icon-512.png` are regenerated too). The icon image is also removed from the top of `faq.html` and `account-deletion.html`, so all five pages now match (the browser-tab icon and link-preview image stay). `index.html` says 2.3.0 and names the layouts Compact (default) and Roomy.
-- FAQ (89 answers): *What is on the Home screen?* mentions the new buttons; the Compact-layout, text-size and "Where are the privacy policy and the terms?" answers are updated. The privacy policy names the layouts "Compact or Roomy" (`LegalData.kt` regenerated).
-- **Project folder layout** now matches the owner's own folder: the web pages and `assets/` sit in the project root, store artwork and listing text in `docs/play-store/`, demo import files in `docs/sample-data/`. Paths in `tools/*.py`, `LegalDataTest`, `LegalModel`, the READMEs and `LEGAL_AUDIT.md` follow. `README.md` and `CHANGELOG.md` are no longer shipped as separate copies for the website.
+## [2.5.0] (versionCode 17): 2026-12-03
 
 ### Added
-- **Home header: round `i` (About) and `?` (FAQ) buttons next to the Settings gear** (`HomeHeader` in `ui/home/HomeCards.kt`, `onAbout` / `onFaq` in `HomeScreen`, wired in `AppNav`). Settings ▸ About and FAQ are still there as before. The buttons have spoken labels for TalkBack.
+- **The Fuel Log remembers its two filters.** *Type* (All / Bikes / Cars) and *Vehicle* are saved in `Prefs` (`fuel_filter_type`, `fuel_filter_vehicle`; `Prefs.fuelType`, `fuelVehicle`, `setFuelFilter`) every time the person picks one, and read again when the Fuel Log opens, also after the app was closed. Records and Stats share the choice, as before.
+  - A saved choice is checked against today's vehicles by the new pure `FuelFilter.resolve`: a vehicle that was deleted, a vehicle that is not of the chosen type, or a type nobody owns any more shows as *All*. Nothing is written back by that check, so a slow first load of the vehicle list cannot wipe the saved choice.
+  - Choosing a different Type still sets Vehicle to All. *Reset settings to default* (and *Reset everything*) set both back to All. Like the other settings, the filters are not part of backups.
+- **Stats ▸ Export PDF.** A button under the All / 3M / 6M / 12M chips builds an A4 PDF of what the Stats tab shows for the current Type, Vehicle and period: title with the three filters and the date, total spent (with the this-month line), six tiles, Bikes vs Cars, monthly spend (stacked by vehicle, twelve months to a row), mileage and cost-per-km trends, and *Where the money went* (donut, bars and a table with a total row). White pages, dark text, page numbers; no list of fill-ups (the Excel export has those).
+  - New pure `domain/FuelReport.kt` (the numbers, from the same `FuelCalc` calls as the Stats tab) and `domain/FuelPdfLayout.kt` (what goes where on each page, with a text-width function passed in). New `backup/FuelPdf.kt` replays the result on Android's `PdfDocument`: no library, no permission, no internet, no Gradle sync. `Exporter.fuelStatsPdf` names the file `KingLog_Fuel_Stats_<date>.pdf`.
+  - Same flow as the other exports: Save-as screen, then the *File saved* box, which now has **Open** (an `ACTION_VIEW` of the cached copy through the existing FileProvider, with a read grant) next to **Share** and **Done**; Open is shown for PDFs only. A phone without a PDF app gets a message pointing to Share.
+  - `FuelStats.kt` now uses `FuelReport.monthCompareText` for the this-month line, so the screen and the PDF always say the same thing.
+- About ▸ Changelog has a 2.5.0 entry on top. FAQ: new *Can I save my Fuel stats as a PDF?*, and the answers about the filters, the Stats and Reset were extended (95 answers, regenerated `FaqData.kt` / `faq.html`). `privacy-policy.html` ("Last updated 3 December 2026"; `LegalData.kt` regenerated) lists the remembered filter under Preferences and mentions the PDF under Exports. `index.html` and the store text say 2.5.0.
 
 ### Removed (files to delete)
-- `ui/settings/AppsMarquee.kt`, `ui/settings/CreditsDialog.kt`, `ui/settings/TeamApps.kt`: old, unused files that nothing references any more.
+- None new. If you have not deleted them yet (2.4.0): `ui/settings/CreditsScreen.kt`, `ui/settings/AppsMarquee.kt`, `ui/settings/CreditsDialog.kt`, `ui/settings/TeamApps.kt`.
 
 ### Tests
-- 201 unit tests pass (no new ones; `HomeMathTest` and `LegalDataTest` still cover the Home maths and the in-app legal text). The Home header and cards were compiled against stand-in Android / Compose APIs only; `AppNav`, Settings, Welcome and the backup screens were reviewed by hand.
+- 250 unit tests pass (216 before): `FuelFilterTest` +7 (the saved-choice rules), new `FuelReportTest` (12: numbers match `FuelCalc`, months and stacking, bikes vs cars, range, empty range, trends with gaps, wording) and `FuelPdfLayoutTest` (15: every page element inside the page, section order, footers, long names, 60 months over several pages, empty range, axis ticks). The Android drawing code (`FuelPdf.kt`) and the new button and dialog code were not run (no Android SDK here); the pages were also rendered to images with Roboto metrics to check the look.
 
 ## Roadmap (not built; decide when you want them)
 - [ ] Vault ▸ Notes tab (a Notes tab only; or with import from .txt / .sdocx files and a review screen; or either plus a per-vehicle service checklist).

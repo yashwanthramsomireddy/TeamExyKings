@@ -31,7 +31,7 @@
 <div class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="meta">King QR · TeamExyKings<br>Last updated: 12 November 2026</p>
+  <p class="meta">King QR · TeamExyKings<br>Last updated: 5 December 2026</p>
 
   <div class="box">
     <p><strong>The short version:</strong> King QR collects nothing. It has no internet permission, no account and no analytics. Everything you scan or create stays on your phone until you delete it.</p>
@@ -59,6 +59,8 @@
     <li>You can refuse or revoke the permission at any time in Android Settings. Code generation continues to work without it.</li>
   </ul>
 
+  <p><strong>Scan from gallery.</strong> The Gallery button opens Android's own photo picker. King QR receives only the one picture you choose, with no storage or photo-library permission. It is read on your device to look for a code, then discarded. It is not copied, saved or uploaded.</p>
+
   <h2>4. Data stored on your device</h2>
   <p>The following is saved in the app's own private storage, readable only by King QR:</p>
   <ul>
@@ -83,15 +85,20 @@
   <p>When you tap Open on a scanned link, King QR hands it to your browser or another app of your choice. What happens next is governed by that app and that website, not by King QR. Always check a link before following it — a QR code can encode any address.</p>
 
   <h2>10. Third-party components</h2>
-  <p>King QR uses Google ML Kit's on-device barcode scanning and the ZXing encoding library. Both run locally on your device within the app, with no network calls from King QR. The app contains no advertising, attribution or analytics SDKs.</p>
+  <p>King QR uses Google ML Kit's on-device barcode scanning, the ZXing library (used to create codes and as a second on-device decoder for hard-to-read codes), and Google's Play In-App Updates library. ML Kit and ZXing run entirely within the app on your device. The update library talks only to the Play Store app already on your phone, as described below. King QR itself makes no network calls, and contains no advertising, attribution or analytics SDKs.</p>
 
-  <h2>11. Children</h2>
+  <h2>11. Update checks</h2>
+  <p>King QR asks the Google Play Store app already installed on your device whether a newer version of King QR has been published, using Google's Play In-App Updates library. This is a local request between two apps on your phone — King QR still has no <strong>INTERNET</strong> permission and makes no network call itself.</p>
+  <p>No personal information is sent in this check, and King QR receives nothing back except whether a newer version number exists. If the app was not installed from Google Play, the check simply returns nothing. Tapping Update opens the King QR listing in the Play Store, where Google's own privacy policy applies.</p>
+
+  <h2>12. Children</h2>
   <p>King QR is suitable for all ages and collects no information from anyone, children included.</p>
 
-  <h2>12. Changes to this policy</h2>
+  <h2>13. Changes to this policy</h2>
   <p>If this policy changes, the updated version will be posted here with a new date. Material changes will also be noted in the app's changelog.</p>
 
-  <h2>13. Contact</h2>
+  <h2>14. Contact</h2>
+  <p>The Support / Contact button in the app opens a draft in your own email app, with a subject and your app version, phone model and Android version filled in so a problem is easy to trace. King QR does not send it: nothing leaves your phone unless you read the draft, edit or delete any of it, and press send yourself.</p>
   <p>Questions about this policy: <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></p>
 
   <hr>

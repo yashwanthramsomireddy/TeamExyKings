@@ -1,9 +1,6 @@
 # King Estate changelog
 
-## 2.1.0 (build 12)
-- Navigation: About (i) and FAQ (?) icons added next to Settings in the bottom bar (still available inside Settings too)
-- Home: Building Kata calculator card moved to the bottom of the list (the calculator icon stays in the top bar)
-- Theme: default look is pitch black with a white accent; existing installs keep the accent they already chose (change it in Settings > Theme & accent colour)
-- About: Privacy Policy, Terms of Use and Visit website now use https://teamexykings.in/King-Estate/ and https://teamexykings.in/
-- About: the app icon is framed by four glowing corner brackets that blink, instead of round corner glows
-- Web pages: version and date updated; project LICENSE (all rights reserved) added
+## 2.2.3 (build 16)
+- FAQ: Building Kata card is now described at the bottom of Home; new answers for the icons at the top of Home, the "Exit App?" prompt and how to contact support (what the email includes); updated answers for the default look (pitch black, white accent), the About screen and "What information is collected"
+- Privacy Policy: new "Support emails (optional)" paragraph in section 4 and updated wording in sections 4 and 10; version and date updated on all three web pages
+- In-app Changelog: added 2.2.2 and 2.2.3 (history lives in util/Changelog.kt: add each release at the top)

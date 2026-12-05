@@ -11,12 +11,13 @@ sign-in, free forever.
 | Package | `com.teamexykings.kingpdfreader` |
 | Version | 1.0.0 (versionCode 1) |
 | Min SDK | 26 (Android 8.0) |
-| Target / Compile SDK | 35 |
+| Target / Compile SDK | 36 |
 | Language | Kotlin 2.1.0 |
 | UI | Jetpack Compose + Material 3 |
 | Architecture | MVVM with manual ViewModel factories |
 | Persistence | DataStore (Preferences), JSON-encoded lists |
 | PDF engine | `android.graphics.pdf.PdfRenderer` (platform) |
+| Update check | Play In-App Updates (`app-update-ktx`) |
 | Build | AGP 8.9.1 / Gradle 8.11.1 / JDK 17 |
 
 ---
@@ -30,7 +31,9 @@ sign-in, free forever.
 - Night mode: inverts the page for dark-room reading on AMOLED screens
 - Fit width or fit page layouts, with an optional gap between pages
 - Tap the middle to hide the toolbars; optional tap-the-edges to scroll
-- Page counter with a go-to-page dialog and a seek slider
+- Optional bottom bar (Settings > Page bar): editable page box, live seek slider and zoom buttons. Off by default; a page number shows bottom-left while swiping
+- Search inside the document and read a page aloud — Android 15+ only, see below
+- Share the open PDF from the reader
 
 **Organising**
 - Bookmarks per document, with rename, jump and delete
@@ -43,8 +46,16 @@ sign-in, free forever.
 - Clear recent files, clear all bookmarks
 - Back up and restore settings, recent files and bookmarks as JSON
 
+**Updates and exit**
+- Update notice when a newer build is published on Google Play — a card at the bottom of
+  About, and a one-time popup on Home, each shown once per released version
+- "More apps by TeamExyKings" on About opens the Play developer page
+- A back press on Home asks for confirmation before closing
+
 **By design**
-- No `INTERNET` permission is declared — the app cannot make network requests
+- No `INTERNET` permission is declared — the app makes no network requests. The update check
+  asks the installed Play Store app over on-device messaging, and only answers on a build
+  that Play installed
 - No storage permission: files arrive through Android's document picker, one at a time
 - No ads, no analytics, no crash reporting, no accounts
 - Theme locked to pure black (`#000000`) with a white accent; no light theme, no accent picker
@@ -69,16 +80,23 @@ app/
       MainActivity.kt
       data/
         AppDataStore.kt          DataStore repository: settings, recents, bookmarks, backup
+        ChangelogHistory.kt      Full in-app version history, never trimmed
         Models.kt                RecentFile, Bookmark, AppSettings, PageFit
       pdf/
         PdfDocumentSource.kt     PdfRenderer wrapper: mutex, LruCache, page measuring
+        PdfTextSource.kt         Text layer for search and read aloud (API 35+)
+      update/
+        UpdateRepository.kt      Play In-App Updates check, cached per process
+      util/
+        AppInfo.kt               Links, sharing, formatting
+        SpeechController.kt      On-device text-to-speech for read aloud
       ui/
         KingPdfReaderApp.kt      Navigation graph
         HomeViewModel.kt
         ReaderViewModel.kt
         SettingsViewModel.kt
         components/
-          Common.kt              PillButton, SectionCard, SettingsRow, GlowingAppIcon…
+          Common.kt              PillButton, AppDialog, SectionCard, SettingsRow, GlowingAppIcon…
           PinchZoom.kt           Pinch-only gesture modifier (Initial pass, 2+ pointers)
         screens/
           HomeScreen.kt
@@ -172,6 +190,20 @@ consumes nothing while a single finger is down. One-finger drags therefore fall 
 `LazyColumn` for normal scrolling, and only genuine two-finger pinches are claimed for zoom.
 
 ---
+
+## Text features and why they are version-gated
+
+Search and read aloud both need the text inside a PDF. Android's `PdfRenderer` had no text
+API at all until API 35, which added `PdfRenderer.Page.getTextContents()` and `searchText()`.
+Below that the platform hands over pages as images only.
+
+`PdfTextSource.isSupported()` is the single gate; when it returns false the reader hides both
+controls rather than showing them doing nothing. No third-party PDF engine is bundled, which
+is what keeps the app small and dependency-free.
+
+One extension is available if the coverage matters: `PdfRendererPreV` carries the same text
+methods and is reachable on Android 12 to 14 where SDK extension 13 is present. That is a
+parallel renderer class, so it is a deliberate follow-up rather than part of this build.
 
 ## Licence
 

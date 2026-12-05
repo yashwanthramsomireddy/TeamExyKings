@@ -32,6 +32,7 @@ Free forever · No ads · No subscription · No sign-in · No internet permissio
 | Camera | CameraX 1.4.1 |
 | Detection | Google ML Kit Barcode Scanning (bundled, on-device) |
 | Encoding | ZXing core |
+| Updates | Google Play In-App Updates (`app-update`) |
 | Splash | AndroidX SplashScreen API |
 | Build | AGP 8.9.1, Gradle 8.11.1, JDK 17 |
 | SDK | minSdk 29, targetSdk 36, compileSdk 36 |
@@ -55,7 +56,7 @@ Package: `com.teamexykings.kingqr`
 │           ├── MainActivity.kt
 │           ├── data/
 │           │   ├── model/        ScanRecord, ContentKind, payload types
-│           │   └── repo/         DataStore, SettingsRepository, HistoryRepository
+│           │   └── repo/         DataStore, Settings/History/Update repositories
 │           ├── qr/               BarcodeAnalyzer, QrGenerator, PayloadParser, PayloadBuilder
 │           ├── ui/
 │           │   ├── about/        About, Credits, Changelog, AppLinks
@@ -73,7 +74,7 @@ Package: `com.teamexykings.kingqr`
 ├── privacy-policy.html
 ├── terms-of-service.html
 ├── CHANGELOG.md
-├── RELEASE_NOTES_1.0.0.md
+├── RELEASE_NOTES_1.1.1.md
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties
@@ -111,6 +112,8 @@ If they are absent, the release build falls back to the debug signing config so 
 
 There is deliberately no `INTERNET` permission. Saving generated images uses MediaStore, which needs no permission on API 29+.
 
+The update check uses Google's Play In-App Updates library, which communicates with the Play Store app already installed on the device over IPC rather than over the network — so it needs no permission either, and only returns anything when the app was installed from Google Play.
+
 ---
 
 ## Privacy design
@@ -118,6 +121,7 @@ There is deliberately no `INTERNET` permission. Saving generated images uses Med
 - Camera frames are analysed in memory and discarded; nothing is recorded or written to storage.
 - History and settings live in the app's private DataStore.
 - No analytics, no crash reporting, no advertising SDKs, no network calls.
+- The update check sends no personal data; it only learns whether a newer versionCode is published.
 - Backup and restore is a plain JSON file the user picks a location for.
 
 ---

@@ -36,7 +36,7 @@
   <a class="back" href="index.html">&larr; King Random</a>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">King Random &middot; Effective 12 November 2026 &middot; Last updated 12 November 2026</p>
+  <p class="meta">King Random &middot; Effective 12 November 2026 &middot; Last updated 20 November 2026</p>
 
   <div class="box">
     <p><strong>In short: King Random collects nothing.</strong> The app has no internet permission,
@@ -76,10 +76,25 @@
   app's data or uninstalling King Random removes all of it permanently.</p>
 
   <h2>4. Internet access</h2>
-  <p>King Random does not request the <strong>INTERNET</strong> permission. It is technically
-  incapable of sending data anywhere. The app requests no runtime permissions of any kind.</p>
+  <p>King Random does not request the <strong>INTERNET</strong> permission, so it cannot open a
+  network connection or send your data anywhere. The app requests no runtime permissions of any
+  kind. The one exception to being entirely self-contained is the update check described in
+  section 5, which asks the Play Store app already on your device — King Random itself still
+  reaches no network.</p>
 
-  <h2>5. Backup and restore</h2>
+  <h2>5. Update checks</h2>
+  <p>King Random uses Google Play's <strong>In-App Updates</strong> library to find out whether a
+  newer version of the app has been published. This asks the Google Play Store app already
+  installed on your device, over local inter-process communication on the phone itself. It does
+  not contact any TeamExyKings server, and the app still does not hold the
+  <strong>INTERNET</strong> permission.</p>
+  <p>No personal information is involved: the only thing King Random learns back is whether a newer
+  version code exists. The app records that version number locally so the home-screen prompt is
+  shown only once per release. The check works only when the app was installed from Google Play;
+  on a sideloaded build it simply reports nothing. Any communication the Play Store app itself
+  makes is governed by Google's privacy policy.</p>
+
+  <h2>6. Backup and restore</h2>
   <p>The Settings screen can write a single JSON backup file containing your history, wheels,
   saved lists, coin stats and settings. You choose where that file is saved through Android's own
   file picker, and you control it completely from then on. King Random does not upload it, read it
@@ -89,36 +104,38 @@
   app's data in your own Google account backup. That is a function of your device and your Google
   account settings, governed by Google's privacy policy, not by TeamExyKings.</p>
 
-  <h2>6. Third-party services</h2>
+  <h2>7. Third-party services</h2>
   <p>King Random contains no advertising SDKs, no analytics SDKs, no social media SDKs and no
-  payment processing. No third party receives data from this app.</p>
+  payment processing. The only Google library included is the Play In-App Updates library
+  described in section 5, which talks to the Play Store app on your own device. No third party
+  receives personal data from this app.</p>
   <p>Links in the About screen (website, privacy policy, terms, Play Store listing) open in your
   browser or in the Play Store app. Once you follow a link, the privacy policy of that destination
   applies. The Support / Contact button opens your own email app with a message pre-filled; nothing
   is sent until you send it.</p>
 
-  <h2>7. Children's privacy</h2>
+  <h2>8. Children's privacy</h2>
   <p>King Random is suitable for general audiences and contains no advertising, no purchases and
   no user-generated content from anyone else. As the app collects no information whatsoever, it
   collects nothing from children either.</p>
 
-  <h2>8. Your rights</h2>
+  <h2>9. Your rights</h2>
   <p>Because no personal data is collected or held by TeamExyKings, there is nothing for us to
   access, correct, export or delete on your behalf. All data lives on your device and is entirely
   under your control: clear it from the app's Settings screen, clear the app's storage from Android
   Settings, or uninstall the app.</p>
 
-  <h2>9. Security</h2>
+  <h2>10. Security</h2>
   <p>Your King Random data is protected by Android's application sandbox, which prevents other
   apps from reading it. A backup file you export is a plain, readable JSON file — store it
   somewhere you are comfortable with.</p>
 
-  <h2>10. Changes to this policy</h2>
+  <h2>11. Changes to this policy</h2>
   <p>If this policy changes, the updated version will be published at this address with a new
   "last updated" date. Continued use of the app after a change means you accept the updated
   policy.</p>
 
-  <h2>11. Contact</h2>
+  <h2>12. Contact</h2>
   <p>Questions about this policy or about King Random:
   <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></p>
 

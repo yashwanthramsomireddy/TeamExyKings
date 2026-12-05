@@ -15,6 +15,8 @@ A free, offline drawing and coloring app for kids, built by Yashwanth Ram Somire
 - Navigation Compose
 - AndroidX SplashScreen API
 - kotlinx.serialization for the backup JSON format
+- Google Play In-App Updates (`com.google.android.play:app-update-ktx`) for the "update
+  available" check - no INTERNET permission added, only works on Play-installed builds
 - Min SDK 29, Target SDK 36, AGP 8.9.1, Gradle 8.11.1
 
 ## Project layout

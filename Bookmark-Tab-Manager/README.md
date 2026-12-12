@@ -117,6 +117,8 @@ Try Pro free for 1 hour from any new tab — no payment required.
 
 Works identically on **Chrome** and **Firefox** — one license key activates on both. Available worldwide; pricing shown in INR via Razorpay.
 
+📱 **Android:** BTM comes built into **King Browser**, our own Android browser with built-in extension support (currently in testing, not yet public). Regular Firefox for Android cannot replace the new tab page, so the full dashboard is desktop and King Browser only. Android browsers do not share bookmarks with extensions, so on Android import your bookmarks from an exported HTML file (Restore HTML backup, or Paste Bookmarks HTML).
+
 ## Privacy
 
 Your bookmarks, folders, and settings are stored locally in your browser and never leave your device. A small, clearly-scoped set of features (Pro license validation, the weather widget, AI Auto-Categorize, Google Drive Backup) send only the minimum data needed to work — see the full [Privacy Policy](https://teamexykings.in/Bookmark-Tab-Manager/privacy-policy.html) for exactly what's sent, when, and why.

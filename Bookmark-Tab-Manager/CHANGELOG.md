@@ -2,7 +2,35 @@
 
 All notable changes to Bookmark Tab Manager.
 
-## v4.2 — November 2026 (Latest)
+## v5.0 — December 2026 (Latest)
+
+- **New:** Android support via King Browser. A welcome-screen note explains that Android browsers do not share bookmarks with extensions and points to 📄 Restore HTML backup (or 📋 Paste Bookmarks HTML) to bring bookmarks in.
+- **New:** FAQ entry "How do I import my bookmarks on Android (King Browser)?" in the app and on the website.
+
+## v4.4.3 — December 2026
+
+- **New:** "Paste Bookmarks HTML" in Settings → Import & Backup (and on the welcome screen when the browser does not share bookmarks) — paste the contents of an exported bookmarks file instead of picking it. Works on any browser, including Android.
+
+## v4.4.2 — December 2026
+
+- **Fixed:** Welcome screen — if the browser does not let extensions read bookmarks (e.g. Firefox on Android), BTM now explains this and offers to import a bookmarks HTML file instead of silently loading the sample template.
+- **Fixed:** Importing a bookmarks HTML file is more reliable on Android: the file picker is attached to the page, every read has a time limit with several fallbacks, and the diagnostics report appears straight away.
+
+## v4.4.1 — December 2026
+
+- **Changed:** The orange offer banner shows for 10 seconds, then shrinks to a small jiggling 🎉 icon beside the theme toggle — tap it to see the offer again. It no longer covers the clock on phones, and goes away once you upgrade.
+- **Changed:** The search-box calculator uses a built-in safe evaluator (no behaviour change). Import Bookmarks HTML gained an on-screen diagnostics report (press and hold the import button for about a second to toggle) to help troubleshoot Android hosts.
+
+## v4.4 — December 2026
+
+- **Fixed:** Import Bookmarks HTML is more tolerant — it reads the file in more ways (helps on Firefox for Android), handles any tag case, deep nesting and very long icon data, and shows a clear diagnostic if a file cannot be read.
+- **New:** Android — BTM now runs inside King Browser, our own Android browser with built-in extension support (currently in testing). New FAQ entry in Settings.
+
+## v4.3 — December 2026
+
+- **New (Firefox):** The add-on now declares Firefox for Android support so it can be found and installed there. Firefox for Android cannot replace the new tab page, so the full dashboard remains desktop-only. No changes for Chrome.
+
+## v4.2 — November 2026
 
 - **Changed:** Website, Privacy Policy and Guide links now point to the new TeamExyKings website (teamexykings.in/Bookmark-Tab-Manager).
 

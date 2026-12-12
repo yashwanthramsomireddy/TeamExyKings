@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>King Browser — TeamExyKings</title>
 <style>
-  :root { --bg:#000000; --card:#121212; --text:#ffffff; --muted:#a0a0a0; --accent:#00e5ff; }
+  :root { --bg:#000000; --card:#121212; --text:#ffffff; --muted:#a0a0a0; --accent:#ffffff; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
   header { padding: 64px 24px 32px; text-align:center; }
@@ -18,30 +18,58 @@
   .card h3 { margin:0 0 8px; font-size:1.05rem; }
   .card p { margin:0; color:var(--muted); font-size:0.92rem; }
   footer { text-align:center; padding:32px 24px; color:var(--muted); font-size:0.85rem; border-top:1px solid #1a1a1a; }
-  footer a { color:var(--accent); text-decoration:none; margin:0 10px; }
-  .icon { width:72px; height:72px; margin:0 auto; border-radius:22px; background:#000; border:1px solid #1a1a1a; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 40px rgba(0,229,255,0.25); }
+  footer a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; margin:0 10px; }
+  section.credits { margin-top:48px; }
+  section.credits h2 { font-size:1.3rem; margin:0 0 8px; }
+  section.credits p, section.credits li { color:var(--muted); font-size:0.92rem; }
+  section.credits ul { padding-left:20px; }
+  section.credits strong { color:var(--text); }
+  .icon { width:72px; height:72px; margin:0 auto; border-radius:22px; background:#000; border:1px solid #1a1a1a; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 40px rgba(255,255,255,0.10); }
 </style>
 </head>
 <body>
   <header>
-    <div class="icon">🌐</div>
+    <div class="icon"><img src="icon.png" alt="King Browser logo" width="72" height="72" style="border-radius:22px"></div>
     <h1>King Browser</h1>
-    <p>A simple, no-frills Android browser with extension support, built for technically confident users who want direct control — not a kid-friendly or filtered browser. No ads, no account required, no analytics in the browser itself.</p>
+    <p>A simple, fast Android browser with extension support, built for technically confident adults who want direct control. It has no content filtering or parental controls, and it is not a kid-friendly browser.</p>
     <span class="badge">Free forever · No ads · No login · 18+</span>
   </header>
   <main>
     <div class="grid">
-      <div class="card"><h3>Tabs &amp; private browsing</h3><p>Open multiple tabs and a private tab that doesn't save history.</p></div>
-      <div class="card"><h3>Bookmarks &amp; history</h3><p>Save pages for later and revisit anything you've browsed.</p></div>
-      <div class="card"><h3>Extensions</h3><p>Bookmark Tab Manager (BTM) runs as a built-in extension, on by default.</p></div>
+      <div class="card"><h3>Home page &amp; tabs</h3><p>A start page with search, voice search and your own bookmark shortcuts. Pick a tab grid with previews, a small grid or a list, search your tabs, swipe to close one, or close them all at once.</p></div>
+      <div class="card"><h3>Bookmarks &amp; history</h3><p>Organise bookmarks in folders, import or export them, and back them up to a file. Browse a compact history and clear it any time.</p></div>
+      <div class="card"><h3>Extensions</h3><p>Bookmark Tab Manager (BTM), made by TeamExyKings, is one tap away in Settings → Extensions and installs from Firefox Add-ons. Add other extensions from Firefox Add-ons — only extensions that work on Firefox for Android will run. To load your bookmarks into BTM on your phone, use BTM's Restore HTML backup button on its first screen (the Import button is for desktop browsers).</p></div>
+      <div class="card"><h3>Incognito</h3><p>Browse without saving history or cookies. Incognito tabs have their own tab group, a temporary history that disappears when you close them, and blocked screenshots.</p></div>
       <div class="card"><h3>Pitch Black theme</h3><p>True-black default theme plus White and System options, with a custom accent colour.</p></div>
-      <div class="card"><h3>Find in page, desktop site</h3><p>Search within a page and switch any site to its desktop layout.</p></div>
-      <div class="card"><h3>Private by design</h3><p>No ads, no account, no analytics in the browser — plus built-in tracker blocking.</p></div>
+      <div class="card"><h3>Page tools</h3><p>Find in page, desktop site, translate a page, adjust text size, and a magnifier that always allows pinch-to-zoom.</p></div>
+      <div class="card"><h3>Text &amp; HTML viewer</h3><p>Open .txt, .html, .json and code files from your file manager in King Browser, with line numbers, an editor, undo/redo and find. Edits are saved as copies, never over the original.</p></div>
+      <div class="card"><h3>Links open your apps</h3><p>Tap a phone number, email address, WhatsApp, Telegram or payment link on a page and it opens in the right app on your phone.</p></div>
+      <div class="card"><h3>Full screen reading</h3><p>The address bar and bottom bar slide away as you scroll down and return when you scroll up. Or switch on Full screen from the menu to hide everything, including Android's own bars.</p></div>
+      <div class="card"><h3>Privacy tools</h3><p>No ads, no account and no analytics in the browser. Settings has tracker blocking (Off, Standard, Strict) and an HTTPS-only mode. Websites you visit can still collect their own data.</p></div>
     </div>
+    <section class="credits" id="credits">
+      <h2>Credits</h2>
+      <p>King Browser is designed and built by <strong>Yashwanth Ram Somireddy</strong> under the <strong>TeamExyKings</strong> brand. The app's interface, wording, icons and code are original work. It stands on the following open-source and third-party software:</p>
+      <ul>
+        <li><strong>GeckoView</strong> by Mozilla: the engine that displays web pages and runs extensions, under the Mozilla Public License 2.0.</li>
+        <li><strong>Firefox Add-ons</strong> (addons.mozilla.org), run by Mozilla: where extensions are installed from. Each extension belongs to its author.</li>
+        <li><strong>Bookmark Tab Manager (BTM)</strong>, made by TeamExyKings: an optional extension, not built into the browser.</li>
+        <li><strong>Kotlin, Jetpack Compose, Material Design 3 and AndroidX</strong> (Room, DataStore, Navigation, Lifecycle) under the Apache License 2.0.</li>
+        <li><strong>Material Symbols</strong>, Google's icon set, under the Apache License 2.0.</li>
+        <li><strong>Inter, Nunito, Poppins, JetBrains Mono and Space Grotesk</strong> fonts under the SIL Open Font License 1.1.</li>
+        <li><strong>Google Play In-App Updates</strong>, used only to check for a newer version of copies installed from Google Play.</li>
+      </ul>
+      <p>Voice search uses your phone's own speech service, and Translate opens the page through Google Translate. Both run only when you tap them.</p>
+    </section>
+    <section class="credits" id="disclaimer">
+      <h2>Not affiliated</h2>
+      <p>King Browser is an independent app. It is not affiliated with, endorsed by or sponsored by Mozilla, Google or any other company named on this page. Firefox and Firefox Add-ons are trademarks of Mozilla. All other product names and trademarks belong to their owners and are used only to describe what King Browser works with.</p>
+    </section>
     <p style="color:var(--muted); font-size:0.85rem; margin-top:32px; text-align:center;">King Browser is intended for users aged 18 and over. It has no built-in content filtering or parental controls.</p>
   </main>
   <footer>
     <div>
+      <a href="#credits">Credits</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms-of-service.html">Terms of Use</a>
       <a href="mailto:Yashwanthramsomireddy@gmail.com">Contact</a>

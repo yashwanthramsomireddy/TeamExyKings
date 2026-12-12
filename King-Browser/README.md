@@ -25,6 +25,9 @@ A lightweight Android browser under the TeamExyKings brand. Free forever, no ads
 4. First sync will download GeckoView (~tens of MB per ABI) from Mozilla's Maven repo — make sure that's reachable.
 
 ## Text / HTML viewer
+
+From v2.0.1, a complete HTML page opened from a file manager is shown as a page; other files open in the editor. Menu → "Edit file (view source)" opens the editor for the page's file.
+
 A VIEW intent filter (content:// and file://, `text/*`, JSON, XML, JavaScript) makes Android offer King Browser for text-like files. `MainActivity.readExternalLink` stores the Uri in `KingBrowserApp.pendingTextFile` and navigates to `Routes.TEXT_VIEWER` (`ui/screens/textviewer/TextViewerScreen.kt`): line-number gutter, monospace editor, undo/redo, find, text size, Save a copy to Downloads (the original is never written), and for HTML "Open as web page" (data: URL). Limit 2 MB; binary files are refused. Untested on device.
 
 ## Full screen
@@ -58,7 +61,7 @@ docs/store-assets/ icon-512.png, feature-graphic-1024x500.png — for the
                    Play Console store listing
 ```
 
-## Known gaps in this v2.0 build (expected — report anything beyond these)
+## Known gaps in this v2.0.1 build (expected — report anything beyond these)
 
 - Other extensions install from Firefox Add-ons or a pasted .xpi link and need the user's approval. Only extensions that work on Firefox for Android will run. The add-on install flow (WebExtensionController install + PromptDelegate) is new in 1.0.9 and needs on-device testing.
 - Backup is bookmarks only (King_bookmarks.html). Settings and history are not backed up. Restore adds missing bookmarks and never deletes existing ones.

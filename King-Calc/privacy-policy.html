@@ -46,7 +46,7 @@
     <span class="badge">King Calc — Privacy Policy</span>
     <h1>Privacy Policy for King Calc</h1>
     <p class="meta">
-      Effective date: 5 November 2026<br />
+      Effective date: 10 December 2026<br />
       Developer: Yashwanth Ram Somireddy, TeamExyKings<br />
       Website: <a href="https://teamexykings.in">teamexykings.in</a><br />
       Contact: <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
@@ -73,12 +73,14 @@
   <p>None. We do not collect your name, email, phone number, location, contacts, files, photos, device identifiers or advertising ID.</p>
 
   <h2>Network requests</h2>
-  <p>The only network request King Calc makes is to fetch currency exchange rates from the free ExchangeRate-API open-access service (open.er-api.com).</p>
+  <p>King Calc makes a network request only when a screen that needs live data is open, and only to fetch rates — never anything you've typed or any personal information:</p>
   <ul>
-    <li>The request does not include any personal information or data you have entered.</li>
-    <li>As with any internet request, the rates service can see your device's IP address. We do not receive, log or use this information. Their handling is governed by their own policy.</li>
-    <li>If you never open the Currency screen, no request is made. If you are offline, the app uses the last saved rates.</li>
+    <li><strong>Currency rates:</strong> from the free ExchangeRate-API open-access service (open.er-api.com), when the Currency screen is open.</li>
+    <li><strong>Live Spot gold/silver rates:</strong> from an unofficial, keyless feed on goldprice.org, when the Gold/Silver tab (Live Spot) is open.</li>
+    <li><strong>Gold Shop Price (Chennai/Delhi/Mumbai, India only):</strong> from our own small backend service (rate-api), which separately pulls public rates from livechennai.com and goldmeter.in on a schedule and only ever returns the latest cached rate — no personal data is sent to or read from it.</li>
+    <li><strong>Inflation data:</strong> from the World Bank's public Open Data API (data.worldbank.org), when the Inflation tab is open.</li>
   </ul>
+  <p>As with any internet request, these services (and ours) can see your device's IP address as a normal part of serving the request. We do not log or use this information ourselves, and we don't ask our backend to track it either. Each of these services' own handling is governed by their own policy where applicable. If you are offline, the app uses the last saved rates for whichever of these it has already fetched.</p>
 
   <h2>Update check</h2>
   <p>King Calc checks whether a newer version is available using Google Play's own In-App Updates service, which runs through the on-device Play Store app rather than a network request King Calc makes itself. It only works when King Calc was installed through Google Play, and no data about you or your device is sent to us as part of it.</p>
@@ -101,8 +103,14 @@
   <h2>Third-party services</h2>
   <ul>
     <li><strong>ExchangeRate-API (currency rates):</strong> described above. Their terms and privacy practices apply to that request: <a href="https://www.exchangerate-api.com/terms">exchangerate-api.com/terms</a></li>
-    <li><strong>None</strong> otherwise — no advertising networks, analytics, crash-reporting or tracking SDKs are included.</li>
+    <li><strong>goldprice.org (Live Spot gold/silver):</strong> an unofficial, keyless public feed, described above.</li>
+    <li><strong>World Bank Open Data (inflation):</strong> a public API, described above.</li>
+    <li><strong>rate-api (Gold Shop Price):</strong> a backend we run ourselves, not a third party — described above.</li>
+    <li><strong>No other third parties</strong> — no advertising networks, analytics, crash-reporting or tracking SDKs are included.</li>
   </ul>
+
+  <h2>Support emails</h2>
+  <p>Tapping "Contact support" in the app opens your own email app with a pre-filled message to our support email. That message includes King Calc's version number and basic device details (manufacturer, model, Android version) so we can help you faster. This is sent directly from your email app to us when you choose to send it — King Calc does not transmit this itself, and nothing is sent unless you tap send.</p>
 
   <h2>Donations</h2>
   <p>The Donate screen opens a Razorpay or PayPal payment page in your browser, entirely outside the app, depending on which option you choose. King Calc does not collect, see or store any payment, card, UPI or bank information &mdash; that is handled by Razorpay or PayPal under their own privacy policies and terms. Donating is optional and does not unlock anything; every feature is already free. The on-screen thank-you message appears whenever that browser page is closed and is not a confirmation that a payment was made.</p>

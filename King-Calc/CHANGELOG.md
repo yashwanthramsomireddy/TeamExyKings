@@ -4,7 +4,7 @@ All notable changes to King Calc are documented here. Older released versions ar
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
-## [6.4.9] (versionCode 72)
+## [6.5] (versionCode 75)
 
-### Fixed
-- "Update available" popup: the "Update" button's text could be invisible (white-on-white) with a White accent color, the same bug as the Exit App popup fixed in 6.4.6. Audited every other accent-colored button in the app for this same pattern — this was the only one left; all others already use the correct auto-contrast text color.
+### Added
+- New feature: "Keep screen on" option in Settings, under Always on. Stops the screen from sleeping while the app is open. It's session-only by design — always starts off when you reopen the app, and never stays on in the background.

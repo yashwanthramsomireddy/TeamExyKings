@@ -2,10 +2,14 @@
 
 All notable changes to Bookmark Tab Manager.
 
-## v5.0 — December 2026 (Latest)
+## v5.1 — December 2026 (Latest)
 
-- **New:** Android support via King Browser. A welcome-screen note explains that Android browsers do not share bookmarks with extensions and points to 📄 Restore HTML backup (or 📋 Paste Bookmarks HTML) to bring bookmarks in.
-- **New:** FAQ entry "How do I import my bookmarks on Android (King Browser)?" in the app and on the website.
+- **New:** Clearer browser support — BTM supports exactly three browsers: Google Chrome (desktop), Mozilla Firefox (desktop) and King Browser (Android). New FAQ "Which browsers does Bookmark Tab Manager support?" and every mention now says King Browser (Android).
+
+## v5.0 — December 2026
+
+- **New:** King Browser (Android) support. A welcome-screen note explains that Android browsers do not share bookmarks with extensions and points to 📄 Restore HTML backup (or 📋 Paste Bookmarks HTML) to bring bookmarks in.
+- **New:** FAQ entry "How do I import my bookmarks on King Browser (Android)?" in the app and on the website.
 
 ## v4.4.3 — December 2026
 
@@ -24,7 +28,7 @@ All notable changes to Bookmark Tab Manager.
 ## v4.4 — December 2026
 
 - **Fixed:** Import Bookmarks HTML is more tolerant — it reads the file in more ways (helps on Firefox for Android), handles any tag case, deep nesting and very long icon data, and shows a clear diagnostic if a file cannot be read.
-- **New:** Android — BTM now runs inside King Browser, our own Android browser with built-in extension support (currently in testing). New FAQ entry in Settings.
+- **New:** Android — BTM now runs inside King Browser (Android), our own Android browser with built-in extension support (currently in testing). New FAQ entry in Settings.
 
 ## v4.3 — December 2026
 

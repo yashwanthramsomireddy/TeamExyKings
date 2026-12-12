@@ -2,7 +2,7 @@
 
 **Current version:** see [CHANGELOG.md](./CHANGELOG.md) for full version history.
 
-A beautiful, fast new-tab replacement for Chrome and Firefox — organize bookmarks into folders and spaces, with a customizable clock, weather, themes, and productivity tools built in.
+A beautiful, fast new-tab replacement for desktop Chrome and Firefox and King Browser (Android) — organize bookmarks into folders and spaces, with a customizable clock, weather, themes, and productivity tools built in.
 
 - 🌐 [Chrome Web Store](https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj)
 - 🦊 [Firefox Add-ons](https://addons.mozilla.org/en-GB/firefox/addon/bookmark-tab-manager-fx/)
@@ -115,9 +115,15 @@ Try Pro free for 1 hour from any new tab — no payment required.
 
 ## Availability
 
-Works identically on **Chrome** and **Firefox** — one license key activates on both. Available worldwide; pricing shown in INR via Razorpay.
+BTM supports three browsers:
 
-📱 **Android:** BTM comes built into **King Browser**, our own Android browser with built-in extension support (currently in testing, not yet public). Regular Firefox for Android cannot replace the new tab page, so the full dashboard is desktop and King Browser only. Android browsers do not share bookmarks with extensions, so on Android import your bookmarks from an exported HTML file (Restore HTML backup, or Paste Bookmarks HTML).
+- 🌐 **Google Chrome** (desktop)
+- 🦊 **Mozilla Firefox** (desktop)
+- 📱 **King Browser** (Android) — BTM comes built in (King Browser is currently in testing, not yet public)
+
+One Pro license key activates on all three. Available worldwide; pricing shown in INR via Razorpay. Other browsers are not officially supported.
+
+On King Browser (Android), the browser does not share its bookmarks with extensions, so import yours from an exported HTML file (Restore HTML backup, or Paste Bookmarks HTML).
 
 ## Privacy
 

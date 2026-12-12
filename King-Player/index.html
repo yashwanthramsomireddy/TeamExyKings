@@ -96,12 +96,36 @@
         <p>MP3, FLAC, AAC, M4A, WAV, OGG and Opus, found automatically through Android's own media library.</p>
       </div>
       <div class="card">
-        <h3>Four-corner visualizer</h3>
-        <p>Rainbow arcs sweep clockwise around every corner of Now Playing and pulse while the track runs.</p>
+        <h3>Visuals that move with the sound</h3>
+        <p>Ten for the middle of the screen &mdash; analyser, scope, petals, VU needles, tape reels, spiral, radial ring and more &mdash; plus edge lighting, a bottom wave bar, and a wave that sweeps across the whole app in one of nine patterns.</p>
+      </div>
+      <div class="card">
+        <h3>Themes</h3>
+        <p>Pitch black by default, a white theme, or any background colour you pick, with an accent to match. Colours that would vanish into the page are moved until they can be read.</p>
+      </div>
+      <div class="card">
+        <h3>Tag editor</h3>
+        <p>Fix a wrong title, artist, album, year, genre or cover art &mdash; written into the MP3 itself, so the correction travels with the file. A whole folder or album at once, with the per-track fields left alone.</p>
+      </div>
+      <div class="card">
+        <h3>Speed and pitch</h3>
+        <p>Half speed to triple speed. Pitch stays where it is by default, follows the speed if you want the tape effect, or moves on its own to transpose.</p>
+      </div>
+      <div class="card">
+        <h3>Smart playlists</h3>
+        <p>Playlists that fill themselves from rules you set &mdash; by artist, album, genre, year, length or how often you have played something.</p>
       </div>
       <div class="card">
         <h3>Equalizer</h3>
-        <p>Normal, Rock, Pop, Jazz, Classical, Vocal and Bass Boost, plus free-form bands and a spatial widening effect. It knows whether you are on headphones or the phone speaker and offers what actually helps.</p>
+        <p>Normal, Rock, Pop, Jazz, Classical, Vocal and Bass Boost, plus free-form bands and a spatial widening effect. It knows whether you are on headphones or the phone speaker, and can remember a different preset for each one &mdash; speaker, wired, Bluetooth, USB and car &mdash; switching as you plug and unplug.</p>
+      </div>
+      <div class="card">
+        <h3>Tag editor, with undo</h3>
+        <p>Edit a track's tags, or a whole folder at once, written into the file itself. Every write is kept for 24 hours in Tag history and goes back with one tap &mdash; a bulk edit as one batch. The audio is copied across untouched, so nothing is ever re-encoded.</p>
+      </div>
+      <div class="card">
+        <h3>ReplayGain</h3>
+        <p>Where a file carries a loudness figure a tagger measured, King Player can use it, per track or per album, with a pre-amp. Files without one are left exactly as they are &mdash; nothing is analysed behind your back.</p>
       </div>
       <div class="card">
         <h3>Lyrics</h3>
@@ -165,10 +189,10 @@
     <h2>Privacy by construction</h2>
     <p class="sub">There is nothing to opt out of.</p>
     <ul class="plain">
-      <li><strong>No network calls.</strong> The app never contacts a server. Not for ads, not for analytics, not for updates.</li>
+      <li><strong>No internet permission.</strong> King Player does not declare <code>INTERNET</code>, so it cannot contact a server for ads, analytics or anything else. The one exception is Google&rsquo;s own Play In-App Updates check, which runs inside the Play Store app and not inside King Player &mdash; see the <a href="privacy-policy.html">privacy policy</a>.</li>
       <li><strong>No account.</strong> Nothing to sign up for and nothing to sign in to.</li>
       <li><strong>No analytics or crash reporting.</strong> No third-party SDKs of any kind.</li>
-      <li><strong>Your files stay yours.</strong> Media is read from the device and played. It is never copied, uploaded or indexed elsewhere.</li>
+      <li><strong>Your files stay yours.</strong> Media is read from the device and played. It is never copied, uploaded or indexed elsewhere. The tag editor writes to files you choose, on the device, after Android has asked you &mdash; and copies the audio across untouched rather than re-encoding it.</li>
       <li><strong>No microphone permission at all.</strong> The visuals read the player's own output as it plays, so nothing is captured and nothing is recorded.</li>
     </ul>
   </div>

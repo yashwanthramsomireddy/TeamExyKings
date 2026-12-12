@@ -32,7 +32,7 @@
 <header>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="meta">King Player · TeamExyKings · Last updated 20 November 2026</p>
+    <p class="meta">King Player · TeamExyKings · Last updated 12 December 2026</p>
   </div>
 </header>
 
@@ -61,30 +61,37 @@
     <li><strong>Foreground service</strong> and <strong>media playback service</strong> — to keep playing when the screen is off or another app is in front.</li>
     <li><strong>Notifications</strong> — to show the playback notification with play, pause, previous and next.</li>
     <li><strong>Wake lock</strong> — to stop the system suspending playback mid-track.</li>
+    <li><strong>Modify audio settings</strong> (<code>MODIFY_AUDIO_SETTINGS</code>) — for the equalizer, the bass boost and the spatial widening effect, which attach to the app&rsquo;s own audio session and affect nothing else on the device.</li>
+    <li><strong>Write settings</strong> (<code>WRITE_SETTINGS</code>) — only so &ldquo;Set as ringtone, alarm or notification&rdquo; can work. Android does not grant this at install: it sends you to a system screen where you allow it yourself, and that screen only lists apps that declare it. Nothing else in King Player uses it, and the app never changes a setting you did not ask it to.</li>
     <li>The home-screen widget reads only what is already playing and stores nothing of its own.</li>
     <li><strong>No microphone permission.</strong> King Player does not declare <code>RECORD_AUDIO</code> and cannot record audio. The visuals that move with the music read the player's own output as it plays, inside the app, which needs no permission at all. Earlier versions did declare it, because Android's Visualizer API required it even to read an app's own playback; that API is no longer used.</li>
   </ul>
 
-  <h2>5. Internet access and the update check</h2>
+  <h2>5. Editing your files</h2>
+  <p>King Player can write to media files you choose, in two places: &ldquo;Set as ringtone, alarm or notification&rdquo;, which saves a copy into your Ringtones folder, and the tag editor, which writes a title, artist, album, year, genre, comment or cover art into an MP3 you are editing.</p>
+  <p>Both happen on the device, and nothing is sent anywhere &mdash; the app has no internet permission to send it with. Android asks for your permission the first time the app writes to a file it did not create, and shows you which file or files it is.</p>
+  <p>The tag editor rewrites only the tag. The audio itself is copied across byte for byte, never decoded and re-encoded, so editing a track does not reduce its quality however many times you do it. The whole new file is assembled before the original is touched. Since version 3.11.0 there is an undo: the tag that was replaced is kept on the device for 24 hours, in the app's own private storage, so a mistaken edit can be put back. It is the tag that is kept, not a copy of the song &mdash; a few kilobytes a track. It is cleared automatically after a day, or whenever you clear it yourself, and it is never sent anywhere. It is a safety net for the last day's edits and not a backup, so keep your own copy of anything irreplaceable.</p>
+
+  <h2>6. Internet access and the update check</h2>
   <p>King Player does not declare the <code>INTERNET</code> permission and makes no network requests of its own. Links in the About screen — the website, this policy, the terms, the Play Store listing and the support email — open in your browser or mail app, outside King Player.</p>
   <p>The app does check whether a newer version has been published, using Google&rsquo;s Play In-App Updates library. That check is a request to the Google Play Store app already installed on your device, over on-device inter-process communication; the Play Store makes any network connection, under Google&rsquo;s own privacy policy. King Player sends nothing about you, receives only a version number, and stores only that number so the same update is not announced twice. If the app was not installed from Google Play the check simply returns nothing. Downloading an update always happens in the Play Store, at a moment you choose.</p>
 
-  <h2>6. Children</h2>
+  <h2>7. Children</h2>
   <p>King Player is suitable for all ages. Because it collects no data whatsoever, it collects no data from children either.</p>
 
-  <h2>7. Third parties</h2>
+  <h2>8. Third parties</h2>
   <p>The app bundles only libraries that run on the device: AndroidX (including Jetpack Compose and Media3/ExoPlayer), Kotlin and Coil. The one exception is Google&rsquo;s Play In-App Updates library, which exists solely to ask the Play Store app about new versions, as described in section 5. None of them transmit anything about you on the app&rsquo;s behalf.</p>
 
-  <h2>8. Backup</h2>
+  <h2>9. Backup</h2>
   <p>If you have Android's own backup feature enabled, your King Player settings and playlists may be included in that backup by Google, under Google's terms. This is a system feature, not something King Player sends anywhere itself. You can disable it in your device's backup settings.</p>
 
-  <h2>9. Your rights</h2>
+  <h2>10. Your rights</h2>
   <p>Since no personal data is collected, there is nothing to request, correct, export or delete. Uninstalling the app removes its settings and playlists from the device. Your media files are untouched by the uninstall.</p>
 
-  <h2>10. Changes to this policy</h2>
+  <h2>11. Changes to this policy</h2>
   <p>If this policy ever changes, the updated version will be published on this page with a new date. Any change that affects what the app does will also be noted in the app's changelog.</p>
 
-  <h2>11. Contact</h2>
+  <h2>12. Contact</h2>
   <p>Questions about this policy or the app: <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></p>
 
 </main>

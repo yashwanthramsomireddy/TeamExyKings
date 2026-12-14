@@ -2,9 +2,8 @@
 
 All notable changes to King Browser are documented here. This file tracks the current release only.
 
-## [2.0.1] - 2026-12-12
+## [2.1.16] - 2026-12-14
 
-### Changed
-- Opening an .html file from a file manager or chat app now shows the page itself when the file is a complete web page (a working design). Files that are not complete pages open in the editor, as before.
-- New menu item "Edit file (view source)" on a page opened this way, to jump into the editor for the same file.
-- Opening a file while the app is starting is more reliable (short wait for the screen to be ready, with a log line for diagnosis).
+### Added
+- **Touch cursor** (Settings > Touch cursor, off by default): a coloured circle follows your finger on web pages. Style: dot with ring, ring only or dot only. Animation: pulse while touching, ripple when you lift, both or none. Size 24 to 96 dp, ten preset colours plus a custom colour (hex), and a live preview. It only draws over the page; it never takes touches. While it is on it replaces the small link-tap ring.
+- Extensions info screen warns if the extension's internal address (moz-extension://...) changed since the last app start. An extension's saved data (for example BTM's bookmarks) lives under that address, so a change would make it look empty. A `KingExt` log line is written too.

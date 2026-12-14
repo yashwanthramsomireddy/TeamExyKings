@@ -24,11 +24,14 @@ A lightweight Android browser under the TeamExyKings brand. Free forever, no ads
 3. **Gradle wrapper jar.** This zip doesn't include `gradle/wrapper/gradle-wrapper.jar` (binary file). Open the project in Android Studio and let it sync — Android Studio will fetch/regenerate the wrapper jar automatically. If you need it manually: `gradle wrapper --gradle-version 8.11.1`.
 4. First sync will download GeckoView (~tens of MB per ABI) from Mozilla's Maven repo — make sure that's reachable.
 
-## Text / HTML viewer
+## True dark (AMOLED)
 
-From v2.0.1, a complete HTML page opened from a file manager is shown as a page; other files open in the editor. Menu → "Edit file (view source)" opens the editor for the page's file.
+Built-in extension `app/src/main/assets/truedark/` (King True Dark, id `truedark@teamexykings.com`). Installed with `ensureBuiltIn`, enabled or disabled by `BrowserViewModel.applyDarkSettings()` (setting + schedule, re-checked every minute). `dark.js` inverts the page (`invert(1) hue-rotate(180deg)`), flips images, video and canvas back, and removes itself on pages whose own background is already dark. Skipped sites are stored in the extension's `storage.local` and edited on `sites.html`. Hidden from the Extensions list. Known limits: CSS background images (not inline) may look inverted; very heavy pages can be slower; a brief light flash is possible on dark sites before detection runs.
 
-A VIEW intent filter (content:// and file://, `text/*`, JSON, XML, JavaScript) makes Android offer King Browser for text-like files. `MainActivity.readExternalLink` stores the Uri in `KingBrowserApp.pendingTextFile` and navigates to `Routes.TEXT_VIEWER` (`ui/screens/textviewer/TextViewerScreen.kt`): line-number gutter, monospace editor, undo/redo, find, text size, Save a copy to Downloads (the original is never written), and for HTML "Open as web page" (data: URL). Limit 2 MB; binary files are refused. Untested on device.
+## King HTML Editor
+
+`EditorActivity` (own task via `documentLaunchMode="always"`, no launcher icon) hosts `TextViewerScreen` for text/*, JSON, XML and JavaScript files opened from file managers: line numbers, undo/redo, find, text size, Save a copy to Downloads (never writes the original, 2 MB limit). "Preview in King Browser" hands the HTML to `MainActivity` via `pendingExternalUrl` as a data: URL. `MainActivity` itself only accepts `text/html` and `application/xhtml+xml` file intents (read off-thread, 1.5 MB cap, shown as a data: page; relative resources won't load). Browser menu "Edit in King HTML Editor" reopens `lastHtmlFile` in the editor.
+
 
 ## Full screen
 Scrolling down hides the address and bottom bars (Settings → Browsing → "Hide bars while scrolling"); scrolling up shows them. Menu → Full screen hides them and the Android system bars until the round exit button, Back, or the menu is used. Scroll detection uses `GeckoSession.ScrollDelegate` (`TabManager.onPageScrolled`); untested on device.
@@ -61,7 +64,7 @@ docs/store-assets/ icon-512.png, feature-graphic-1024x500.png — for the
                    Play Console store listing
 ```
 
-## Known gaps in this v2.0.1 build (expected — report anything beyond these)
+## Known gaps in this v2.1.16 build (expected — report anything beyond these)
 
 - Other extensions install from Firefox Add-ons or a pasted .xpi link and need the user's approval. Only extensions that work on Firefox for Android will run. The add-on install flow (WebExtensionController install + PromptDelegate) is new in 1.0.9 and needs on-device testing.
 - Backup is bookmarks only (King_bookmarks.html). Settings and history are not backed up. Restore adds missing bookmarks and never deletes existing ones.
@@ -69,6 +72,13 @@ docs/store-assets/ icon-512.png, feature-graphic-1024x500.png — for the
 - The bookmarks database changed in v1.0.3 without a real migration (`fallbackToDestructiveMigration()` — see `AppDatabase.kt`). Fine while in closed testing; bookmarks are wiped if the database version changes again.
 - Camera/microphone/location: each request asks Allow/Block. Location answers are remembered per site (regular tabs only) and cleared via Clear browsing data → Site permissions; camera/microphone are asked every time. There is no per-site permission manager screen yet. File-upload pickers on web pages open the system file chooser (new in 1.0.15, needs on-device testing).
 - Tracking protection and HTTPS-only apply through GeckoView settings (Enhanced Tracking Protection level, HTTPS-only mode); they were written against the GeckoView API without a compile check in the build sandbox, so report any build error or no-op.
+- True dark (new in 2.1.0) uses `ensureBuiltIn`, `enable`/`disable` and `setAllowedInPrivateBrowsing` on GeckoView's WebExtensionController, written without a compile check in the build sandbox, and the page-colour script needs on-device testing on many sites (log tag `KingDark`).
+- Search by image (new in 2.1.1) opens each engine's own upload page; the Google Lens link intercept matches search.app.goo.gl links that contain the Lens app address. Both need on-device testing.
+- Tab handling (2.1.2): background sessions are paused with `GeckoSession.setActive(false)` and restored tabs load lazily (`Tab.pendingUrl`); extension on/off uses `WebExtensionController.enable/disable` with `EnableSource.USER`. Both were written without a compile check and need on-device testing with many tabs open.
+- Tab cards in the switcher use our own horizontal drag (`SwipeToCloseBox` in `TabsScreen.kt`) instead of Material's SwipeToDismissBox, which could close a tab mid-hold. Needs on-device testing.
+- Extensions (2.1.8, 2.1.9 adds `setTabActive`): `ExtensionManager` now sets a `WebExtension.TabDelegate` (tabs.create -> `TabManager.newExtensionTab`, options page), a per-session `SessionTabDelegate` (tabs.update/remove allowed) and an `ActionDelegate` (toolbar pop-up shown in a dialog on the Extensions screen). Restored `moz-extension:` pages wait for `TabManager.extensionsReady`. Bars hide with a fade only (one relayout) to cut scroll jank; `onLinkTapped` draws the tap ring. Not compiled or tested on device.
+- Appearance (2.1.7): nine fonts in `res/font` (Open Sans, Lora, Roboto Slab, Atkinson Hyperlegible added; one regular weight each, Bold/Italic are synthesized), `fontBold`/`fontItalic`, `TabCloseAnimation` (SLIDE/SHRINK/TILT/OFF) and `newTabAnimation` settings. Address-bar icons use `AnimatedBarIcon`. Pull-to-reload fires on finger release. New-tab rise-up is driven by `TabManager.newTabAnimTick`. Not compiled or tested on device.
+- Tab state (2.1.6): `ProgressDelegate.onSessionStateChange` keeps `Tab.lastState`; `TabManager.saveTabStates()` writes each normal tab's `SessionState.toString()` to `filesDir/tabstates/<position>.txt` (debounced 3 s, max 2 MB each); restored tabs are all lazy and call `restoreState(SessionState.fromString(..))` on first show. Written without a compile check; needs on-device testing (a form half-filled, force-stop, reopen).
 - The update-available check only works for builds installed from Google Play.
 - The pull-down-to-reveal-tabs gesture opens as a simple overlay rather than tracking your finger continuously.
 - BTM, if the user installs it from Firefox Add-ons, makes its own small network requests (install/update notice, favicons, optional weather) — documented in the Privacy Policy.
@@ -76,3 +86,7 @@ docs/store-assets/ icon-512.png, feature-graphic-1024x500.png — for the
 ## Testing & reporting back
 
 Build and test on your phone as usual — paste any errors/stack traces back and they'll get fixed in the next zip, which will again include this README, an updated CHANGELOG.md, and release notes for that version.
+- Tab sounds (2.1.13): `util/TabSounds.kt` plays ten built-in sounds (`res/raw/snd_*.ogg`, generated by us) with `SoundPool`, and a user file with `MediaPlayer` after `importCustom` checks size (500 KB) and length (5 s). `TabManager.onTabSound` fires on open and close. Home page bookmarks are grouped by folder in `HomeContent.kt`; removed items are kept in `homeHidden` ("u:address" / "f:folder"), the bookmarks table is never touched. Not compiled or tested on device.
+- Tabs (2.1.14): `TabManager.openInBackground` / `loopTabs` are read from settings; `moveTab` reorders inside the tab's own (normal/incognito) group via a long press menu in `TabsScreen` (not drag and drop). Pull-to-reload only starts in the top 160 dp, middle 60% of the page. Settings gained a Tabs group. Not compiled or tested on device.
+- Downloads (2.1.15): `DownloadEntity` gained `filePath` and `incognito` (Room v3, `MIGRATION_2_3`). The folder button tries Samsung My Files (`samsung.myfiles.intent.action.LAUNCH_MY_FILES` with `START_PATH`), then `ACTION_VIEW_DOWNLOADS`, then a document-provider folder view; the Samsung intent needs testing on a real Samsung phone. Not compiled or tested on device.
+- Touch cursor (2.1.16): `ui/components/TouchCursor.kt` draws the circle; `BrowserScreen` tracks the finger in the existing page `pointerInput` (Initial pass, nothing consumed). `ExtensionManager` records each extension's `baseUrl` in `king_ext_addresses` prefs and flags a change (`InstalledExtension.addressChanged`). Not compiled or tested on device.

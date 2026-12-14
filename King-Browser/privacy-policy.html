@@ -38,7 +38,7 @@
   <ul>
     <li>No account is needed. King Browser has no ads and no analytics of its own, and we don't receive your browsing history, bookmarks or settings.</li>
     <li>Your bookmarks, history, downloads list and settings live on your device only.</li>
-    <li>King Browser does not include any extension. If you choose to install Bookmark Tab Manager (BTM) from Firefox Add-ons, it makes a few network requests of its own. They are listed honestly under "BTM extension" below.</li>
+    <li>King Browser includes one small built-in script of our own, King True Dark, that makes pages pitch black; it runs on your device and sends nothing anywhere. It is the only extension included. If you choose to install Bookmark Tab Manager (BTM) from Firefox Add-ons, it makes a few network requests of its own. They are listed honestly under "BTM extension" below.</li>
   </ul>
 
   <h2>Information we collect</h2>
@@ -47,11 +47,12 @@
   <h2>What's stored on your device</h2>
   <p>The following is stored locally on your device only, and is removed when you delete it in the app or uninstall King Browser:</p>
   <ul>
-    <li>Bookmarks (title, address, folder, date saved), browsing history, the list of files you downloaded, and app settings (theme, font, accent colour, search engine, address bar position, quick-toggle choice, tracking-protection and HTTPS-only choices, optional custom home page).</li>
+    <li>Bookmarks (title, address, folder, date saved), browsing history, the list of files you downloaded (name, address and where each was saved), and app settings (theme, font, accent colour, search engine, address bar position, quick-toggle choice, tracking-protection and HTTPS-only choices, optional custom home page).</li>
+    <li>If you choose your own tab open or close sound, a copy of that short audio file is kept in the app's private storage. It is never uploaded, and it is removed when you uninstall the app.</li>
     <li>Cookies, cached files and site data saved by the websites you visit, kept by the browser engine like any browser.</li>
   </ul>
   <p><strong>Open tabs.</strong> The addresses and titles of your open (non-incognito) tabs are saved on your device so they reopen where you left off. Incognito tabs are never saved.</p>
-  <p><strong>Incognito tabs.</strong> Pages opened in an incognito tab are not added to your normal history, and cookies and site data from those tabs are not kept after you close them. A list of the pages visited in incognito tabs is held in memory only so you can see it in History → Incognito; it is erased when you close all incognito tabs or the app is closed. Bookmarks and downloads you make in incognito are saved like normal. While an incognito tab is open, screenshots and screen recording are blocked. Incognito does not hide your activity from the websites you visit, your employer or school, or your internet provider.</p>
+  <p><strong>Incognito tabs.</strong> Pages opened in an incognito tab are not added to your normal history, and cookies and site data from those tabs are not kept after you close them. A list of the pages visited in incognito tabs is held in memory only so you can see it in History → Incognito; it is erased when you close all incognito tabs or the app is closed. Bookmarks you make in incognito are saved like normal. Files you download in incognito are saved to your Download folder like any download, but their entries are removed from the Downloads list when you close all incognito tabs or the app starts again. While an incognito tab is open, screenshots and screen recording are blocked. Incognito does not hide your activity from the websites you visit, your employer or school, or your internet provider.</p>
   <p>You can clear history, cookies and site data, and cached files at any time in <strong>Settings → Privacy &amp; security → Clear browsing data</strong> (or from the History screen). <strong>Settings → Reset → Reset app fully</strong> erases everything King Browser stores on your device. A backup you create (King_bookmarks.html) is saved only to the place you choose.</p>
 
   <h2>Permissions</h2>
@@ -64,13 +65,13 @@
   <p>You can change these at any time in Android Settings → Apps → King Browser → Permissions. King Browser does not request access to your contacts, messages, photos or files; downloads are saved to your Downloads folder.</p>
 
   <h2>What the browser engine and the sites you visit receive</h2>
-  <p>When you load a page, the website, its servers and its advertisers or analytics providers receive the information any website receives, such as your IP address and browser details. Your search engine (Google by default, or the one you pick) receives what you search. Your network provider, school or employer may also see which sites you connect to. King Browser uses Mozilla's GeckoView engine, which may also download security data in the background, such as lists used for phishing, malware and tracker protection, from services run by Mozilla or Google. These requests are made by the engine; we don't operate those services and don't receive anything from them. See Mozilla's and Google's own privacy policies for details.</p>
+  <p>When you load a page, the website, its servers and its advertisers or analytics providers receive the information any website receives, such as your IP address and browser details. Your search engine (Google by default, or Bing, DuckDuckGo or Brave Search if you pick one of those) receives what you search, under its own privacy policy. If you use Search by image, the site you choose (Google, Bing, Yandex or TinEye) receives any picture you upload there. Your network provider, school or employer may also see which sites you connect to. King Browser uses Mozilla's GeckoView engine, which may also download security data in the background, such as lists used for phishing, malware and tracker protection, from services run by Mozilla or Google. These requests are made by the engine; we don't operate those services and don't receive anything from them. See Mozilla's and Google's own privacy policies for details.</p>
 
   <h2>Tracking protection and HTTPS-only mode</h2>
   <p>Settings lets you set Tracking protection to Off, Standard (default) or Strict, which uses the engine's Enhanced Tracking Protection to block known trackers. HTTPS-only mode upgrades pages to a secure connection and warns before opening a page that has none. These reduce what third parties can learn about you but cannot make browsing anonymous.</p>
 
   <h2>BTM extension</h2>
-  <p>King Browser does not bundle any extension. Bookmark Tab Manager (BTM) is also made by us and is available from Firefox Add-ons; Settings → Extensions has a button that opens its page, and you decide whether to add it. The rest of this section applies only if you do. BTM provides your new-tab page and bookmark tools and stores its own data on your device. Depending on which BTM features you use, BTM makes these network requests:</p>
+  <p>King Browser's only built-in extension is King True Dark (see "True dark" below). Bookmark Tab Manager (BTM) is also made by us and is available from Firefox Add-ons; Settings → Extensions has a button that opens its page, and you decide whether to add it. The rest of this section applies only if you do. BTM provides your new-tab page and bookmark tools and stores its own data on your device. Depending on which BTM features you use, BTM makes these network requests:</p>
   <ul>
     <li><strong>Install/update notice:</strong> when BTM is installed or updated, it sends our server a small message containing only the event type (install or update), the browser type and the BTM version. It contains no account, device identifier or browsing information, though our server will see the connection's IP address as any server does.</li>
     <li><strong>Site icons:</strong> to show icons for your bookmarks, BTM asks Google's favicon service for the icon of each site's domain name, so Google sees those domain names.</li>
@@ -79,6 +80,12 @@
     <li><strong>BTM Pro (optional paid features):</strong> if you activate a licence, BTM sends your licence key and a device identifier derived from your device and browser settings to our licence server to check the licence. This is used only to verify the licence and the device limit.</li>
   </ul>
   <p>The third-party services above have their own privacy policies. BTM's own privacy policy is on <a href="https://teamexykings.in">teamexykings.in</a>.</p>
+
+  <h2>Saved tabs</h2>
+  <p>So that your tabs survive a restart, King Browser keeps a copy of each normal (non-incognito) tab's state on your device: the page address, scroll position and any text you typed into forms. It stays in the app's private storage, is not sent anywhere, and is replaced as you browse. Clearing browsing data or uninstalling the app removes it. Incognito tabs are never saved.</p>
+
+  <h2>True dark</h2>
+  <p>True dark is a small script of our own that is built into King Browser. When you switch it on, it changes the colours of the pages you open so they appear pitch black with light text. It runs entirely on your device, makes no network requests and does not collect, store or send what you browse. The only thing it stores is the list of sites you chose to skip, kept on your device. It also runs in incognito tabs.</p>
 
   <h2>Extensions you add</h2>
   <p>Extensions are installed from Mozilla's Firefox Add-ons website (addons.mozilla.org), which is run by Mozilla. Firefox and Firefox Add-ons are trademarks of Mozilla. King Browser is built on Mozilla's GeckoView engine but is not affiliated with, endorsed by or sponsored by Mozilla.</p>

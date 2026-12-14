@@ -11,11 +11,11 @@
 
 Plus: one-tap **encrypted backup** of everything, a forced weekly backup on the phone, optional Google Drive and folder copies, one-click restore, an app lock (KingLog PIN / pattern + biometrics, or the phone's own screen lock), themes (pitch black by default) and a Compact / Roomy layout, reminders, app shortcuts and an in-app FAQ.
 
-- App ID (`applicationId` and Kotlin namespace): `com.teamexykings.kinglog` · Version `2.5.0` (versionCode 17: Play needs a **higher** number than your last upload) · see [RELEASE_NOTES.md](RELEASE_NOTES.md) and [CHANGELOG.md](CHANGELOG.md)
+- App ID (`applicationId` and Kotlin namespace): `com.teamexykings.kinglog` · Version `2.7.0` (versionCode 19: Play needs a **higher** number than your last upload) · see [RELEASE_NOTES.md](RELEASE_NOTES.md) and [CHANGELOG.md](CHANGELOG.md)
 - Stack: Kotlin 2.0.21 · Jetpack Compose (Material 3, BOM 2025.04.01) · Room 2.6.1 (KSP) · Navigation Compose · WorkManager · BiometricPrompt · AGP 8.9.1 · Gradle 8.11.1
 - minSdk 26 (Android 8.0; covers the Galaxy S9 and other Android 8-10 phones) · compile / target SDK 36 · JDK 17
 
-> **Status.** Earlier builds were compiled in Android Studio and installed on a phone by the owner. The newest screens (Home cards, the About, Changelog and legal screens, the pop-ups, the header buttons) were written without an Android SDK and checked only against stand-in Android / Compose APIs, so expect at most a few one-line compile fixes on the first Gradle sync. The pure-Kotlin logic (backup crypto and format, finance planning and maths, fuel maths, home maths, reminders, Excel writer, vault, JSON) compiles with `kotlinc` and passes **250 unit tests**.
+> **Status.** Earlier builds were compiled in Android Studio and installed on a phone by the owner. The newest screens (Home cards, the About, Changelog and legal screens, the pop-ups, the header buttons) were written without an Android SDK and checked only against stand-in Android / Compose APIs, so expect at most a few one-line compile fixes on the first Gradle sync. The pure-Kotlin logic (backup crypto and format, finance planning and maths, fuel maths, home maths, reminders, Excel writer, vault, JSON) compiles with `kotlinc` and passes **262 unit tests**.
 
 **Before you ship a public build, read the checklist in [RELEASE_NOTES.md](RELEASE_NOTES.md):** keep `Config.ALLOW_SCREENSHOTS_FOR_TESTING = false` and `Config.SIMULATE_UPDATE_FOR_TESTING = false`, and check the web links in `Config.kt`.
 
@@ -95,7 +95,7 @@ The usual trap: the key you sideload (upload key or debug key) and the key Play 
 3. *Build ▸ Generate Signed App Bundle / APK…* still works, or run `./gradlew bundleRelease` / `assembleRelease`: the build picks the values up by itself. Release has R8 minify and resource shrink on.
 4. First time only: create the keystore (`keytool -genkeypair -v -keystore kinglog-upload.jks -alias kinglog -keyalg RSA -keysize 2048 -validity 10000`) and **back up the `.jks` and its passwords offline**. Lose the upload key and you must ask Google to reset it.
 
-The current build code is **17** (`versionName 2.5.0`). Raise `versionCode` for every upload; Play rejects a number it has already seen.
+The current build code is **19** (`versionName 2.7.0`). Raise `versionCode` for every upload; Play rejects a number it has already seen.
 
 Before a release build, both test switches in `Config.kt` must be `false`: `ALLOW_SCREENSHOTS_FOR_TESTING` (otherwise the Vault can be screenshotted) and `SIMULATE_UPDATE_FOR_TESTING` (otherwise everybody is told about an update that does not exist). `ChangelogTest` fails if the top entry in `core/Changelog.kt` does not match `versionName` / `versionCode` in `app/build.gradle.kts`: add a new entry there with every release.
 
@@ -113,7 +113,7 @@ Before a release build, both test switches in `Config.kt` must be `false`: `ALLO
 - [ ] **Android 9 / 10 phone (for example a Galaxy S9):** installs from Play, *Use my phone's lock* and *Forgot PIN* open the phone-lock prompt without crashing.
 
 **Backup and restore**
-- [ ] Home ▸ *Back up now* ▸ `Documents/KingLog/2026/oct-26/25-oct-2026` (year, `mmm-yy`, `dd-mmm-yyyy`) has `kinglog_finance.klb`, `kinglog_emi.klb`, `kinglog_vault.klb`, `kinglog_fuel.json`, `manifest.json`. The `.klb` files are unreadable; the fuel JSON is readable.
+- [ ] Home ▸ *Back up now* ▸ `Documents/KingLog/2026/oct-26/25-oct-2026` (year, `mmm-yy`, `dd-mmm-yyyy`) has `kinglog_finance.klb`, `kinglog_emi.klb`, `kinglog_vault.klb`, `kinglog_fuel.json`, `kinglog_settings.json`, `manifest.json`. The `.klb` files are unreadable; the fuel and settings JSON are readable (the settings file has no data, lock or keys).
 - [ ] Connect Drive (Google asks for the new, smaller permission) ▸ back up ▸ a normal **KingLog** folder with the same year / month / day folders appears in My Drive; *Open the KingLog folder in Drive* opens it; Drive frequency (Weekly / Monthly) and Wi-Fi only work. *Delete Drive backups* removes only that folder.
 - [ ] Phone, folder and Drive each get their copy even if one of them fails (the report names the one that failed). Back up the same day twice: one dated folder, the newer files. If Android reports *an older file with this name cannot be opened*, the backup lands in a `... (2)` folder instead of failing.
 - [ ] Choose a folder ▸ back up ▸ `KingLog/…` appears there. *Forget* leaves the files.
@@ -176,6 +176,21 @@ Before a release build, both test switches in `Config.kt` must be `false`: `ALLO
 **Support email (2.4.2)**
 - [ ] Settings ▸ About ▸ **Support / Contact** (also *Still stuck? Write to us* in the FAQ and *Questions? Write to us* on the Privacy / Terms / Delete-your-data screens) opens the mail app with `yashwanthramsomireddy@gmail.com` as the recipient and **both subject and body already filled in, in Gmail too** (they are in the `mailto:` link itself and in the extras). Subject: `King Log Support/Request - 28/11/2026, 9:12:48 am` (day/month/year, 12-hour clock, **am / pm in lowercase**, English digits whatever the phone language). Body: `Hi Yashwanth,`, a blank line, `I require support/feature request:`, `Description:`, a blank line, `Device details:`, `App: King Log 2.4.2 (16)`, `Device: samsung SM-S908E` (make in lowercase, then the model), `Android: 16 (API 36)`, `Sent: 2026-11-28 09:12` (24-hour). Nothing is sent until you press send. On a phone with no mail app a message says so and gives the address.
 
+**Backup settings file and Drive parts (2.7.0)**
+- [ ] Back up now: the day folder has `kinglog_settings.json` (open it: theme, layout, parts, your own station names; nothing secret). Change the theme, restore that backup with *App settings* ticked: the look comes back. Restore an older backup: no *App settings* row.
+- [ ] Settings ▸ Backup & restore ▸ Google Drive ▸ **What goes to Drive**: switch off Vault and Fuel Log: the last one (Finance) is greyed. Back up now: the Drive day folder has `kinglog_finance.klb`, `kinglog_emi.klb`, `kinglog_settings.json`, `manifest.json` only; the phone folder still has all files. Switch only Fuel Log on: Drive has `kinglog_fuel.json` (no `.klb`). Restoring from Drive shows only the parts that are there.
+- [ ] Fresh install (or *Reset everything*): Home asks **Which parts will you use?** Untick two, press Done: only the third shows. With existing data the question never appears.
+
+**Parts of King Log (2.7.0)**
+- [ ] Settings ▸ **Parts of King Log**: three switches. Turn off Vault: its card and *+ Password* button leave Home, Finance and Fuel Log fill the screen. Turn off Fuel Log too: only Finance is left, its switch is greyed with a note. Turn Vault back on: it returns with its entries (nothing was deleted). Hold the app icon: the *Add fill-up* / *Vault* shortcuts of a hidden part do nothing. Make a backup with parts hidden and restore it: the data of all three parts is there. *Reset settings to default* shows all three again.
+
+**Vehicle Make / Model / Year lists (2.7.0)**
+- [ ] Fuel Log ▸ Vehicles ▸ add: with Type **Bike**, Make lists bike brands (Triumph, Royal Enfield, Yamaha…); Model is greyed until a Make is chosen, then lists that make's models (Triumph ▸ Speed 400). Year lists next year down to 1990. Change Make: Model empties. Switch Type to Car: a listed bike make is cleared, car brands appear. **Other…** (end of Make or Model) opens a box to type a name. **Clear** empties a field. Save and reopen: values are shown; an older vehicle with a typed make shows it.
+
+**Station / Fuel type lists and Keep screen on (2.7.0)**
+- [ ] Fuel Log ▸ Add fill-up: **Station** and **Fuel type** (above Notes) are drop-downs. Each row has a round badge, the name and a star. Tap a star: the name jumps to the top (starred first), tap again: it goes back. **Add your own station / fuel type** (last row) opens a name box; the new name appears at the top with a pump (or drop) icon and a cross that removes it. **Clear** empties the field. Save, reopen the fill-up: the choice is shown; the Records list shows it as `Vehicle · Station · Fuel type`. Close and reopen King Log: own names and stars are still there. An older fill-up with free text (for example "Shell" in the old Fuel brand box) shows that text in Fuel type.
+- [ ] Settings ▸ **Testing** ▸ **Keep screen on**: switch on, leave the phone alone: the screen stays awake. Switch off or press the power button / leave the app: normal again. Swipe King Log away and open it: the switch is off. Rotate with it on: it stays on. Hide the section later with `Config.SHOW_KEEP_SCREEN_ON_OPTION = false`.
+
 **Fuel filters and Stats PDF (2.5.0)**
 - [ ] Fuel Log ▸ Records or Stats ▸ choose **Type** *Bikes* and **Vehicle** one of your bikes ▸ swipe King Log away from the recent apps and open it again ▸ Fuel Log opens with the same Type and Vehicle on both tabs. Pick *Cars* in Type: Vehicle goes back to *All cars* (and the new choice is remembered too). Delete the vehicle you had chosen: the filters show *All*. Settings ▸ Reset ▸ *Reset settings to default*: both filters are *All* again. With only one vehicle the two drop-downs stay hidden and nothing changes.
 - [ ] Fuel Log ▸ Stats ▸ **Export PDF** (under the All / 3M / 6M / 12M chips): Android's Save-as screen opens in Downloads ▸ save ▸ the *File saved* box has **Open**, **Share** and **Done**. **Open** shows the PDF in a PDF app (a phone with none says so and points to Share). The PDF is A4 with white pages and dark text and shows the Type, Vehicle and period you had chosen under the title, then total spent, six tiles, Bikes vs Cars (only when both are shown), the monthly spend bars (twelve months to a row), the mileage and cost-per-km trends (two or more months) and *Where the money went* with a table per vehicle. Check that the ₹ sign and the numbers match the Stats tab, and that a long vehicle name is cut with … instead of running off the page. Try a short range (3M) and a vehicle with a single fill-up.
@@ -223,6 +238,7 @@ KingLog/YYYY/mmm-YY/DD-mmm-YYYY/      e.g. KingLog/2026/oct-26/25-oct-2026/   (1
   kinglog_emi.klb       same layout and key (EMI plan; new in 1.2, older backups simply do not have it)
   kinglog_vault.klb     same layout, same salt, its own random IV
   kinglog_fuel.json     plain JSON (vehicles + fill-ups; distance and mileage are calculated, never stored)
+  kinglog_settings.json plain JSON, look and options only (2.7; no data, lock, keys or account); the manifest has counts.settings
   manifest.json         app version, counts, SHA-256 and size of each file; written last
 KingLog/_before_restore/<yyyyMMdd-HHmmss>/   safety copies made before a Replace restore (3 kept)
 ```

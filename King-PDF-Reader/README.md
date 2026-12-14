@@ -9,7 +9,7 @@ sign-in, free forever.
 | | |
 |---|---|
 | Package | `com.teamexykings.kingpdfreader` |
-| Version | 1.0.0 (versionCode 1) |
+| Version | 2.5.8 (versionCode 17) |
 | Min SDK | 26 (Android 8.0) |
 | Target / Compile SDK | 36 |
 | Language | Kotlin 2.1.0 |
@@ -32,7 +32,7 @@ sign-in, free forever.
 - Fit width or fit page layouts, with an optional gap between pages
 - Tap the middle to hide the toolbars; optional tap-the-edges to scroll
 - Optional bottom bar (Settings > Page bar): editable page box, live seek slider and zoom buttons. Off by default; a page number shows bottom-left while swiping
-- Search inside the document and read a page aloud — Android 15+ only, see below
+- Search inside the document (matches highlighted, jump and previous / next) and read a page aloud — Android 15+ only, see below
 - Share the open PDF from the reader
 
 **Organising**
@@ -116,7 +116,7 @@ privacy-policy.html
 terms-of-service.html
 README.md
 CHANGELOG.md
-RELEASE_NOTES_1.0.0.md
+RELEASE_NOTES_2.5.8.md
 STORE_LISTING.md
 LICENSE
 docs/store-assets/

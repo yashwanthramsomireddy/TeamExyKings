@@ -53,7 +53,7 @@ Free forever · No ads · No subscription · No login · No tracking
 
 ### Classic skin player and widget
 - **Classic player**: main transport, equalizer and playlist panels with bevelled chrome and an inset LCD, in the spirit of the old skinnable desktop players
-- Four skins — Pitch Black, Classic Blue, Green Machine, Graphite — covering both the classic player and the home-screen widget
+- Four skins — Pitch Black, Cobalt, Phosphor, Graphite — covering both the classic player and the home-screen widget
 - Equalizer faders drive the device's own bands, one fader per band, rather than faking a fixed ten
 - **Home-screen widget** with album art, progress and transport, following the same skin
 

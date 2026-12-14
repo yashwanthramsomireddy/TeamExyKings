@@ -2,7 +2,18 @@
 
 All notable changes to Bookmark Tab Manager.
 
-## v5.1 — December 2026 (Latest)
+## v5.3 — December 2026 (Latest)
+
+- **Fixed:** Your bookmarks can no longer be replaced by the default starter bookmarks. If the browser returns an empty or slow answer, BTM now shows "Loading your bookmarks…", retries for up to 10 seconds and saves nothing until your data has loaded.
+- **New:** Automatic backup — BTM keeps a rolling copy of your last good bookmarks and restores it for you if the main copy ever comes back empty. New button: Settings → Import & Backup → ♻️ Recover last backup.
+- **New:** Settings → Import & Backup shows when your bookmarks were last saved and how many BTM holds.
+- **Fixed:** A glitchy read can no longer send a returning user back to the welcome screen.
+
+## v5.2 — December 2026
+
+- **Fixed:** King Browser (Android) — links open in a new tab with plain web links, private tabs open as a private tab (no separate window needed), and BTM no longer stays blank if the browser is slow to provide stored data: it falls back to the default links and loads your data as soon as it arrives.
+
+## v5.1 — December 2026
 
 - **New:** Clearer browser support — BTM supports exactly three browsers: Google Chrome (desktop), Mozilla Firefox (desktop) and King Browser (Android). New FAQ "Which browsers does Bookmark Tab Manager support?" and every mention now says King Browser (Android).
 

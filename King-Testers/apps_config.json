@@ -1,0 +1,440 @@
+{
+  "configVersion": 2,
+  "updatedAt": "2026-12-18",
+  "apps": [
+    {
+      "name": "King Calc - Calculator",
+      "package": "in.teamexykings.kingcalc",
+      "category": "live",
+      "phase": 0,
+      "playLink": "https://play.google.com/store/apps/details?id=in.teamexykings.kingcalc",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Open the app and run a few basic calculations",
+        "Switch to Scientific mode and check the 2nd-key functions",
+        "Try Loan/EMI, Chit Fund and Split bill, then export a PDF/image",
+        "Check Gold/Silver rates and the Approx. store value toggle",
+        "Change theme and font in Settings, reopen the app",
+        "Note anything slow, wrong or hard to read"
+      ]
+    },
+    {
+      "name": "Recruit Lens",
+      "package": "com.teamexykings.recruitlens",
+      "category": "live",
+      "phase": 0,
+      "playLink": "https://play.google.com/store/apps/details?id=com.teamexykings.recruitlens",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Sign in (email, Google or Microsoft) and reach the home screen",
+        "Scan one resume end to end and read the AI analysis",
+        "Open the candidate tracker and edit notes/timeline",
+        "Check the credits balance after a scan",
+        "Open About > FAQ and the changelog popup",
+        "Note anything that failed or took too long"
+      ]
+    },
+    {
+      "name": "King Estate",
+      "package": "com.teamexykings.kingestate",
+      "category": "live",
+      "phase": 0,
+      "playLink": "https://play.google.com/store/apps/details?id=com.teamexykings.kingestate",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingestate",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Create a property and work through the document checklist",
+        "Tick and untick items, then reopen the property",
+        "Try the backup/restore in Settings",
+        "Check the app works with no internet",
+        "Note any missing document type"
+      ]
+    },
+    {
+      "name": "King Music & Video Player",
+      "package": "com.teamexykings.kingplayer",
+      "category": "closed",
+      "phase": 1,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingplayer",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Play a local audio file and a local video file",
+        "Check background playback and the notification controls",
+        "Use playlists, seek and playback speed",
+        "Try subtitles and audio-track switching on a video",
+        "Note any file format that would not play"
+      ]
+    },
+    {
+      "name": "King Log",
+      "package": "com.teamexykings.kinglog",
+      "category": "closed",
+      "phase": 1,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinglog",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Add a bank account, a card and a WiFi/password entry, then reopen them",
+        "Add salary, an expense and a fuel fill-up",
+        "Check the monthly summary figures",
+        "Export/backup to JSON from Settings, then restore it",
+        "Note anything confusing in the navigation"
+      ]
+    },
+    {
+      "name": "Dream Loop",
+      "package": "com.teamexykings.dreamloop",
+      "category": "closed",
+      "phase": 1,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.dreamloop",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Sign in with Google and reach the home screen",
+        "Add a dream entry, including the mic dictation button",
+        "Open the Recurring tab and check AI detection",
+        "Run a Drive backup and confirm it completes",
+        "Check theme and Compact layout in Settings"
+      ]
+    },
+    {
+      "name": "King Craft",
+      "package": "com.teamexykings.kingcraft",
+      "category": "closed",
+      "phase": 2,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingcraft",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Merge and split a PDF",
+        "Resize an image with a form preset and a custom size",
+        "Run OCR image-to-text and check accuracy",
+        "Make a PDF from the camera and from gallery images",
+        "Note any file that failed to open or save"
+      ]
+    },
+    {
+      "name": "King PDF Reader",
+      "package": "com.teamexykings.kingpdfreader",
+      "category": "closed",
+      "phase": 2,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingpdfreader",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Open a PDF from files and from another app's share",
+        "Scroll, zoom and jump to a page",
+        "Check it reopens at the last page read",
+        "Open a large (50+ MB) PDF and note the speed",
+        "Note any PDF that failed to render"
+      ]
+    },
+    {
+      "name": "King Audio Trimmer",
+      "package": "com.teamexykings.kingaudiotrimmer",
+      "category": "closed",
+      "phase": 2,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingaudiotrimmer",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Import an audio file and trim it",
+        "Play back the trimmed result",
+        "Save/export and find the file in your file manager",
+        "Try a long file and note the time taken",
+        "Note any format that would not load"
+      ]
+    },
+    {
+      "name": "King Six",
+      "package": "com.teamexykings.kingsix",
+      "category": "closed",
+      "phase": 3,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsix",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Sign in with Google",
+        "Create a team and players, then score a short match ball by ball",
+        "Check the scorecard totals and the share image/text",
+        "Open a live match link as a viewer",
+        "Note anything wrong in the scoring maths"
+      ]
+    },
+    {
+      "name": "King Info",
+      "package": "com.teamexykings.kinginfo",
+      "category": "closed",
+      "phase": 3,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinginfo",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Check every section reads correct values for your device",
+        "Compare CPU, battery and display figures against Settings",
+        "Run any sensor tests included",
+        "Open About and FAQ",
+        "Note any value that looks wrong for your phone"
+      ]
+    },
+    {
+      "name": "King Browser",
+      "package": "com.teamexykings.kingbrowser",
+      "category": "closed",
+      "phase": 3,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingbrowser",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Open a few sites and check page rendering",
+        "Use tabs, back/forward and the address bar",
+        "Check bookmarks and history",
+        "Try an installed extension if one is set up",
+        "Note any site that breaks or any crash"
+      ]
+    },
+    {
+      "name": "King QR",
+      "package": "com.teamexykings.kingqr",
+      "category": "closed",
+      "phase": 4,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingqr",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Scan a QR code and a barcode",
+        "Generate a QR code and save/share it",
+        "Scan from an image in the gallery",
+        "Check the scan history",
+        "Note any code it could not read"
+      ]
+    },
+    {
+      "name": "King Color Picker",
+      "package": "com.teamexykings.kingcolorpicker",
+      "category": "closed",
+      "phase": 4,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingcolorpicker",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Grant camera permission and pick a colour under the crosshair",
+        "Save a few colours and reopen the saved list",
+        "Check HEX/RGB values against a known colour",
+        "Export or copy a saved colour",
+        "Note any lag or wrong colour reading"
+      ]
+    },
+    {
+      "name": "King GPS Camera",
+      "package": "com.teamexykings.kinggpscamera",
+      "category": "closed",
+      "phase": 4,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinggpscamera",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Grant camera and location, then take a stamped photo",
+        "Check the stamp text (address, coordinates, date/time)",
+        "Change the stamp template or layout",
+        "Take a photo with weak GPS and see what happens",
+        "Note any wrong address or unreadable stamp"
+      ]
+    },
+    {
+      "name": "King Sudoku",
+      "package": "com.teamexykings.kingsudoku",
+      "category": "closed",
+      "phase": 5,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsudoku",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Play one puzzle at each difficulty",
+        "Use notes, undo and hints",
+        "Leave mid-puzzle and check the game resumes",
+        "Check statistics and the timer",
+        "Note any puzzle that seemed unsolvable"
+      ]
+    },
+    {
+      "name": "King Kids Drawing",
+      "package": "com.teamexykings.kingkidsdrawing",
+      "category": "closed",
+      "phase": 5,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingkidsdrawing",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Draw with a few brushes and colours",
+        "Use undo, redo and erase",
+        "Fill a colouring page",
+        "Save a drawing and reopen it",
+        "Note anything a child would find confusing"
+      ]
+    },
+    {
+      "name": "King Random",
+      "package": "com.teamexykings.kingrandom",
+      "category": "closed",
+      "phase": 5,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingrandom",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Roll dice, flip a coin and spin the wheel",
+        "Generate numbers in a custom range",
+        "Edit the wheel entries",
+        "Check the result history",
+        "Note anything that felt not random"
+      ]
+    },
+    {
+      "name": "King Compass",
+      "package": "com.teamexykings.kingcompass",
+      "category": "closed",
+      "phase": 6,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingcompass",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Calibrate and check the heading against a known direction",
+        "Use the bubble level on a flat surface",
+        "Check the inclinometer on a slope",
+        "Test indoors and outdoors",
+        "Note any drift or jumpy readings"
+      ]
+    },
+    {
+      "name": "King Travel",
+      "package": "com.teamexykings.kingtravelcheck",
+      "category": "closed",
+      "phase": 6,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingtravelcheck",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Create a trip and use a packing preset",
+        "Add, tick and delete items",
+        "Reopen the app and confirm the list is saved",
+        "Try backup/restore in Settings",
+        "Note any preset item that is missing"
+      ]
+    },
+    {
+      "name": "King Parking",
+      "package": "com.teamexykings.kingparking",
+      "category": "closed",
+      "phase": 6,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingparking",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Save a parking spot with location permission granted",
+        "Walk away and use the directions back",
+        "Add a note and a photo to the spot",
+        "Check accuracy in a basement or covered park",
+        "Note any wrong or missing location"
+      ]
+    },
+    {
+      "name": "King App Backup",
+      "package": "com.teamexykings.kingappbackup",
+      "category": "closed",
+      "phase": 7,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingappbackup",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Back up one app's APK to storage",
+        "Find the saved APK in your file manager",
+        "Back up several apps at once",
+        "Confirm there is no install prompt anywhere (extract-only)",
+        "Note any Play Protect warning you see"
+      ]
+    },
+    {
+      "name": "King System App Remover",
+      "package": "com.teamexykings.kingsystemappremover",
+      "category": "closed",
+      "phase": 7,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsystemappremover",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Browse the installed app list and search it",
+        "Check app details (size, version, install date)",
+        "Confirm only user-installed apps can be removed",
+        "Sort and filter the list",
+        "Note anything missing from the list"
+      ]
+    },
+    {
+      "name": "King Grid",
+      "package": "com.teamexykings.kinggrid",
+      "category": "closed",
+      "phase": 7,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinggrid",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Split a photo into a 3x3 grid",
+        "Try other grid sizes",
+        "Save the tiles and check the order",
+        "Post one tile to confirm quality is kept",
+        "Note any cropping that looked wrong"
+      ]
+    }
+  ]
+}

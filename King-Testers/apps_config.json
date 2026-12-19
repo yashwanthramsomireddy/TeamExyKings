@@ -1,6 +1,6 @@
 {
   "configVersion": 2,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "apps": [
     {
       "name": "King Calc - Calculator",
@@ -46,7 +46,7 @@
       "category": "live",
       "phase": 0,
       "playLink": "https://play.google.com/store/apps/details?id=com.teamexykings.kingestate",
-      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingestate",
+      "optInLink": "",
       "latestVersionCode": 0,
       "latestVersionName": "",
       "enabled": true,
@@ -434,6 +434,25 @@
         "Save the tiles and check the order",
         "Post one tile to confirm quality is kept",
         "Note any cropping that looked wrong"
+      ]
+    },
+    {
+      "name": "King Reel - Photo Collage",
+      "package": "com.teamexykings.kingreel",
+      "category": "closed",
+      "phase": 7,
+      "playLink": "",
+      "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingreel",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "enabled": true,
+      "checklist": [
+        "Make a collage from several photos and save it",
+        "Apply effects and filters, check the result still looks sharp",
+        "Trim a video clip and add a music track",
+        "Export at the highest quality and find the file in your gallery",
+        "Try a long clip and note how long the export takes",
+        "Note any crash, lost quality or audio out of sync"
       ]
     }
   ]

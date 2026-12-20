@@ -14,3 +14,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 - The King Calc logo on the website (`index.html`) was a generic magnifying-glass-style icon left over from an earlier placeholder — replaced it with the real app icon glyph (the four calculator buttons) so the site matches the actual app.
+- The loading screen briefly showed the real app content behind/through the splash as it faded out. The splash now always stays up for at least a second and only hands off to the app after it has fully finished hiding, so there's no overlap.
+- Removed the "TeamExyKings" wordmark from the loading screen — it rendered as oddly stretched-out letter-spacing at the bottom of the screen rather than the small mark it was meant to be. The loading screen is just the animated icon now.

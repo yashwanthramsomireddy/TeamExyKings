@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>King Fill — Video Zoom &amp; Fit | TeamExyKings</title>
+<meta name="description" content="King Fill removes black bars and fills your screen on any video — zoom, stretch, crop, picture tuning, glow and subtitle lift. Free, no ads, no accounts.">
+<link rel="icon" href="icons/icon128.png">
+<style>
+  :root{--kf:#ffffff;--bg:#000;--card:#0a0a0a;--line:#181818;--txt:#e9e9e9;--mut:#8a8a8a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--kf);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:12px}
+  .bar img{width:34px;height:34px;border-radius:8px}
+  .bar b{font-size:17px;font-weight:600}
+  .bar b span{color:var(--kf)}
+  .bar nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  .bar nav a{color:var(--mut)}
+
+  .hero{padding:72px 0 56px;text-align:center}
+  .hero h1{font-size:clamp(32px,6vw,52px);font-weight:700;line-height:1.12;letter-spacing:-.5px}
+  .hero h1 span{color:var(--kf)}
+  .hero p{margin:18px auto 0;max-width:620px;color:var(--mut);font-size:17px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+  .tags span{border:1px solid #1f1f1f;background:#0c0c0c;border-radius:999px;padding:6px 14px;font-size:13px;color:#b4b4b4}
+  .cta{display:inline-block;margin-top:30px;background:var(--kf);color:#000;font-weight:700;
+       border-radius:11px;padding:13px 28px;font-size:15px}
+  .cta:hover{filter:brightness(1.12);text-decoration:none}
+  .note{margin-top:12px;font-size:13px;color:#5e5e5e}
+
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:#6f6f6f;margin-bottom:22px}
+  h3{font-size:17px;margin-bottom:6px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px}
+  .card p{color:var(--mut);font-size:14.5px;margin-top:4px}
+  .card .ic{color:var(--kf);font-size:19px;margin-bottom:10px;display:block}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#6f6f6f;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+  td.y{color:var(--kf);font-weight:600;white-space:nowrap}
+  td.n{color:#ff8a8a;font-weight:600;white-space:nowrap}
+
+  ol.steps{counter-reset:s;list-style:none}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 42px;color:var(--mut);font-size:14.5px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+    background:#101010;border:1px solid #242424;color:var(--kf);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  ol.steps li b{color:var(--txt);font-weight:600}
+
+  kbd{background:#141414;border:1px solid #262626;border-radius:4px;padding:2px 7px;font-size:12.5px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#d4d4d4}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;color:#5e5e5e;font-size:13.5px;
+          display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  footer a{color:#8a8a8a}
+  footer .grow{flex:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <img src="icons/icon128.png" alt="King Fill">
+    <b>King <span>Fill</span></b>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#support">Support</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms-of-service.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Fill any screen.<br><span>No black bars.</span></h1>
+    <p>King Fill zooms, stretches and crops any video until it fills your display — ultrawide, 16:10 laptop or ordinary 16:9 monitor. Picture tuning, screen glow and subtitle lift come with it. Every feature is free.</p>
+    <div class="tags">
+      <span>No ads</span><span>No accounts</span><span>No tracking</span>
+      <span>No subscriptions</span><span>Nothing locked behind a paywall</span>
+      <span>Chrome &amp; Firefox</span>
+    </div>
+    <a class="cta" href="#support">How to install</a>
+    <div class="note">Version 1.1.0 &middot; free forever &middot; built by Yashwanth Ram Somireddy under the TeamExyKings brand</div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><span class="ic">&#9636;</span><h3>Auto Fill</h3>
+        <p>One click clears the black bars and fills the player. On open video it scans the frame itself; everywhere else it fits the picture to the player box.</p></div>
+      <div class="card"><span class="ic">&#8646;</span><h3>Zoom, stretch and pan</h3>
+        <p>Fine zoom from &times;0.5 to &times;3, a stretch slider that widens the picture without cropping, and drag-free pan sliders to choose what stays on screen.</p></div>
+      <div class="card"><span class="ic">&#9645;</span><h3>Crop presets</h3>
+        <p>Twenty ratios covering every common display (9:16 through 32:10) and every film format (1.66 through 2.76) — plus <b>Fit my screen</b>, which reads your actual display ratio instead of making you guess.</p></div>
+      <div class="card"><span class="ic">&#9681;</span><h3>Picture</h3>
+        <p>Brightness, contrast, colour, warmth and sharpness for streams that arrive flat, plus one-click Cinema, Sports, Gaming and Music presets.</p></div>
+      <div class="card"><span class="ic">&#9728;</span><h3>Glow</h3>
+        <p>The video's own light spilling into the space around it, with an optional pulse that follows the picture. Nothing is sent anywhere — it samples locally.</p></div>
+      <div class="card"><span class="ic">&#8595;</span><h3>Subtitle lift</h3>
+        <p>Zooming pushes subtitles off the bottom of the screen. Lift brings them back without moving the picture. You will not find this anywhere else.</p></div>
+      <div class="card"><span class="ic">&#9673;</span><h3>Hold to compare</h3>
+        <p>Hold <kbd>Alt</kbd>+<kbd>Z</kbd> to peek at the untouched original, let go to return. The quickest way to tell whether a setting is actually helping.</p></div>
+      <div class="card"><span class="ic">&#9788;</span><h3>Focus dim</h3>
+        <p>Dim everything around the player so the room goes dark and the picture does not. Independent of the glow.</p></div>
+      <div class="card"><span class="ic">&#8635;</span><h3>Flip, rotate, save a frame</h3>
+        <p>Mirror a workout or dance video, rotate a clip someone filmed sideways, and save the current frame as a PNG on open video.</p></div>
+      <div class="card"><span class="ic">&#9733;</span><h3>It remembers</h3>
+        <p>Re-applies your settings per site or per video, and recalculates the zoom for the window you are in now rather than reusing a stale number.</p></div>
+      <div class="card"><span class="ic">&#9166;</span><h3>Keyboard shortcuts</h3>
+        <p>Every action has a shortcut and every shortcut can be changed, including the four browser-level ones.</p></div>
+      <div class="card"><span class="ic">&#8942;</span><h3>Backup</h3>
+        <p>Export everything to a JSON file and import it back on another machine. Your settings are yours.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honest limits</h2>
+    <p style="color:var(--mut);font-size:14.5px;margin-bottom:18px">Netflix, Prime Video, JioHotstar, Disney+ and Max play through protected (DRM) video. The browser does not let <i>any</i> extension read those pixels — that is a platform rule, not something an extension can work around. Here is exactly what that means.</p>
+    <table>
+      <thead><tr><th>Feature</th><th>Protected streams</th><th>YouTube, Vimeo, Twitch, video files</th></tr></thead>
+      <tbody>
+        <tr><td>Zoom, stretch, pan, crop presets</td><td class="y">Works</td><td class="y">Works</td></tr>
+        <tr><td>Brightness, contrast, colour, warmth</td><td class="y">Works</td><td class="y">Works</td></tr>
+        <tr><td>Flip, rotate, subtitle lift, focus dim</td><td class="y">Works</td><td class="y">Works</td></tr>
+        <tr><td>Auto Fill — player letterboxing</td><td class="y">Works</td><td class="y">Works</td></tr>
+        <tr><td>Auto Fill — scanning built-in bars</td><td class="n">Not possible</td><td class="y">Works</td></tr>
+        <tr><td>Sharpness, Glow, Save a frame</td><td class="n">Not possible</td><td class="y">Works</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--mut);font-size:14px;margin-top:16px">On a protected stream, the crop presets clear built-in black bars in one click — pick 2.39 for a cinema film, 2.00 for most modern streaming releases, or 21:9 to match an ultrawide display.</p>
+  </section>
+
+  <section id="support">
+    <h2>Installing and using it</h2>
+    <ol class="steps">
+      <li><b>Install.</b> From the extension store, or load the unpacked folder at <kbd>chrome://extensions</kbd> with Developer mode switched on.</li>
+      <li><b>Open a video.</b> King Fill is switched on for the major video sites out of the box.</li>
+      <li><b>Click the King Fill icon in the player</b> to run Auto Fill, scroll on it to fine-tune the zoom, or right-click it for the full panel.</li>
+      <li><b>Any other site?</b> Click the King Fill icon in the toolbar and choose <b>Enable on this site</b>. Access is granted for that one site only.</li>
+      <li><b>Shortcuts.</b> <kbd>Alt</kbd>+<kbd>F</kbd> Auto Fill &middot; <kbd>Alt</kbd>+<kbd>P</kbd> panel &middot; <kbd>Alt</kbd>+<kbd>C</kbd> next crop &middot; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> reset &middot; hold <kbd>Alt</kbd>+<kbd>Z</kbd> to compare.</li>
+    </ol>
+    <p style="color:var(--mut);font-size:14.5px;margin-top:6px">Questions, bugs or ideas: <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 TeamExyKings</span>
+    <span class="grow"></span>
+    <a href="privacy-policy.html">Privacy policy</a>
+    <a href="terms-of-service.html">Terms of use</a>
+    <a href="https://teamexykings.in" target="_blank" rel="noopener">teamexykings.in</a>
+  </footer>
+
+</div>
+</body>
+</html>

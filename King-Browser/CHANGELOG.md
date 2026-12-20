@@ -2,8 +2,10 @@
 
 All notable changes to King Browser are documented here. This file tracks the current release only.
 
-## [2.1.16] - 2026-12-14
+## [2.1.25] - 2026-12-18
 
 ### Added
-- **Touch cursor** (Settings > Touch cursor, off by default): a coloured circle follows your finger on web pages. Style: dot with ring, ring only or dot only. Animation: pulse while touching, ripple when you lift, both or none. Size 24 to 96 dp, ten preset colours plus a custom colour (hex), and a live preview. It only draws over the page; it never takes touches. While it is on it replaces the small link-tap ring.
-- Extensions info screen warns if the extension's internal address (moz-extension://...) changed since the last app start. An extension's saved data (for example BTM's bookmarks) lives under that address, so a change would make it look empty. A `KingExt` log line is written too.
+- Light view for Custom Tabs: `CustomTabActivity` (own screen with Close, site name, menu), reached from `MainActivity` when a web VIEW intent carries `android.support.customtabs.extra.SESSION` (no `CustomTabsService`, so no warm-up or pre-fetch). It applies GPC / Secure DNS / tracking settings before loading.
+- Add to Home screen: `util/HomeShortcut.kt` (`ShortcutManagerCompat.requestPinShortcut`, letter-tile adaptive icon), menu entry hidden for incognito.
+- Edge swipe back / forward in `BrowserScreen` (36 dp edge zone, Settings switch `edgeSwipeNav`), long-press Back and "Pages in this tab" list (`BackHistoryDialog`, reads `Tab.historyState` from `onSessionStateChange`; no `HistoryDelegate`, because setting one stops Gecko's session-state callbacks that tab restore relies on).
+- Live tab cap: `TabManager.enforceLiveCap()` puts the least recently shown tabs to sleep above the cap (Settings `liveTabLimit`: Automatic 3 to 8 by RAM, 2/3/4/6/8, or no limit). The shown tab, media tabs and incognito tabs are never discarded.

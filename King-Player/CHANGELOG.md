@@ -3,68 +3,72 @@
 All notable changes to King Player are recorded here.
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [3.11.6] — 2026-12-14
+## [3.13.0] — 2026-12-18
 
-**versionCode 70 · versionName 3.11.6**
+**versionCode 73 · versionName 3.13.0**
+
+### Added
+
+- **Swipe across the album art to change track.** Right to left for the next
+  one, left to right for the previous.
+
+  On the sleeve rather than the whole screen, for two reasons: the screen
+  already carries a vertical drag to leave Now Playing, and a horizontal
+  detector spanning everything would sit over the progress bar and the lyrics
+  panel. The decision is made on release, like the pull-down above it — a
+  track that changes under a finger still mid-swipe reads as a misfire. The
+  threshold is deliberately generous, because the sleeve is also where a tap
+  switches the visual and a short drag meant as a tap should not skip.
+
+- **An EQ button in the shortcut row**, beside Volume — what a thumb reaches
+  for in the same moment, since both are "this does not sound right"
+  adjustments. It never lights up, because it opens a screen rather than
+  toggling something.
+
+- **Shortcut backgrounds are now a choice, and off by default.** The row used
+  to draw a filled box behind every active chip, five of them directly under
+  the album art and competing with it. Settings → Now Playing → Shortcut
+  background offers Rounded, Circle, Box, Squircle, Diamond, Hexagon and Star.
+
+  The polygon and star geometry lives in the model rather than the composable
+  so it can be tested — a star drawn with the wrong angular offset lands on
+  its side, and no compiler catches that. 26 tests cover the point counts,
+  the bounds, the alternating radii and the rejected inputs.
+
+- **A setting to keep the accent colour off the shortcut row.** Off by
+  default. With it on, the active shortcut is picked out in white instead.
+
+- **A line above the row** saying that holding a shortcut opens its settings.
+  That has been true for several versions and nothing on screen said so —
+  only the content description, which a sighted user never hears. It retires
+  itself the first time you hold one.
+
+- **A WAVE button on the classic deck**, beside EQ. The bottom wave had no
+  control in that style at all: the only switch lives in the modern player's
+  shortcut row, so anyone on the classic deck had to change style, turn it
+  off and change back.
+
+- **Video: a setting to make a sideways swipe change video.** Off by default,
+  and it has to be a choice rather than an addition — see below.
 
 ### Fixed
 
-- **Four dialogs in the track menu did nothing when tapped on some phones,
-  then opened later against the wrong track.** Reported on an Oppo Reno10 5G;
-  never reproduced on a Galaxy S22 Ultra. It is not an OEM quirk — it is a
-  race that fast devices happen to win.
+- **The wave bar ignored the classic skin.** It is drawn above every screen,
+  so it knew nothing about which player was showing: with the usual "Album
+  Art (Auto)" theme, a Phosphor-green deck sat under a bar coloured from the
+  sleeve. While the classic player is in front the skin's own accent wins.
 
-  `TrackMenu` took the track from `songId`, which belongs to the host screen
-  and is cleared the instant the menu closes. Every one of these dialogs was
-  gated on `song != null` derived from it:
+### Notes
 
-  | Menu item | Dialog |
-  | --- | --- |
-  | Track details | `TrackDetailsDialog` |
-  | Crossfade and volume for this track | `TrackPrefsDialog` |
-  | Set as | `SetAsDialog` |
-  | Move to recycle bin / Delete from device | the confirmation |
-
-  Tapping an item set its flag and emptied the gate in the same breath, so
-  whether the dialog ever appeared came down to whether Compose happened to
-  run one composition in between. Lose that race and nothing opens — and
-  because the flag stays true, opening the menu on another track satisfies
-  the gate again and the dialog appears then, **showing the details of, or
-  acting on, the track whose menu was opened second**. On the delete
-  confirmation that is the dangerous one: the dialog names the second track
-  and deletes the second track, so it is at least self-consistent, but it is
-  not the track the user chose.
-
-  The menu now latches the track when the item is tapped and the dialogs read
-  that, so a dialog is always about the track whose menu was open and no
-  longer depends on composition timing.
-
-  Checked the rest of the app for the same shape: the video player's details
-  and delete dialogs look identical but are safe, because there the id is the
-  screen's own route argument and is not cleared by a menu closing. No other
-  menu in the app opens a dialog this way.
-
-### Changed
-
-- **A faint outline around every dialog.** `KingDialog` already drew a 1 dp
-  border in full-strength white; `KingAlertDialog` drew none, so the two
-  kinds of panel did not match. Both now share one definition at 16% alpha.
-
-  Full white at 1 dp on pitch black reads as a frame drawn around the panel
-  and pulls the eye to the border rather than to what the dialog says; 16% is
-  enough to lift the panel off the page and no more. The value is read inside
-  `KingDialogTheme`, so it is white here and would follow the scheme if that
-  ever changed, and both shells share a corner radius so their outlines
-  agree.
-
-  Material's `AlertDialog` lays a tonal overlay over the container colour,
-  which previously made a border there look wrong against the panel; pinning
-  `tonalElevation` to zero removes the overlay and lets the Material shell
-  carry the same hairline as the hand-built one.
+- **The video swipe had to be a choice, not an addition.** A sideways drag in
+  the video player already scrubs the timeline. Adding swipe-to-change-video
+  on top would have taken away a feature that is already advertised in
+  Settings, so it is a toggle: off means scrub as before, on means change
+  video. Double-tap still skips ten seconds either way.
 
 ### Verification
 
-- Kotlin parse clean across all sources. XML valid.
-- Same standing limit: the static-check suite and the test harness have not
-  been rebuilt since the container was replaced, so this build has a parse
-  check behind it rather than the full 22 checks.
+- All seven static checks clean, Kotlin parse clean, XML valid.
+- 26 new unit tests on the shape geometry.
+- Scope of `route` at the wave-bar call site checked by hand, since a parse
+  check cannot see scope and the compiler is not available here.

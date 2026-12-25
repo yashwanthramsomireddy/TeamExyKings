@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>King Reel - free photo collage and effects for riders | TeamExyKings</title>
-<meta name="description" content="King Reel is a free, ad-free Android app that turns your ride photos into a collage with cinematic Looks, effects and text, ready for Instagram and WhatsApp status. Works fully offline.">
+<title>King Reel - free reel editor for riders | TeamExyKings</title>
+<meta name="description" content="King Reel is a free, ad-free Android reel editor. Build a timeline of collages and 4K clips, grade them with cinematic Looks, add your own music, and export an MP4. Works fully offline.">
 <style>
   :root { --bg:#000; --fg:#fff; --muted:#9a9a9a; --card:#0c0c0c; --line:#242424; }
   * { box-sizing:border-box; }
@@ -52,13 +52,13 @@
       </svg>
     </div>
     <h1>King Reel</h1>
-    <p class="tag">Collage, Looks and effects for your ride photos.</p>
+    <p class="tag">Collages, clips, Looks and music. Exported as a reel.</p>
     <div class="pills">
       <span class="pill">Free forever</span>
       <span class="pill">No ads</span>
       <span class="pill">No sign-in</span>
       <span class="pill">Works offline</span>
-      <span class="pill">Version 1.0.0</span>
+      <span class="pill">Version 2.0.2</span>
     </div>
     <p>
       <a class="btn" href="https://play.google.com/store/apps/details?id=com.teamexykings.kingreel">Get it on Google Play</a>
@@ -68,22 +68,41 @@
 
   <div class="card">
     <p style="margin:0">
-      King Reel takes the photos from a ride - the gear, the bike, the road - and puts them
-      into one frame that looks like it was graded, not snapped. Pick your photos, choose a
-      layout, drop on a Look, and share it. Everything happens on your phone.
+      King Reel takes a ride - the photos, the helmet shots, the action-camera clips - and
+      lays them out as a reel. One look across the whole thing, your own music underneath,
+      an MP4 at the end. Everything happens on your phone.
     </p>
   </div>
 
-  <h2>What version 1.0.0 does</h2>
+  <h2>What version 2.0.2 does</h2>
   <div class="grid">
     <div class="card">
-      <h3>Collage</h3>
+      <h3>Timeline</h3>
+      <ul>
+        <li>Up to 20 scenes, each one a collage or a video clip</li>
+        <li>Reorder, duplicate and delete from the scene strip</li>
+        <li>Per-scene duration and a Ken Burns move: zoom in, zoom out, pan four ways</li>
+        <li>Transitions: cut, fade, slide, zoom</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Collage scenes</h3>
       <ul>
         <li>1 to 6 photos through the Android system photo picker</li>
         <li>21 layouts: grids, hero arrangements, filmstrips, diagonal splits</li>
         <li>Tap a cell to select it, pinch to zoom, drag to pan, tap to swap</li>
         <li>Spacing, corner radius, border width and colour</li>
         <li>Backgrounds: black, solid colour, gradient, or a blurred copy of your first photo</li>
+        <li>One cell can play a looping clip while the rest stay still</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Video clips</h3>
+      <ul>
+        <li>Import 4K action-camera footage, H.264 or HEVC</li>
+        <li>Trim, change speed from quarter to four times, mute or set the volume</li>
+        <li>Reframe landscape footage to vertical, with keyframes so the crop follows the action</li>
+        <li>Pull a clip's audio out and use it as the reel's music</li>
       </ul>
     </div>
     <div class="card">
@@ -92,7 +111,7 @@
         <li>Six Looks with a strength slider: Cinematic, Moody, Matte, Golden Hour, Mono, Vivid</li>
         <li>Brightness, contrast, saturation, warmth, tint, sharpen</li>
         <li>Vignette, film grain and fade</li>
-        <li>One Look for the whole collage, or a different Look per photo</li>
+        <li>The same Look on photos and video, so a reel grades as one piece</li>
       </ul>
     </div>
     <div class="card">
@@ -101,18 +120,19 @@
         <li>Cinematic bars</li>
         <li>Light leaks generated in code - no image packs</li>
         <li>Speed streaks with an angle control</li>
-        <li>Glow</li>
-        <li>Text overlays with size, colour, letter spacing, rotation and shadow, plus a caption bar</li>
+        <li>Glow on photo scenes</li>
+        <li>Text overlays and a caption bar, over video as well as photos</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Sizes and export</h3>
+      <h3>Export</h3>
       <ul>
+        <li>MP4, H.264, 24 / 30 / 60 fps, up to 3840 px on the long edge</li>
         <li>9:16, 4:5, 1:1, 3:4, 16:9, 4:3, or a custom size</li>
-        <li>JPEG or PNG up to 3840 px on the long edge</li>
-        <li>A device capability check before a large canvas is accepted</li>
-        <li>Saved to <code>Pictures/King Reel</code>, with a share sheet</li>
-        <li>Location EXIF removed on export, on by default</li>
+        <li>Estimated size and length before you start</li>
+        <li>Runs in the background with a progress bar and a cancel button</li>
+        <li>Video to <code>Movies/King Reel</code>, images to <code>Pictures/King Reel</code></li>
+        <li>Location data removed from exported images by default</li>
       </ul>
     </div>
   </div>
@@ -120,22 +140,28 @@
   <h2>Music</h2>
   <div class="card">
     <p style="margin:0 0 8px">
-      Version 1.0.0 exports images, so there is no music track in the app yet. The simplest
-      way to put a trending song on a post is to add it inside Instagram when you publish.
+      Pick any audio file on your phone - MP3, M4A, AAC, WAV, OGG or FLAC. Trim it against
+      a waveform, set the volume, fade it in and out, and loop it to fill the reel. You can
+      keep the clips' own sound underneath, or mute them.
+    </p>
+    <p style="margin:0 0 8px">
+      Exporting with no music is still the default. If you want a trending song, the simplest
+      way is to add it inside Instagram when you publish.
     </p>
     <p style="margin:0; color:var(--muted)">
-      Music and photo-to-video export are planned for a later release. If you add a song you
-      do not hold the rights to, a platform may mute or remove the post - that is between you
-      and the platform.
+      Nothing is downloaded and there is no online catalogue. If you add a song you do not
+      hold the rights to, a platform may mute or remove the post - that is between you and
+      the platform.
     </p>
   </div>
 
   <h2>What is coming</h2>
   <div class="card">
     <ul style="margin:0">
-      <li><strong>Next:</strong> photo-to-video export (MP4) with Ken Burns moves, animated collage reveals, transitions and music - your own local audio files, plus an optional bundled royalty-free pack.</li>
-      <li><strong>After that:</strong> importing 4K action-camera clips, trimming, speed changes, vertical reframing of 16:9 footage, and video inside collage cells.</li>
-      <li><strong>Later:</strong> a full reel timeline with scenes, titles and a multi-track music mix.</li>
+      <li>Playback of the whole reel inside the app, once the preview player it needs is stable.</li>
+      <li>A true cross dissolve between scenes, instead of fading through black.</li>
+      <li>More than one moving cell per collage.</li>
+      <li>Later and optional: subject cut-out for background blur, and cuts that land on the beat.</li>
     </ul>
   </div>
 
@@ -144,7 +170,10 @@
     <p style="margin:0">
       King Reel does not hold the Android internet permission, so the app cannot send or
       receive anything over a network. It has no analytics SDK and no advertising SDK. It does
-      not ask you to create an account. Your photos, drafts and exports stay on your device.
+      not ask you to create an account. The three permissions it does declare run the
+      background service that keeps a video export alive while it encodes; all three are
+      install-time only and none of them ever prompts you. Your photos, clips, drafts and
+      exports stay on your device.
       Full details are in the <a href="privacy-policy.html">privacy policy</a>.
     </p>
   </div>
@@ -165,7 +194,7 @@
       <a href="child-data-notice.html">Child data notice</a> &nbsp;·&nbsp;
       <a href="cookies-notice.html">Cookies notice</a>
     </p>
-    <p>King Reel is a TeamExyKings product by Yashwanth Ram Somireddy. Last updated 18 December 2026.</p>
+    <p>King Reel is a TeamExyKings product by Yashwanth Ram Somireddy. Last updated 24 December 2026.</p>
   </footer>
 
 </div>

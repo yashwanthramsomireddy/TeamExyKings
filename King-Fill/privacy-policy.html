@@ -7,44 +7,47 @@
 <meta name="description" content="King Fill privacy policy. The extension collects nothing, sends nothing and has no servers.">
 <link rel="icon" href="icons/icon128.png">
 <style>
-  :root{--kf:#ffffff;--line:#181818;--txt:#e9e9e9;--mut:#8a8a8a}
+  :root{--kf:#ffffff;--line:#181818;--txt:#f0f0f0;--mut:#8c8c8c;--mut2:#5f5f5f}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#000;color:var(--txt);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   a{color:var(--kf);text-decoration:none}a:hover{text-decoration:underline}
-  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
   header{padding:26px 0;border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:12px}
   .bar img{width:32px;height:32px;border-radius:8px}
-  .bar b{font-size:16px;font-weight:600}.bar b span{color:var(--kf)}
-  .bar nav{margin-left:auto;display:flex;gap:18px;font-size:14px}.bar nav a{color:var(--mut)}
+  .bar b{font-size:16px;font-weight:650}
+  .bar nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+  .bar nav a{color:var(--mut)}.bar nav a:hover{color:#fff}
   h1{font-size:30px;margin:44px 0 6px;font-weight:700}
-  .upd{color:#5e5e5e;font-size:13.5px;margin-bottom:30px}
-  h2{font-size:16px;margin:30px 0 8px;font-weight:600;color:#fff}
-  p,li{color:#c3c3c3;font-size:15px}
+  .upd{color:var(--mut2);font-size:13.5px;margin-bottom:30px}
+  h2{font-size:16px;margin:30px 0 8px;font-weight:650;color:#fff}
+  p,li{color:#c6c6c6;font-size:15px}
   ul{margin:8px 0 8px 22px}li{margin-bottom:5px}
-  .big{background:#0a0a0a;border:1px solid #1f2f33;border-left:3px solid var(--kf);
+  .big{background:#0a0a0a;border:1px solid #262626;border-left:3px solid var(--kf);
        border-radius:11px;padding:18px 20px;margin:24px 0}
-  .big b{color:var(--kf)}
+  .big b{color:#fff}
   table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:#6f6f6f;font-size:12px;text-transform:uppercase;letter-spacing:.8px}
-  td:first-child{color:#e4e4e4;white-space:nowrap}
-  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;color:#5e5e5e;font-size:13.5px;
+  th{color:var(--mut2);font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+  td:first-child{color:#eaeaea;white-space:nowrap}
+  code{background:#141414;border-radius:4px;padding:1px 6px;font-size:13.5px;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#d8d8d8}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;color:var(--mut2);font-size:13.5px;
          display:flex;flex-wrap:wrap;gap:16px}
-  footer a{color:#8a8a8a}.grow{flex:1}
+  footer a{color:#8a8a8a}footer a:hover{color:#fff}.grow{flex:1}
 </style>
 </head>
 <body>
 
 <header><div class="wrap bar">
   <img src="icons/icon128.png" alt="King Fill">
-  <b>King <span>Fill</span></b>
+  <b>King Fill</b>
   <nav><a href="index.html">Home</a><a href="terms-of-service.html">Terms</a></nav>
 </div></header>
 
 <div class="wrap">
   <h1>Privacy Policy</h1>
-  <div class="upd">King Fill browser extension &middot; Last updated 19 December 2026</div>
+  <div class="upd">King Fill browser extension &middot; version 1.2.7 &middot; last updated 25 December 2026</div>
 
   <div class="big">
     <b>The short version.</b> King Fill collects nothing, sends nothing and has no servers. It has no analytics,
@@ -52,7 +55,7 @@
   </div>
 
   <h2>1. Who we are</h2>
-  <p>King Fill is made by TeamExyKings (Yashwanth Ram Somireddy), Chennai, India. Contact:
+  <p>King Fill is made by Yashwanth Ram Somireddy, trading as TeamExyKings, Chennai, India. Contact:
   <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>.</p>
 
   <h2>2. What King Fill stores</h2>
@@ -60,12 +63,14 @@
   <table>
     <thead><tr><th>Stored</th><th>Where</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Your settings</td><td>Browser extension storage (synced by Chrome if you turn sync on)</td><td>So the extension behaves the way you set it up</td></tr>
+      <tr><td>Your settings</td><td>Browser extension storage (synced by the browser if you turn sync on)</td><td>So the extension behaves the way you set it up</td></tr>
       <tr><td>Per-site settings</td><td>Same</td><td>So your zoom and picture settings come back on a site you use often</td></tr>
       <tr><td>Per-video settings</td><td>This device only</td><td>Only if you choose "remember for each video"</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:12px">Per-site entries are stored against a hostname such as <code>youtube.com</code>. No page addresses, titles, viewing history, account details or personal information are stored. If you turn Chrome's sync on, those settings travel through your own Google account, not through us — we never see them.</p>
+  <p style="margin-top:12px">Per-site entries are stored against a hostname such as <code>youtube.com</code>. No
+  page addresses, titles, viewing history, account details or personal information are stored. If you turn on
+  browser sync, those settings travel through your own browser account, not through us — we never see them.</p>
 
   <h2>3. What King Fill does not do</h2>
   <ul>
@@ -86,24 +91,30 @@
   <table>
     <thead><tr><th>Permission</th><th>Reason</th></tr></thead>
     <tbody>
-      <tr><td>storage</td><td>To save your settings in your browser.</td></tr>
-      <tr><td>scripting</td><td>To start the extension on a site you have explicitly enabled.</td></tr>
+      <tr><td><code>storage</code></td><td>To save your settings in your browser.</td></tr>
+      <tr><td><code>scripting</code></td><td>To start the extension on a site you have explicitly enabled.</td></tr>
+      <tr><td><code>activeTab</code></td><td>So the toolbar menu can read the address of the tab you are looking at, and the "Enable on this site" button knows which single site to ask for. It applies only while you have that menu open, and nothing about the page is stored or sent.</td></tr>
       <tr><td>Access to the listed video sites</td><td>To find the video player and adjust it. Only video sites are listed by default.</td></tr>
-      <tr><td>Optional access to other sites</td><td>Requested one site at a time, only when you press "Enable on this site", and removable at any time from the settings page.</td></tr>
+      <tr><td>Optional access to other sites</td><td>Requested one site at a time, only when you press "Enable on this site", and removable at any time from the Settings view in the toolbar menu.</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:12px">King Fill never reads page text, form fields, passwords, cookies or browsing history. It looks for
-  <code>&lt;video&gt;</code> elements and changes how they are displayed.</p>
+  <p style="margin-top:12px">King Fill never reads page text, form fields, passwords, cookies or browsing history.
+  It looks for <code>&lt;video&gt;</code> elements and changes how they are displayed.</p>
+  <p>In the Firefox build, the add-on declares <code>data_collection_permissions: none</code>, which is Mozilla's
+  formal statement that an add-on collects no user data.</p>
 
   <h2>6. Children</h2>
-  <p>King Fill is a display utility with no accounts and no data collection. It is not directed at children, and because it collects nothing, it holds no information about anyone of any age.</p>
+  <p>King Fill is a display utility with no accounts and no data collection. It is not directed at children, and
+  because it collects nothing, it holds no information about anyone of any age.</p>
 
   <h2>7. Removing your data</h2>
-  <p>Open the King Fill settings page and use <b>Clear remembered sites</b> or <b>Reset everything</b>. Uninstalling
+  <p>Open the King Fill menu in your browser toolbar, go to Settings and use <b>Clear remembered sites</b> or <b>Reset everything</b>. Uninstalling
   the extension removes all of its stored settings from your browser. There is nothing held anywhere else to delete.</p>
 
   <h2>8. Changes</h2>
-  <p>If this policy changes, the date at the top changes and the updated policy ships with the next version of the extension.</p>
+  <p>If this policy changes, the date at the top changes and the updated policy ships with the next version of the
+  extension. The 24 December 2026 revision added the <code>activeTab</code> entry to the permissions table above;
+  nothing about what the extension stores or sends has changed.</p>
 
   <h2>9. Contact</h2>
   <p>Questions about this policy: <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></p>

@@ -2,6 +2,8 @@
 
 All notable changes to King Six. Format follows Keep a Changelog; versions follow SemVer.
 
-## [1.9.1] (versionCode 19)
+## [1.9.3] (versionCode 21)
 ### Changed
-- **Support / contact email** now opens with subject "King Six Support/Request - dd/MM/yyyy, h:mm:ss am/pm" and a body with a Description line and Device details (app version, device, Android version, sent time). Subject and body are also set in the mail link so Gmail fills them in. Shows a message if no mail app is installed.
+- Pressing back a second time on the "Exit King Six?" pop-up now closes the app. Tapping outside the pop-up no longer dismisses it.
+- Release build is explicitly non-debuggable (`isDebuggable = false`) and verbose/debug/info logging is stripped by R8; the debug-only plan panel exists in debug builds only.
+- FAQ, privacy policy (in app and website) mention the support email's device details and the double-back exit.

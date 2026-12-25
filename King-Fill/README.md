@@ -1,15 +1,17 @@
 # King Fill — Video Zoom & Fit
 
 **Fill any screen. No black bars.**
-A Chrome/Edge extension by **TeamExyKings** that zooms, stretches and crops any video until it fills your
-display — ultrawide, 16:10 laptop or ordinary 16:9 monitor — with picture tuning, screen glow and subtitle lift
-on top.
+A Chrome, Edge and Firefox extension by **TeamExyKings** that zooms, stretches and crops any video until it
+fills your display — ultrawide, 16:10 laptop or ordinary 16:9 monitor — with picture tuning, screen glow and
+subtitle lift on top.
+
+Built and maintained by **Yashwanth Ram Somireddy** under the TeamExyKings brand.
 
 **Everything is free.** No ads, no accounts, no subscriptions, no tracking, nothing locked behind a paywall.
 
-- Version: **1.1.0**
+- Version: **1.2.7**
 - Manifest: **V3**
-- Minimum Chrome: **111**
+- Minimum versions: **Chrome / Edge 111**, **Firefox 140** desktop, **Firefox 142** Android
 - Dependencies: **none** (no frameworks, no remote code, no network calls)
 
 ---
@@ -45,7 +47,8 @@ that reacts to the picture. Sampling happens locally at 48×27 pixels; nothing l
 - **Remembers** your settings per site or per video, and recalculates the zoom for the window size you are in now
   rather than replaying a stale number.
 - **Keyboard shortcuts** for everything, all remappable.
-- **About** behind the ⓘ icon in the panel, the popup and the settings page.
+- **Settings and Info live in the toolbar popup**, behind the gear and ⓘ icons. There is no options page and
+  nothing opens in a new tab.
 - **Export / import** your whole configuration as JSON.
 - **Chrome sync** support (optional, your own Google account — we never see it).
 
@@ -65,8 +68,9 @@ Netflix, Prime Video, JioHotstar, Disney+ and Max play through **protected (DRM)
 | Auto Fill — scanning built-in bars | ❌ | ✅ |
 | Sharpness, Glow, Save a frame | ❌ | ✅ |
 
-On a protected stream the **crop presets** clear built-in black bars in one click — 2.39:1 for a cinema film, 21:9
-for most modern releases. The panel detects this automatically, greys out what cannot work and says why.
+On a protected stream the **crop ratios** clear built-in black bars in one click — 2.39 for a cinema film, 2.00
+for most modern streaming releases, or 21:9 to match an ultrawide display. The panel detects this automatically,
+greys out what cannot work and says why.
 
 Deliberately **not** shipped, because neither can be done honestly in a browser extension:
 - **Frame interpolation / motion smoothing** — real-time 24→60 fps needs every frame decoded, analysed and
@@ -78,10 +82,20 @@ Deliberately **not** shipped, because neither can be done honestly in a browser 
 
 ## Install (development)
 
+**Chrome / Edge**
 1. Open `chrome://extensions`
 2. Turn on **Developer mode** (top right)
 3. **Load unpacked** → select this folder
 4. Open any video and click the King Fill icon in the player
+
+**Firefox**
+1. Open `about:debugging` → **This Firefox**
+2. **Load Temporary Add-on** → pick `manifest.json` in this folder
+3. Approve the site list when Firefox asks
+4. Open any video and click the King Fill icon in the player
+
+A temporary add-on is removed when Firefox closes. For a permanent install, sign the package on
+[addons.mozilla.org](https://addons.mozilla.org/developers/).
 
 ## Using it
 
@@ -96,12 +110,14 @@ Deliberately **not** shipped, because neither can be done honestly in a browser 
 | Save a frame | `Alt`+`S` |
 | Toggle glow / focus dim | `Alt`+`G` / `Alt`+`D` |
 
-The four browser-level shortcuts are changed at `chrome://extensions/shortcuts`; the rest are remapped on the
-extension's own settings page.
+The four browser-level shortcuts are changed at `chrome://extensions/shortcuts` (Chrome / Edge) or from the gear
+menu on `about:addons` → **Manage Extension Shortcuts** (Firefox); the rest are remapped in the popup's Settings
+view.
 
 ### Other websites
 King Fill ships enabled on the major video sites only. On anything else, click the King Fill icon in the **toolbar**
-and choose **Enable on this site** — access is granted for that one site, and removable from the settings page.
+and choose **Enable on this site** — access is granted for that one site, and removable from the popup's Settings
+view.
 This is why installing King Fill does **not** show the "read and change all your data on all websites" warning.
 
 ---
@@ -112,8 +128,10 @@ This is why installing King Fill does **not** show the "read and change all your
 |---|---|
 | `storage` | Saves your settings in your browser. |
 | `scripting` | Starts the extension on a site you explicitly enabled. |
+| `activeTab` | Lets the toolbar menu read the address of the tab you are looking at, so **Enable on this site** knows which single site to request. Applies only while that menu is open. |
 | Listed video hosts | Finds the video player and adjusts it. |
 | `optional_host_permissions` | Requested one site at a time, only when you press **Enable on this site**. |
+| `web_accessible_resources` | Lets the in-player info view open the About, Privacy and Terms pages. |
 
 No analytics, no telemetry, no remote code, no network requests of any kind.
 
@@ -131,8 +149,7 @@ src/
                ui.js       (Shadow DOM panel, player button, toasts)
                main.js     (boot, observers, shortcuts, persistence, messaging)
                kingfill.css
-  popup/       popup.html / .css / .js
-  options/     options.html / .css / .js
+  popup/       popup.html / .css / .js  (main actions, Settings and Info — no options page)
   background/  service-worker.js
 icons/         16 / 32 / 48 / 128
 docs/
@@ -148,7 +165,7 @@ terms-of-service.html
 manifest.chrome.json    not shipped inside the zips
 manifest.firefox.json   not shipped inside the zips
 CHANGELOG.md
-RELEASE_NOTES_1.1.0.md
+RELEASE_NOTES_1.2.7.md
 LICENSE
 ```
 
@@ -168,6 +185,14 @@ LICENSE
   `.panel`, not on the shadow root — a delegate above that listener never fires.
 - `insertBefore` needs a **direct child** as its reference node; `querySelector` returns any descendant. Insert
   relative to `ref.parentElement`.
+- Auto Fill is **closed-loop**: it applies a zoom, measures the picture the browser is painting
+  (`renderedContent()`), and corrects. Never trust the geometry model alone — sites lay players out in ways no
+  single formula predicts. The loop bails out if a correction does not change the measurement, so a stale or
+  stubbed `getBoundingClientRect` cannot drive the zoom to the ceiling.
+- The *Maximum zoom* setting is the Fill **slider's** upper end, not a physics limit. `apply()` clamps to a
+  separate hard ceiling so Auto Fill is never silently capped.
+- An extension page linked from a content script must be in `web_accessible_resources` or the browser refuses to
+  open it.
 
 ### Tests
 `docs/tests/` contains a headless DOM harness: geometry maths, picture filters, protected-video behaviour,
@@ -180,6 +205,7 @@ npm install jsdom
 node docs/tests/smoke.js    # engine geometry, filters, panel, storage, teardown
 node docs/tests/flow.js     # boot, protected sites, memory, commands, messaging
 node docs/tests/clicks.js   # real clicks on every control, YouTube button edge cases
+node docs/tests/fill.js     # Auto Fill across eight real player geometries
 ```
 
 These are development files only and are **not** part of the extension. Remove the `docs/tests/` folder before
@@ -200,8 +226,10 @@ content script does not run on the listed video sites until the user accepts.
 
 ## Credits
 
-Built with plain HTML, CSS and JavaScript on the Chrome Extensions Manifest V3 platform. No third-party libraries,
+Built with plain HTML, CSS and JavaScript on the Manifest V3 extension platform. No third-party libraries,
 frameworks or assets are used. The icon, panel, web pages and all code are original work by TeamExyKings.
+
+Developer: **Yashwanth Ram Somireddy** · Brand: **TeamExyKings**
 
 © 2026 TeamExyKings. All rights reserved. See `LICENSE`.
 Contact: Yashwanthramsomireddy@gmail.com · https://teamexykings.in

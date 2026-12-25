@@ -9,7 +9,7 @@ sign-in, free forever.
 | | |
 |---|---|
 | Package | `com.teamexykings.kingpdfreader` |
-| Version | 2.5.12 (versionCode 21) |
+| Version | 2.5.15 (versionCode 24) |
 | Min SDK | 26 (Android 8.0) |
 | Target / Compile SDK | 36 |
 | Language | Kotlin 2.1.0 |
@@ -34,6 +34,7 @@ sign-in, free forever.
 - Optional bottom bar (Settings > Page bar): editable page box, live seek slider and zoom buttons. Off by default; a page number shows bottom-left while swiping
 - Search inside the document (matches highlighted, jump and previous / next) and read a page aloud — Android 15+ only, see below
 - Share the open PDF from the reader
+- Long-press text to select it, drag the start/end handles to adjust, then Copy or Share (Android 15+)
 
 **Organising**
 - Bookmarks per document, with rename, jump and delete
@@ -50,7 +51,7 @@ sign-in, free forever.
 - Update notice when a newer build is published on Google Play — a card at the bottom of
   About, and a one-time popup on Home, each shown once per released version
 - "More apps by TeamExyKings" on About opens the Play developer page
-- A back press on Home asks for confirmation before closing
+- A back press on Home asks for confirmation before closing; a second back press while it shows closes the app
 
 **By design**
 - No `INTERNET` permission is declared — the app makes no network requests. The update check
@@ -116,7 +117,7 @@ privacy-policy.html
 terms-of-service.html
 README.md
 CHANGELOG.md
-RELEASE_NOTES_2.5.12.md
+RELEASE_NOTES_2.5.15.md
 STORE_LISTING.md
 LICENSE
 docs/store-assets/

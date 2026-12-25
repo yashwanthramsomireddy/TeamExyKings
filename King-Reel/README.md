@@ -1,7 +1,7 @@
 # King Reel
 
-Free, ad-free photo collage and effects for Android, built for riding content.
-Pick 1 to 6 photos, build a collage, drop a Look on it, add effects and text, export and share.
+Free, ad-free reel editor for Android, built for riding content. Build a timeline of
+collages and clips, give it one consistent look, add music, export an MP4.
 
 A TeamExyKings app by Yashwanth Ram Somireddy. **Private repository - not open source.**
 
@@ -9,32 +9,31 @@ A TeamExyKings app by Yashwanth Ram Somireddy. **Private repository - not open s
 
 ## Status
 
-**Version 1.0.0 - Phase 1 (photos).**
+**Version 2.0.2 - the reel release.**
 
-Phase 1 covers the complete photo path: collage, Looks, effects, text, canvas sizes and
-image export. Photo-to-video export and music are Phase 1.5; action-camera video import is
-Phase 2; the full reel timeline is Phase 3.
+1.x was a photo collage app. 2.0 keeps all of that and adds the timeline, video import,
+music and MP4 export. A single-collage project still exports as a JPEG or PNG exactly as
+before.
 
 ---
 
-## What's in 1.0.0
+## What's in 2.0.2
 
 | Area | What it does |
 | --- | --- |
-| Photos | 1-6 photos from the Android system photo picker. No permission requested. JPEG, PNG, WebP, HEIC. |
-| Layouts | 21 layouts across the photo counts: grids, hero arrangements, filmstrips, diagonal splits. |
-| Cells | Tap to select, pinch to zoom, drag to pan, tap-to-swap. Spacing, corner radius, border width and colour. |
-| Background | Black, solid colour, vertical gradient, or a blurred copy of the first photo. |
-| Looks | Cinematic, Moody, Matte, Golden Hour, Mono, Vivid - each with a strength slider. |
+| Timeline | Up to 20 scenes, each a collage or a clip. Reorder, duplicate, delete from the scene strip. |
+| Photo scenes | 1-6 photos, 21 layouts, per-cell zoom and pan, swap, spacing, corners, borders, four backgrounds. Per-scene duration and a Ken Burns move. |
+| Video scenes | 4K H.264/HEVC import, trim, 0.25x-4x speed, mute or volume, audio extraction. |
+| Reframe | Keyframed crop from landscape to vertical, so the crop can follow the action. |
+| Video in collage | One cell of a collage can play a looping clip. |
+| Transitions | Cut, fade (through black), slide, zoom, with an adjustable length. |
+| Looks | Cinematic, Moody, Matte, Golden Hour, Mono, Vivid with a strength slider - on photos **and** video. |
 | Manual tools | Brightness, contrast, saturation, warmth, tint, sharpen, vignette, grain, fade. |
-| Scope | One Look for the whole collage, or a separate Look per photo. |
-| Effects | Cinematic bars, code-generated light leaks (6 styles, angle + strength), speed streaks, glow. |
-| Text | Multiple overlays: device fonts, size, colour, letter spacing, rotation, caps, shadow. Plus a caption bar. |
-| Canvas | 9:16, 4:5, 1:1, 3:4, 16:9, 4:3, or custom (240-8192 px per side) with a device capability check. |
-| Export | JPEG or PNG, up to 3840 px long edge, to `Pictures/King Reel` via MediaStore, with a share sheet. |
-| Privacy | Location EXIF stripped on export, on by default. |
-| Drafts | Saved locally with auto-save and thumbnails. |
-| Theming | Pitch Black (default), Dark, White, System, plus an accent colour picker. |
+| Effects | Cinematic bars, code-generated light leaks, speed streaks, glow, text overlays, caption bar - over video too. |
+| Music | Local MP3/M4A/AAC/WAV/OGG/FLAC, waveform trim, volume, fade in/out, loop-to-fit. |
+| Canvas | 9:16, 4:5, 1:1, 3:4, 16:9, 4:3 or custom, with a device capability check. |
+| Export | MP4 (H.264, 24/30/60 fps) to `Movies/King Reel`; JPEG or PNG to `Pictures/King Reel`. |
+| Privacy | Location EXIF stripped on image export, on by default. |
 
 ---
 
@@ -44,6 +43,7 @@ Phase 2; the full reel timeline is Phase 3.
 Kotlin        2.0.21
 AGP           8.9.1
 Gradle        8.11.1
+Media3        1.5.1
 compileSdk    36
 targetSdk     36
 minSdk        29
@@ -51,9 +51,30 @@ JVM target    17
 ```
 
 ```bash
-./gradlew :app:assembleDebug        # debug APK
-./gradlew :app:bundleRelease        # Play AAB (R8 + resource shrinking on)
+./gradlew :app:assembleDebug        # debug APK, installs as ...kingreel.debug
+./gradlew :app:bundleRelease        # Play AAB (R8 + resource shrinking, not debuggable)
 ```
+
+### Debug vs release
+
+| | `debug` | `release` |
+| --- | --- | --- |
+| applicationId | `com.teamexykings.kingreel.debug` | `com.teamexykings.kingreel` |
+| Debuggable | yes | **no** (stated explicitly, not just defaulted) |
+| R8 / resource shrinking | off | on |
+| `Log.v/d/i` | kept | stripped by `-assumenosideeffects` |
+| Signing | debug keystore | `KINGREEL_*` upload key |
+
+The debug variant has its own application ID, so it installs beside the real app and can
+never reach the production Play listing by mistake. Play also rejects a debuggable upload,
+so this is belt and braces.
+
+`local.properties` is not in the repo. Android Studio writes it on first open, or set
+`ANDROID_HOME` / `sdk.dir` yourself.
+
+`gradle/wrapper/gradle-wrapper.properties` pins Gradle 8.11.1, but the wrapper **jar and
+scripts are not in the zip** (binaries are left out). Opening the project in Android Studio
+regenerates them, or run `gradle wrapper` once with a local Gradle install.
 
 ### Release signing
 
@@ -66,40 +87,37 @@ KINGREEL_KEY_ALIAS=
 KINGREEL_KEY_PASSWORD=
 ```
 
-Set them as Windows user environment variables, or put them in
-`C:/Users/Yash/.gradle/gradle.properties` - outside this project, so the passwords never
-land in the repo or in a source zip.
-
-If any value is missing, or the `.jks` is not at that path, Gradle logs a warning and builds
-the release **unsigned** rather than failing, so the project still opens on a machine without
-the key. `docs/keystroke/` is gitignored and is never included in a source zip.
-
-Back the `.jks` up off this PC. Losing the upload key means going through Google support to
-reset it.
-
-`local.properties` is not in the repo. Android Studio writes it on first open, or set
-`ANDROID_HOME` / `sdk.dir` yourself.
-
-`gradle/wrapper/gradle-wrapper.properties` pins Gradle 8.11.1, but the wrapper **jar and
-scripts are not in the zip** (binaries are left out). Opening the project in Android Studio
-regenerates them, or run `gradle wrapper` once with a local Gradle install.
+Put them in `C:/Users/Yash/.gradle/gradle.properties` - outside this project, so the
+passwords never land in the repo or in a source zip. A missing value leaves the release
+unsigned with a warning rather than failing the build. `docs/keystroke/` is gitignored and
+never included in a source zip.
 
 ### Dependencies
 
 Jetpack Compose (BOM 2024.12.01) with Material 3, Navigation Compose, Lifecycle,
-AndroidX DataStore, AndroidX ExifInterface, kotlinx.serialization, Core SplashScreen.
-All Apache 2.0. No analytics, advertising or crash-reporting SDK. No font files are bundled;
-text overlays use the fonts already on the device.
+AndroidX DataStore, AndroidX ExifInterface, kotlinx.serialization, Core SplashScreen, and
+AndroidX Media3 1.5.1 (Transformer, Effect, ExoPlayer, Common). All Apache 2.0. No
+analytics, advertising or crash-reporting SDK. No font files and no audio are bundled.
 
 ---
 
 ## Permissions
 
-**None.** The manifest declares no permissions at all.
+Three, all **install-time only**. None of them produces a runtime prompt.
 
-* Photos come from `ActivityResultContracts.PickMultipleVisualMedia`, which grants access only to the photos the user picks.
-* Exports are written through MediaStore, which needs no permission on API 29+.
+```
+FOREGROUND_SERVICE
+FOREGROUND_SERVICE_DATA_SYNC
+FOREGROUND_SERVICE_MEDIA_PROCESSING
+```
+
+They exist so a video export survives leaving the editor or locking the screen.
+
+* Photos, clips and audio come from the system pickers - no media permission.
+* Exports are written through MediaStore - no storage permission on API 29+.
 * There is deliberately **no `INTERNET` permission**, so the app cannot make a network call.
+* `POST_NOTIFICATIONS` is deliberately **not** requested. If notifications are off, the
+  encode still runs and the in-app progress bar still works; only the notification is hidden.
 
 ---
 
@@ -109,58 +127,82 @@ text overlays use the fonts already on the device.
 com.teamexykings.kingreel
 ├─ KingReelApp.kt            Application; releases bitmaps on TRIM_MEMORY_UI_HIDDEN
 ├─ MainActivity.kt           SplashScreen API, edge-to-edge, theme host
-├─ about/
-│  └─ ChangelogHistory.kt    Full, never-trimmed in-app release history
+├─ about/ChangelogHistory.kt Full, never-trimmed in-app release history
 ├─ data/
 │  ├─ SettingsRepository.kt  DataStore-backed settings
-│  └─ ProjectRepository.kt   Drafts as JSON + thumbnails in private storage
+│  └─ ProjectRepository.kt   Drafts as JSON + thumbnails; 1.x migration; media pruning
 ├─ export/
-│  └─ Exporter.kt            Target sizing, memory cap, MediaStore write, EXIF, share
+│  ├─ Exporter.kt            Sizing, memory cap, MediaStore image + video entries, EXIF
+│  ├─ ReelExporter.kt        Media3 Composition builder and Transformer run
+│  ├─ VideoEffects.kt        Look as RgbMatrix, Ken Burns, reframe, fade, overlays
+│  ├─ MusicAudioProcessor.kt Volume and time-based fades over 16-bit PCM
+│  └─ ExportService.kt       Foreground service + ExportBus progress
 ├─ model/
-│  ├─ Models.kt              Project state, Looks, effects, canvas presets, fonts
+│  ├─ Models.kt              Scene, CollageSpec, VideoClip, MusicTrack, Looks, presets
 │  └─ Layouts.kt             Every collage layout as a normalised polygon set
 ├─ render/
-│  ├─ ImageStore.kt          Import, downsampled decode, EXIF rotation, LRU cache
+│  ├─ ImageStore.kt          Photo import, downsampled decode, EXIF rotation, LRU cache
+│  ├─ MediaStoreImport.kt    VideoStore, AudioStore and the waveform reader
 │  ├─ LookEngine.kt          ColorMatrix builder, Sharpener, grain source
-│  └─ CollageRenderer.kt     The single renderer used by preview AND export
+│  └─ CollageRenderer.kt     The single renderer used by preview, image export AND video
 └─ ui/                       Compose screens; MVVM with manual ViewModel factories
 ```
 
-### The one rule that matters
+### The two rules that matter
 
-**`CollageRenderer` is the only thing that draws a collage.** The editor preview calls it
-through `drawIntoCanvas` at screen size; the exporter calls it against an offscreen bitmap at
-export size. Geometry is normalised, so the preview is the export. If you add an effect, add
-it there and both paths get it.
+**1. `CollageRenderer` is the only thing that draws a collage.** The editor preview calls it
+through `drawIntoCanvas`; the image exporter calls it against an offscreen bitmap; the video
+exporter calls it to render each photo scene to a still and to build the overlay layer for
+video scenes. Geometry is normalised, so the preview is the export. Add an effect there and
+every path gets it.
+
+**2. A Look is defined once.** `LookEngine.buildMatrix()` produces an Android `ColorMatrix`
+for the Canvas path. `LookRgbMatrix` converts that same matrix to the 4x4 column-major form
+Media3 wants. Video frames are opaque, so the 0..255 offsets fold into the alpha column
+without loss. A clip and a photo in one reel therefore grade identically, and there is no
+second set of numbers to keep in sync.
 
 ### Memory
 
-Image editing is where these apps die, so:
+Image and video editing is where these apps die, so:
 
-* Photos are **downsampled while decoding** (`inSampleSize` then an exact scale), so a 200 MP file never has to fit in memory whole.
-* Each photo is decoded only as large as **its own cell** needs, with 15% headroom for zoom. A six-cell collage never holds six full-size photos.
-* Export size is capped against `ActivityManager.largeMemoryClass`; a custom canvas is rejected before it can OOM, and `Exporter.maxLongEdge()` drives what the export sheet offers.
-* Decoded bitmaps live in an LRU cache that drops references without recycling, because an evicted bitmap may still sit in an undrawn display list.
-* `TRIM_MEMORY_UI_HIDDEN` clears the caches.
-* Sharpening is a per-pixel convolution, so it is **computed off the main thread and cached**; the renderer only reads the cache and falls back to the unsharpened bitmap until the result is ready.
+* Photos are **downsampled while decoding**, and each one only as large as **its own cell**
+  needs, with 15% headroom for zoom. A six-cell collage never holds six full-size photos.
+* Export size is capped against `ActivityManager.largeMemoryClass`; a custom canvas is
+  rejected before it can OOM.
+* Decoded bitmaps live in an LRU cache that drops references without recycling, because an
+  evicted bitmap may still sit in an undrawn display list.
+* Video frames for the preview come from `MediaMetadataRetriever`, bucketed to 120 ms and
+  cached, so scrubbing does not decode on every pixel of drag.
+* `TRIM_MEMORY_UI_HIDDEN` clears every cache.
+* Sharpening is a per-pixel convolution, so it is computed off the main thread and cached;
+  the renderer only reads the cache.
 
-### Drafts keep their own photo copies
+### Drafts keep their own media
 
-The system photo picker grants only temporary access, so a saved draft would lose its photos
-after the process dies. On import, each photo is copied into `filesDir/media/`. That costs
-disk, so Settings shows the usage and offers a one-tap clear, and deleting a draft prunes any
-photo file no other draft refers to.
-
----
-
-## Known characteristics
-
-* **Vignette, grain and fade** are applied to the finished frame, so they follow the collage-level Look even in per-photo mode. Colour, tone and sharpening are per photo.
-* **Preview zoom** decodes at the preview's cell size plus headroom; past roughly 4x the preview softens before the decode catches up. The export always decodes at full export resolution, so the exported file is sharp.
-* **Glow** is a bright-pass bloom built from a small offscreen render, not an edge detector.
-* **Light leaks** are drawn procedurally with gradients and a screen blend. No image assets, nothing licensed.
+The system pickers grant only temporary access, so photos, clips and audio are copied into
+app-private storage on import. Deleting a draft prunes any file no other draft refers to,
+and Settings shows the total with a one-tap clear.
 
 ---
+
+## Known limits and pending features
+
+Nothing below is broken; these are the things not built yet, with the reason.
+
+| Pending | Why it is not in yet |
+| --- | --- |
+| Playback preview of the whole reel | Media3's `CompositionPlayer` is still experimental. The preview shows the current scene; video scenes scrub frame by frame. Export to watch it end to end. |
+| True cross dissolve between scenes | Needs two clips decoding and blending at once. FADE goes through black instead. |
+| More than one moving cell per collage | The multi-input compositor is the riskiest path in the export; capped at one until that one is proven on-device. |
+| Rounded or diagonal moving cells | The moving cell is composited as a rectangle, so it ignores corner radius and polygon clipping. Still photos in the same collage keep both. |
+| Glow on video scenes | Glow is a bright-pass bloom built from an offscreen render of a still. Photo scenes only. |
+| Bundled royalty-free music pack | The picker, pack structure and `docs/music-licenses.md` are ready. No CC0 tracks have been sourced yet - most "free music" licences forbid redistributing the file, which bundling in an APK is. |
+| Bundled OFL fonts for text overlays | Text uses the fonts already on the device, so nothing is licensed or shipped. Drop-in fonts can be added later. |
+| 10-bit, HDR and log footage | SDR only in 2.0.x. HDR clips will need tone-mapping to SDR before they grade correctly. |
+| Beat-aware cuts | Optional extra from the original plan, not needed to post a reel. |
+| Subject cut-out (ML Kit) for background blur or colour pop | Same: optional, and it would be the only ML dependency in the app. |
+| Preview sharpness past ~4x cell zoom | The preview decodes at cell size plus headroom and softens until the decode catches up. Exports are unaffected. |
 
 ## Repo layout
 
@@ -170,12 +212,11 @@ gradle/libs.versions.toml, gradle/wrapper/
 app/
 index.html, privacy-policy.html, terms-of-service.html,
 child-data-notice.html, cookies-notice.html
-docs/store-assets/
+docs/play-assets/      512 icon + 1024x500 feature graphic
+docs/store-assets/     Play listing copy, screenshot and feature-graphic plans
 docs/music-licenses.md
-README.md, CHANGELOG.md, RELEASE_NOTES_1.0.0.md
+README.md, CHANGELOG.md, RELEASE_NOTES_2.0.2.md
 ```
-
-Web pages live at the project root and are kept in step with the app on every build.
 
 ---
 
@@ -184,9 +225,9 @@ Web pages live at the project root and are kept in step with the app on every bu
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. Add the version to `about/ChangelogHistory.kt` (never trim this file).
 3. Rewrite `CHANGELOG.md` with the new version only.
-4. Add `RELEASE_NOTES_<version>.md` and remove the previous one.
-5. Update the web pages and `docs/store-assets/PLAY_LISTING.md` if features changed.
-6. `./gradlew :app:bundleRelease`, confirm the build log shows **no** "release signing is not configured" warning, check R8 did not strip a serializer, install and smoke test on the S22 Ultra.
+4. Add `RELEASE_NOTES_<version>.md` and delete the previous one.
+5. Update the web pages, the in-app FAQ and `docs/store-assets/PLAY_LISTING.md` if features changed.
+6. `./gradlew :app:bundleRelease`, confirm no "release signing is not configured" warning, check R8 did not strip a serializer, install and smoke test on the S22 Ultra.
 
 ---
 

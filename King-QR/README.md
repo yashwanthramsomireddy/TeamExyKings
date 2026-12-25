@@ -8,11 +8,11 @@ Free forever · No ads · No subscription · No sign-in · No internet permissio
 
 ## What it does
 
-**Scan** — QR codes plus Aztec, Data Matrix, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, Code 128, ITF and Codabar, read live through the camera with Google ML Kit's on-device model.
+**Scan** — QR codes plus Aztec, Data Matrix, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, Code 128, ITF and Codabar, read live through the camera with Google ML Kit's on-device model, with a second ZXing decoder for inverted and hard-to-read codes. A Gallery button scans a saved picture or screenshot, tapping the preview focuses the camera, and an optional batch mode (off by default) collects many codes into a list.
 
 **Understand** — scanned payloads are classified and parsed into fields: links, Wi-Fi credentials, UPI payment requests, MECARD/vCard contacts, email, phone, SMS, geo and plain text.
 
-**Generate** — QR codes for text, links, Wi-Fi networks, UPI requests and contact cards, rendered with ZXing and saved to the gallery or shared as PNG.
+**Generate** — QR codes for text, links, Wi-Fi networks, UPI requests and contact cards, rendered with ZXing in dark-on-light colour presets with an optional centre logo (error-correction level H), and saved to the gallery or shared as PNG. Any History entry can be opened in Generate with *Edit & regenerate*.
 
 **Remember** — every scan and generated code is kept on the device, with search, type filters and starred entries. No cap on how many are stored.
 
@@ -74,7 +74,7 @@ Package: `com.teamexykings.kingqr`
 ├── privacy-policy.html
 ├── terms-of-service.html
 ├── CHANGELOG.md
-├── RELEASE_NOTES_1.1.1.md
+├── RELEASE_NOTES_1.1.3.md
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties

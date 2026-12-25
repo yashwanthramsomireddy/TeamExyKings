@@ -43,7 +43,7 @@ app/src/main/java/com/teamexykings/kingkidsdrawing/
 docs/keystore/             Upload keystore (KingKidsDrawing-upload.jks)
 docs/store-assets/         Play Console store listing assets
 index.html, privacy-policy.html, terms-of-service.html   Public web pages (repo root)
-v1.0.0.md                  Latest release notes (older versions are not kept in the zip)
+v1.1.4.md                  Latest release notes (older versions are not kept in the zip)
 ```
 
 ## How a drawing is stored
@@ -100,9 +100,14 @@ with Gradle 8.11.1 installed, or just use the "Sync Project with Gradle Files" a
   font binaries in this environment. If you'd rather I use the same bundled Google Fonts as
   King Calc, send me the five `.ttf`/`.otf` files and I'll wire them in.
 - **Canvas resolution**: fixed at 1080x1440px for all drawings in v1.0.0.
-- **Coloring pages / stamps**: a starter set (8 outlines, 12 stamps) across Shapes/Nature/
-  Animals - let me know if you want more before the Play listing, or if this is enough for v1.
-- Export/share of a finished drawing as an image is wired into the data layer
-  (`DrawingRepository` + thumbnail bitmap) but the Canvas screen's save button currently
-  saves the drawing to the gallery (Home); a dedicated "export to gallery/share image" button
-  can be added as a quick follow-up if you want it separate from Save.
+- **Coloring pages / stamps**: 62 code-drawn coloring pages (Alphabets A-Z, Numbers 0-9,
+  Animals, Food, Shapes and Nature) and 12 stamps.
+- **Export as image**: not implemented. Save keeps the drawing inside the app (Home screen);
+  there is no "export to gallery / share image" yet (see pending features).
+- **Canvas resolution**: fixed at 1080x1440px for all drawings.
+
+## Pending / on hold
+
+- Export or share a finished drawing as an image to the gallery
+- Bundled Google Fonts (currently Android's built-in font families)
+- More coloring-page categories, and importing your own coloring pages

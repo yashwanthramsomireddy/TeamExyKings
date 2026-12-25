@@ -5,7 +5,7 @@
 A TeamExyKings product, built by Yashwanth Ram Somireddy.
 
 - Package: `com.teamexykings.kingparking`
-- Version: 1.1.1 (versionCode 3)
+- Version: 1.1.3 (versionCode 5)
 - Free forever · No ads · No subscription · No sign-in · Fully offline
 
 ---
@@ -46,7 +46,7 @@ A TeamExyKings product, built by Yashwanth Ram Somireddy.
 ├── terms-of-service.html       # Terms of use   → teamexykings.in/King-Parking/terms-of-service.html
 ├── README.md
 ├── CHANGELOG.md
-├── RELEASE_NOTES_1.1.1.md
+├── RELEASE_NOTES_1.1.3.md
 ├── STORE_LISTING.md            # Play Console copy, ready to paste
 ├── LICENSE
 ├── docs/

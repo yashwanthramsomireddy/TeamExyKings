@@ -6,7 +6,7 @@ offline Android app.
 A **TeamExyKings** product, built by Yashwanth Ram Somireddy.
 
 - **Package:** `com.teamexykings.kingrandom`
-- **Version:** 1.2.1 (versionCode 4)
+- **Version:** 1.2.3 (versionCode 6)
 - **Free forever · No ads · No subscription · No sign-in · No tracking**
 
 ---

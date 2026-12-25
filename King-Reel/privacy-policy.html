@@ -26,14 +26,14 @@
 <div class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="meta">King Reel for Android &nbsp;·&nbsp; version 1.0.0 &nbsp;·&nbsp; last updated 18 December 2026</p>
+  <p class="meta">King Reel for Android &nbsp;·&nbsp; version 2.0.2 &nbsp;·&nbsp; last updated 24 December 2026</p>
 
   <div class="card">
     <p style="margin:0">
       <strong>The short version.</strong> King Reel runs entirely on your device. The app does
       not hold the Android <code>INTERNET</code> permission, so it has no way to send your
-      photos, your drafts or anything else off your phone. There is no account, no analytics
-      SDK and no advertising SDK in the app.
+      photos, your clips, your drafts or anything else off your phone. There is no account,
+      no analytics SDK and no advertising SDK in the app.
     </p>
   </div>
 
@@ -51,8 +51,8 @@
 
   <h2>What the app stores on your device</h2>
   <ul>
-    <li><strong>Photos you choose.</strong> When you add a photo, King Reel copies it into the app's own private storage. This is what lets a draft still open after you close the app, because the Android photo picker only grants temporary access to the original. These copies are readable only by King Reel.</li>
-    <li><strong>Drafts.</strong> Your layout, Look settings, effects and text are saved as a small file in the app's private storage, with a thumbnail.</li>
+    <li><strong>Photos, clips and audio you choose.</strong> When you add one, King Reel copies it into the app's own private storage. This is what lets a draft still open after you close the app, because the Android pickers only grant temporary access to the original. These copies are readable only by King Reel.</li>
+    <li><strong>Drafts.</strong> Your scenes, layouts, Look settings, effects, text and music settings are saved as a small file in the app's private storage, with a thumbnail.</li>
     <li><strong>Settings.</strong> Theme, accent colour and your default export options.</li>
   </ul>
   <p>
@@ -63,9 +63,10 @@
 
   <h2>What the app writes outside its own storage</h2>
   <p>
-    Only the images you export. They are written through Android's MediaStore to
-    <code>Pictures/King Reel</code>, so they appear in your gallery like any other photo. King
-    Reel does not read your gallery, and it does not request a storage permission.
+    Only what you export. Images go through Android's MediaStore to
+    <code>Pictures/King Reel</code> and videos to <code>Movies/King Reel</code>, so they
+    appear in your gallery like anything else. King Reel does not read your gallery, and it
+    does not request a storage permission.
   </p>
 
   <h2>Location data in photos</h2>
@@ -73,6 +74,7 @@
     Many camera photos carry GPS coordinates in their EXIF metadata. An image exported by King
     Reel is built from scratch, so by default it carries no EXIF metadata of any kind,
     including location. The <strong>Remove location data</strong> switch is on by default.
+    An exported video is re-encoded from scratch and carries no location metadata either.
   </p>
   <p>
     If you turn that switch off, King Reel copies the capture date and the GPS tags from your
@@ -81,10 +83,20 @@
   </p>
 
   <h2>Permissions</h2>
+  <p>
+    King Reel declares three permissions, and <strong>none of them ever prompts you</strong>.
+    They are install-time permissions, which Android grants automatically and which give the
+    app no access to your data or your network:
+  </p>
   <ul>
-    <li>King Reel declares <strong>no permissions at all</strong> in its manifest.</li>
-    <li>Photos come from the Android system photo picker, which hands the app only the photos you select. No media or storage permission is involved.</li>
-    <li>There is no <code>INTERNET</code> permission, so the app cannot make a network request even if something inside it tried to.</li>
+    <li><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code> and <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code> - these let a video export keep running when you leave the editor or lock the screen. Without them Android would kill the encode partway through.</li>
+  </ul>
+  <p>And what it deliberately does <em>not</em> declare:</p>
+  <ul>
+    <li>No <code>INTERNET</code> permission, so the app cannot make a network request even if something inside it tried to.</li>
+    <li>No media or storage permission. Photos, clips and audio come from the Android system pickers, which hand the app only the files you select.</li>
+    <li>No <code>POST_NOTIFICATIONS</code>. If notifications are off for King Reel the export still runs; you just will not see the progress notification.</li>
+    <li>No camera, microphone, location or contacts permission.</li>
   </ul>
 
   <h2>Sharing</h2>
@@ -126,9 +138,10 @@
 
   <h2>Changes to this policy</h2>
   <p>
-    If a future version of King Reel changes what it stores or what it can reach - for example
-    when video export and music arrive - this page will be updated along with that release,
-    and the date at the top will change.
+    If a future version of King Reel changes what it stores or what it can reach, this page
+    will be updated along with that release, and the date at the top will change. Version
+    2.0.0 added video, music and the three foreground-service permissions described above;
+    it added no network access and no data collection.
   </p>
 
   <footer>

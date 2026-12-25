@@ -2,6 +2,16 @@
 
 All notable changes to King Info are documented here.
 
+## [1.5.6] — 2026-12-25
+
+### Added
+- Pressing back a second time while the "Exit App?" prompt is showing now closes the app. Tapping outside the prompt no longer dismisses it.
+- FAQ: new entries for Contact Support and for closing the app.
+
+### Changed
+- Release build explicitly set to non-debuggable (`isDebuggable = false`); the `.debug` build variant remains local-only and is never what Play receives.
+- Privacy Policy updated to describe the Contact Support email (pre-filled by the app, sent only if you press send in your own email app).
+
 ## [1.5.5] — 2026-12-03
 
 ### Added

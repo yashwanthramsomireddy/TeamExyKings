@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>King Rate - Gold &amp; Silver Rate | TeamExyKings</title>
+  <meta name="description" content="King Rate is a free browser extension that shows today's gold and silver rate in your toolbar. No ads, no sign-in, no tracking." />
+  <link rel="icon" href="icons/icon-32.png" />
+  <style>
+    :root {
+      --bg: #000;
+      --surface: #0a0a0a;
+      --line: #1f1f1f;
+      --text: #f5f5f5;
+      --dim: #8a8a8a;
+      --gold: #d4af37;
+    }
+    :root { color-scheme: dark; }
+    html { scrollbar-width: thin; scrollbar-color: #2c2c2c #000; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #2c2c2c; border: 2px solid #000; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3d3d3d; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px 64px; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+    header img { border-radius: 16px; }
+    h1 { margin: 0; font-size: 30px; letter-spacing: 0.2px; }
+    .tagline { margin: 0; color: var(--dim); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 32px; }
+    .badge {
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--gold); font-size: 13px; background: var(--surface);
+    }
+    h2 {
+      margin: 36px 0 12px; color: var(--gold); font-size: 13px;
+      letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .card {
+      padding: 18px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; margin-bottom: 14px;
+    }
+    .note { color: var(--dim); font-size: 14px; }
+    a { color: var(--gold); }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+      color: var(--dim); font-size: 14px;
+    }
+    footer a { margin-right: 14px; }
+    @media (max-width: 520px) {
+      .wrap { padding: 28px 16px 48px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="icons/icon-128.png" alt="King Rate icon" width="64" height="64" />
+      <div>
+        <h1>King Rate</h1>
+        <p class="tagline">Today's gold and silver rate, in your browser toolbar.</p>
+      </div>
+    </header>
+
+    <div class="badges">
+      <span class="badge">Free forever</span>
+      <span class="badge">No ads</span>
+      <span class="badge">No sign-in</span>
+      <span class="badge">No tracking</span>
+      <span class="badge">Chennai · Delhi · Mumbai</span>
+      <span class="badge">Chrome &amp; Firefox</span>
+      <span class="badge">Works on Android</span>
+    </div>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>22K and 24K gold prices, and silver per gram and per kilogram.</li>
+        <li>Prices per gram or per sovereign (8 g), with a one-tap toggle.</li>
+        <li>Change since yesterday, worked out from values the extension saved on your own device.</li>
+        <li>The 22K gold price on the toolbar badge, so you can read it without opening anything.</li>
+        <li>An optional price alert when gold crosses a price you choose.</li>
+        <li>City picker: Chennai, Delhi and Mumbai, each with its own saved history.</li>
+      </ul>
+    </div>
+
+    <h2>Where the rates come from</h2>
+    <div class="card">
+      <p class="note">
+        King Rate shows a <strong>published local gold and silver rate</strong> for the city you
+        pick - the Chennai Rate for Chennai, and the equivalent published rate for Delhi and
+        Mumbai. The extension asks for the current rate, caches the last value it received, and
+        marks that value as stale if a later request does not get through. Nothing about you is
+        sent with the request, and the city you choose is a label you select, not your location.
+      </p>
+      <p class="note">
+        Prices are indicative retail rates for reference only. Jewellers add making charges, wastage
+        and GST, so the amount you pay at a counter will differ.
+      </p>
+    </div>
+
+    <h2>Privacy</h2>
+    <div class="card">
+      <p class="note">
+        No accounts, no analytics, no advertising and no remote code. Your city, unit and alert
+        settings stay in your browser's local extension storage and are never uploaded. Full detail is
+        in the <a href="privacy-policy.html">privacy policy</a>.
+      </p>
+    </div>
+
+    <h2>Support</h2>
+    <div class="card">
+      <p class="note">
+        Questions, bugs or a city you would like added next:
+        <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
+      </p>
+    </div>
+
+    <footer>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+      <a href="https://teamexykings.in">TeamExyKings</a>
+      <p>© 2026 TeamExyKings</p>
+    </footer>
+  </div>
+</body>
+</html>

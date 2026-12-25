@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>King Dark &mdash; Pitch-black dark mode for any site | TeamExyKings</title>
+<meta name="description" content="King Dark turns any website pitch black (AMOLED). Free, no ads, no login, no tracking. For Chrome and Firefox, by TeamExyKings." />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="icons/icon48.png" />
+<style>
+  :root{
+    --bg:#000; --card:#0a0a0a; --line:rgba(148,163,184,.22);
+    --line2:rgba(148,163,184,.4); --text:#e2e8f0; --dim:#94a3b8; --accent:#cbd5e1;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text)}
+  body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  header{padding:56px 0 36px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .brand img{border-radius:12px}
+  .brand b{font-size:15px;letter-spacing:.02em}
+  .brand span{color:var(--dim);font-size:13px;display:block;font-weight:400}
+  h1{margin:0 0 12px;font-size:clamp(28px,6vw,44px);line-height:1.15;letter-spacing:-.02em}
+  .lede{margin:0;font-size:clamp(16px,2.6vw,19px);color:var(--dim);max-width:52ch}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--dim)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;
+       border:1px solid var(--line2);background:#060606;color:var(--text);text-decoration:none;font-size:15px}
+  .btn.primary{border-color:var(--accent);background:#141414;font-weight:600}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 20px;font-weight:650}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--dim);font-size:14px}
+  ul.plain{margin:0;padding-left:20px;color:var(--dim);font-size:15px}
+  ul.plain li{margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;white-space:nowrap}
+  code{background:#111;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+  footer{padding:32px 0 56px;color:var(--dim);font-size:14px}
+  footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="44" height="44" />
+      <b>King Dark<span>TeamExyKings</span></b>
+    </div>
+    <h1>Every site, pitch black.</h1>
+    <p class="lede">
+      A real AMOLED dark mode for the whole web &mdash; not a grey wash. Turn it
+      on once and every page you open is dark, including ones you have never
+      visited. One tap excludes a site, for good.
+    </p>
+    <div class="pills">
+      <span class="pill">Free forever</span>
+      <span class="pill">No ads</span>
+      <span class="pill">No login</span>
+      <span class="pill">No tracking</span>
+      <span class="pill">Works offline</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://teamexykings.in">More from TeamExyKings</a>
+      <a class="btn" href="mailto:Yashwanthramsomireddy@gmail.com">Report a site that looks wrong</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Pitch Black or Dark Grey</h3>
+        <p>True <code>#000</code> for AMOLED screens, or a softer grey if pure black is too stark.</p>
+      </div>
+      <div class="card">
+        <h3>No white flash</h3>
+        <p>Pages paint dark on their very first frame. Nothing waits on a settings read, and nothing is forgotten when you close the browser.</p>
+      </div>
+      <div class="card">
+        <h3>Video stays video</h3>
+        <p>The whole player is handed back to the site &mdash; controls, captions, thumbnails and all &mdash; while the page around it stays pitch black.</p>
+      </div>
+      <div class="card">
+        <h3>Blacklist or whitelist</h3>
+        <p>Darken everything and exclude what you do not want, or darken nothing except the sites you add. One chip switches between them.</p>
+      </div>
+      <div class="card">
+        <h3>Your own shortcut</h3>
+        <p>Press any combination you like to toggle the site you are on. The same shortcut works in both browsers.</p>
+      </div>
+      <div class="card">
+        <h3>Other extensions untouched</h3>
+        <p>Panels your other extensions draw on the page keep their own colours instead of being inverted.</p>
+      </div>
+      <div class="card">
+        <h3>Three sliders</h3>
+        <p>Brightness, contrast and sepia, applied live to the page you are looking at.</p>
+      </div>
+      <div class="card">
+        <h3>Leaves dark sites alone</h3>
+        <p>A site that already ships a dark theme is detected and skipped, so nothing gets inverted twice.</p>
+      </div>
+      <div class="card">
+        <h3>Everything in the popup</h3>
+        <p>A gear icon for settings, an info icon for about. No options tab to hunt for &mdash; which is what makes it usable on a phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Permissions, in plain words</h2>
+    <table>
+      <tr>
+        <th>Active tab</th>
+        <td>Darken the page in front of you when you tap the toolbar button. Nothing standing, nothing stored.</td>
+      </tr>
+      <tr>
+        <th>Scripting</th>
+        <td>Apply the dark stylesheet before the page starts painting. This is what removes the white flash.</td>
+      </tr>
+      <tr>
+        <th>Storage</th>
+        <td>Keep your site list and slider settings on your own device.</td>
+      </tr>
+      <tr>
+        <th>Site access</th>
+        <td>
+          Optional, and never asked for at install. King Dark asks once, from a
+          button in the pop-up, when you choose to have every site darkened
+          &mdash; which is what it is for. Saying no still works: add sites one
+          at a time instead.
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Honest limitations</h2>
+    <ul class="plain">
+      <li>Browser pages &mdash; settings, the new tab page, the add-on stores &mdash; are off limits to every extension, so they cannot be darkened.</li>
+      <li>Dark mode is done with a filter on the page root. That makes the root a containing block, so a few sites lose a fixed background. It is the trade-off that makes every site work without a hand-written theme for each one.</li>
+      <li>Apps that draw their own pixels on a canvas (maps, some editors, PDF viewers) may need to be excluded.</li>
+      <li>The rule that protects other extensions&rsquo; panels can also catch a site&rsquo;s own full-screen modal, which would then keep its light colours. One switch turns that rule off.</li>
+      <li>Dark Grey cannot cancel its contrast shift exactly on photos, so they are a touch flatter than in Pitch Black.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Availability</h2>
+    <table>
+      <tr>
+        <th>Chrome</th>
+        <td>Desktop only. Chrome for Android has no extension support at all.</td>
+      </tr>
+      <tr>
+        <th>Firefox</th>
+        <td>
+          Desktop and Android, from one listing &mdash; which also covers
+          <a href="https://teamexykings.in">King Browser</a>, where you install it
+          through the Extensions button.
+        </td>
+      </tr>
+    </table>
+    <p style="color:var(--dim);margin:0">
+      King Browser has its own <em>Dark pages</em> and <em>True dark</em>
+      switches. Running those together with King Dark darkens a page twice, so
+      King Browser turns its own two off while King Dark is installed. If you
+      want all three, switch them back on.
+    </p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+      <a href="https://teamexykings.in">TeamExyKings</a>
+      <a href="mailto:Yashwanthramsomireddy@gmail.com">Contact</a>
+    </nav>
+    <p style="margin:0 0 8px">
+      Built by <strong style="color:var(--text)">Yashwanth Ram Somireddy</strong>
+      under the <strong style="color:var(--text)">TeamExyKings</strong> brand,
+      Chennai, India.
+    </p>
+    <p style="margin:0">
+      &copy; TeamExyKings. King Dark is not affiliated with Google, Mozilla, or
+      any website it darkens.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -32,14 +32,14 @@
 <header>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="meta">King Player · TeamExyKings · Last updated 12 December 2026</p>
+    <p class="meta">King Player · TeamExyKings · Last updated 24 December 2026</p>
   </div>
 </header>
 
 <main class="wrap">
 
   <div class="callout">
-    <p><strong>The short version.</strong> King Player does not collect, store or transmit any personal data. There is no account, no analytics, no advertising and no crash reporting. Everything the app reads stays on your device. The one thing it asks the outside world is whether the Google Play Store has a newer version of the app — and even that question is handled by the Play Store app, not by King Player.</p>
+    <p><strong>The short version.</strong> King Player does not collect, store or transmit any personal data. There is no account, no analytics, no advertising and no crash reporting. Everything the app reads stays on your device. Two things reach beyond the app itself: it asks the Google Play Store whether a newer version exists, and, if you use the watch app, it exchanges what is playing with your own paired watch. Both are handled by Google Play services on your devices, not by King Player, and neither leaves your devices by way of King Player.</p>
   </div>
 
   <h2>1. Who this covers</h2>
@@ -72,15 +72,17 @@
   <p>Both happen on the device, and nothing is sent anywhere &mdash; the app has no internet permission to send it with. Android asks for your permission the first time the app writes to a file it did not create, and shows you which file or files it is.</p>
   <p>The tag editor rewrites only the tag. The audio itself is copied across byte for byte, never decoded and re-encoded, so editing a track does not reduce its quality however many times you do it. The whole new file is assembled before the original is touched. Since version 3.11.0 there is an undo: the tag that was replaced is kept on the device for 24 hours, in the app's own private storage, so a mistaken edit can be put back. It is the tag that is kept, not a copy of the song &mdash; a few kilobytes a track. It is cleared automatically after a day, or whenever you clear it yourself, and it is never sent anywhere. It is a safety net for the last day's edits and not a backup, so keep your own copy of anything irreplaceable.</p>
 
-  <h2>6. Internet access and the update check</h2>
+  <h2>6. Internet access, the update check and the watch</h2>
   <p>King Player does not declare the <code>INTERNET</code> permission and makes no network requests of its own. Links in the About screen — the website, this policy, the terms, the Play Store listing and the support email — open in your browser or mail app, outside King Player.</p>
+  <p>Since version 3.16.0 the app does not merely leave that permission out: it removes it from the manifest explicitly, so that no library added in a future version can reintroduce it without that change being deliberate. The same is true of the watch app.</p>
   <p>The app does check whether a newer version has been published, using Google&rsquo;s Play In-App Updates library. That check is a request to the Google Play Store app already installed on your device, over on-device inter-process communication; the Play Store makes any network connection, under Google&rsquo;s own privacy policy. King Player sends nothing about you, receives only a version number, and stores only that number so the same update is not announced twice. If the app was not installed from Google Play the check simply returns nothing. Downloading an update always happens in the Play Store, at a moment you choose.</p>
+  <p>If you install King Player on a Wear OS watch, the phone and the watch exchange two things: what is currently playing — the title, artist, how far through it is, whether it is playing, the repeat and shuffle settings and a small copy of the album art — and the lists you browse on the watch, which are the same track and folder names the phone already shows you. This travels over Google&rsquo;s Wearable Data Layer, which is part of Google Play services and carries it between your two devices over Bluetooth or your local Wi-Fi. King Player opens no connection of its own, and nothing in that exchange goes to us or to anyone else. The watch app stores no music and holds no permissions. If you do not install the watch app, none of this happens at all.</p>
 
   <h2>7. Children</h2>
   <p>King Player is suitable for all ages. Because it collects no data whatsoever, it collects no data from children either.</p>
 
   <h2>8. Third parties</h2>
-  <p>The app bundles only libraries that run on the device: AndroidX (including Jetpack Compose and Media3/ExoPlayer), Kotlin and Coil. The one exception is Google&rsquo;s Play In-App Updates library, which exists solely to ask the Play Store app about new versions, as described in section 5. None of them transmit anything about you on the app&rsquo;s behalf.</p>
+  <p>The app bundles only libraries that run on the device: AndroidX (including Jetpack Compose and Media3/ExoPlayer), Kotlin and Coil. There are two exceptions, both from Google and both described in section 6: the Play In-App Updates library, which exists solely to ask the Play Store app about new versions, and the Play Services Wearable library, which carries what is playing between your phone and your own watch. None of them transmit anything about you on the app&rsquo;s behalf.</p>
 
   <h2>9. Backup</h2>
   <p>If you have Android's own backup feature enabled, your King Player settings and playlists may be included in that backup by Google, under Google's terms. This is a system feature, not something King Player sends anywhere itself. You can disable it in your device's backup settings.</p>

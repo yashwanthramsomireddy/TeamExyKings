@@ -3,20 +3,16 @@
 All notable changes to King QR are recorded here.
 This file keeps only the latest released version; the full history lives in the app's own Changelog popup (About → Changelog).
 
-## [1.1.1] — 3 December 2026
+## [1.2.0] — 25 December 2026
 
-**versionCode 3 · versionName 1.1.1**
+**versionCode 6 · versionName 1.2.0**
 
 ### Added
-- **Scan from gallery.** A Gallery button on the Scan screen opens Android's photo picker (no storage permission) and reads the code in the chosen picture, using ML Kit first and ZXing as backup, on the full image and a smaller copy. It also works when camera permission is denied, and shows "No QR code or barcode found in that picture" when nothing is readable.
-
-### Fixed
-- **Wrong code read from product labels.** When a QR code and one or more 1D barcodes were in the same frame, the scanner reported whichever ML Kit returned first, often the barcode number. It now prefers a 2D code (QR, Aztec, Data Matrix, PDF417) and, among equals, the one nearest the centre of the frame. If ML Kit sees only the barcode (the QR code is small, tilted or dense), ZXing now searches the same frame for a 2D code first, and the barcode is accepted only after about half a second without one. Example: an AGV helmet certificate now gives the `http://genuine.agv.com/?=CH603783RVX` link instead of a number.
-
-- **Harder-to-read codes.** The camera now analyses 1920x1080 frames (was 640x480), ML Kit is set to every supported format, and when ML Kit finds nothing a ZXing decoder (TRY_HARDER, inverted and rotated codes) tries the frame. Detection runs off the main thread.
-
-- **More code types recognised.** App links (whatsapp://, market://, tg:// and similar, opened with "Open in app"), crypto payment links (bitcoin:, ethereum: and others, "Open in wallet"), authenticator setup codes (otpauth://, shown as text and never opened), calendar events (VCALENDAR), MMS, bare email addresses and international phone numbers. Email codes in the MATMSG format now open a proper draft with recipient, subject and body (before, the raw text was used as the address). Unsafe schemes (javascript:, data:, file:, content:, intent:) are shown as text and never opened. Text containing spaces or line breaks is no longer treated as a link.
+- **Tap to focus.** Tap anywhere on the camera view to focus and meter on that spot; a brief ring shows where.
+- **Edit & regenerate from History.** Open an entry and tap *Edit & regenerate*: Generate opens with the details filled in (Wi-Fi, UPI, contact, link or text). The original entry is untouched.
+- **Colours and logo for generated codes.** Choose a code colour and background from dark-on-light presets, and optionally add a centre logo from the gallery (read through Android's photo picker, downsampled to 256 px, never stored). With a logo the code uses error-correction level H (capacity 1,273 characters).
+- **Batch scan mode** (off by default; enable in Settings → Scanning). The camera keeps running and collects each distinct code in a list instead of opening a result. A Batch chip on the camera opens the list with Copy all, Share all and Clear. Codes are still saved to History if history is on. The list holds up to 500 codes and lasts until cleared or the app closes.
 
 ### Changed
-- **Support / Contact** opens an email with the subject `King QR Support/Request - dd/MM/yyyy, h:mm:ss am/pm` and a body holding a greeting, a blank Description line and device details (app name, version and code, device, Android and API level, sent time). Subject and body are placed in the `mailto:` link and in the intent extras so Gmail fills them in.
-- FAQ entry on reporting a bug describes the pre-filled email.
+- Play Store icon (`docs/store-assets/play-icon-512.png`) is now a full-bleed opaque square, as Google Play prefers.
+- In-app FAQ, Changelog, README, store listing and website updated for the above.

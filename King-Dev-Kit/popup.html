@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" class="popup-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>King Dev Kit</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="popup">
+  <header class="app-head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{}</span>
+      <span class="brand-name">King Dev Kit</span>
+    </div>
+    <span class="head-spacer"></span>
+    <button type="button" id="about-btn" class="icon-btn" title="About King Dev Kit, developer and settings" aria-label="About and settings">&#9432;</button>
+    <button type="button" id="open-tab" class="icon-btn" title="Open in full tab">&#8599;</button>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Tools"></nav>
+  <main id="view"></main>
+
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

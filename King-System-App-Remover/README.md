@@ -5,7 +5,7 @@ on the phone, lets you batch-uninstall the apps you installed yourself, and show
 dates and last-used dates that Android's own Settings app makes you hunt for one app at a time.
 
 - Package: `com.teamexykings.kingsystemappremover`
-- Version: **1.5.1** (versionCode 5)
+- Version: **1.6.0** (versionCode 7)
 - Min SDK 26 · Target SDK 36 · Compile SDK 36 · Kotlin 2.0.21 · AGP 8.9.1 · Gradle 8.11.1
 - Free forever · no ads · no subscription · no sign-in · no tracking
 
@@ -25,7 +25,7 @@ dates and last-used dates that Android's own Settings app makes you hunt for one
 | Share | Exports the current list as a real `.txt` file through the system share sheet |
 | Settings backup | Export and import preferences as JSON |
 | Update notice | About card + a one-time home popup when a newer build is on Play, via Play In-App Updates; dismissals are remembered per versionCode |
-| Exit guard | Back clears search, then selection, then asks before closing |
+| Exit guard | Back clears search, then selection, then asks before closing; Back twice on the prompt exits |
 | Theme | Pitch-black AMOLED (#000000) with a white accent — no light theme, no accent picker, same as King Info |
 
 ## Honest limits
@@ -107,7 +107,7 @@ Then `gradlew bundleRelease` (or Build → Generate Signed Bundle in Android Stu
 ```
 .
 ├── index.html, privacy-policy.html, terms-of-service.html
-├── README.md, CHANGELOG.md, RELEASE_NOTES_1.5.1.md
+├── README.md, CHANGELOG.md, RELEASE_NOTES_1.6.0.md
 ├── build.gradle.kts, settings.gradle.kts, gradle.properties
 ├── gradle/libs.versions.toml, gradle/wrapper/gradle-wrapper.properties
 ├── docs/store-assets/

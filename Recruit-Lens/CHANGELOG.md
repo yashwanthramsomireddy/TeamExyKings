@@ -3,11 +3,9 @@ TeamExyKings
 
 ---
 
-## v2.12 (Play R8 and memory checks; app version 3.1.4, versionCode 38)
-- **R8 optimization:** `plugins/withR8Shrink.js` now also switches the generated `android/app/build.gradle` from `proguard-android.txt` to `proguard-android-optimize.txt` (minify and resource shrinking were already on). Keep rules added for our own small native modules (`play-update-check`, text reader, PDF page renderer).
-- **Photos:** the camera and gallery pickers no longer re-encode the picture (`quality: 1`, a plain file copy). Before, every photo was fully decoded into memory and compressed again before reading.
-- **Scanned PDFs:** each rendered page picture is deleted right after it has been read.
-- **Pictures on screen:** the large template sample and the app logo (login, start, splash animation) are decoded at their display size (`resizeMethod="resize"`).
-- **Checked, no change needed:** app icon, adaptive icon, splash and the attached logo images contain no government seals or emblems.
-- **Build memory:** `plugins/withR8Shrink.js` also sets `org.gradle.jvmargs` to a 3 GB heap and 1 GB metaspace. The first 3.1.4 build stopped in `lintVitalAnalyzeRelease` with a Metaspace error (the Expo default is 512 MB).
-- No feature, database or Edge Function change.
+## v2.13 (double Back exits; app version 3.1.5, versionCode 39)
+- **Exit App?:** pressing the phone's Back button again while the "Exit App?" window is open now closes the app (same as Yes, Exit). `AppAlert` has a new `onBack` option; only the home screen's exit window uses it, every other popup still just closes on Back.
+- **FAQ:** new entry "How do I close the app?"; the photo answer now says the phone may keep a temporary copy in the app's own cache until Android clears it.
+- **Privacy Policy:** same photo-cache wording in section 3; "Last updated" is now 25 December 2026. Upload `privacy-policy.html` to the website.
+- **Release check:** the production build is a release build (`bundleRelease`, not debuggable, signed with the upload key, `NODE_ENV=production`); `RL_TEST_BUILD` is empty so no "test build" label shows. No code change needed.
+- No database or Edge Function change.

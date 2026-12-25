@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>King Timer</title>
+  <link rel="stylesheet" href="css/popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" width="22" height="22" />
+      <span>King Timer</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-about" class="icon-btn" type="button" aria-label="About King Timer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5" stroke-linecap="round" />
+          <path d="M12 7.6v.4" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M19.4 14.5a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-1 1.47V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1.05-1.46 1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.46-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.6 1.6 0 0 0 1.77.32H9a1.6 1.6 0 0 0 1-1.47V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.32 1.77V9a1.6 1.6 0 0 0 1.47 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.5z" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="ring-banner" class="banner banner-ring" hidden role="alert">
+    <div class="banner-text">
+      <strong id="ring-title">Timer finished</strong>
+      <span id="ring-sub"></span>
+    </div>
+    <div class="banner-actions">
+      <button id="ring-snooze" class="btn btn-ghost" type="button">+5 min</button>
+      <button id="ring-dismiss" class="btn btn-accent" type="button">Dismiss</button>
+    </div>
+  </div>
+
+  <div id="missed-banner" class="banner banner-missed" hidden>
+    <div class="banner-text">
+      <strong>Missed while the browser was closed</strong>
+      <ul id="missed-list" class="missed-list"></ul>
+    </div>
+    <div class="banner-actions">
+      <button id="missed-clear" class="btn btn-ghost" type="button">Clear</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" type="button" role="tab" data-view="timers" aria-selected="true">Timers</button>
+    <button class="tab" type="button" role="tab" data-view="stopwatch" aria-selected="false">Stopwatch</button>
+    <button class="tab" type="button" role="tab" data-view="alarms" aria-selected="false">Alarms</button>
+  </nav>
+
+  <main>
+    <!-- ------------------------------------------------------ timers -->
+    <section id="view-timers" class="view" role="tabpanel">
+      <div class="presets" id="presets"></div>
+
+      <form id="timer-form" class="row-form" autocomplete="off">
+        <input id="timer-label" class="input" type="text" placeholder="Name (optional)" maxlength="40" />
+        <div class="row-form-bottom">
+          <input id="timer-minutes" class="input input-num" type="number" min="0" max="1440" step="1" value="3" inputmode="numeric" aria-label="Minutes" />
+          <span class="unit">min</span>
+          <input id="timer-seconds" class="input input-num" type="number" min="0" max="59" step="1" value="0" inputmode="numeric" aria-label="Seconds" />
+          <span class="unit">sec</span>
+          <button id="timer-start" class="btn btn-accent grow" type="submit">Start</button>
+        </div>
+      </form>
+
+      <button id="btn-pomodoro" class="btn btn-outline full" type="button">Start Pomodoro 25 / 5</button>
+      <p id="limit-note" class="empty" hidden></p>
+
+      <ul id="timer-list" class="list"></ul>
+      <p id="timers-empty" class="empty">No timers yet. Pick a preset above.</p>
+      <button id="clear-finished" class="btn btn-ghost full" type="button" hidden>Clear finished</button>
+    </section>
+
+    <!-- --------------------------------------------------- stopwatch -->
+    <section id="view-stopwatch" class="view" role="tabpanel" hidden>
+      <output id="sw-display" class="display">00:00.00</output>
+      <div class="btn-row">
+        <button id="sw-primary" class="btn btn-accent grow" type="button">Start</button>
+        <button id="sw-lap" class="btn btn-outline grow" type="button" disabled>Lap</button>
+        <button id="sw-reset" class="btn btn-ghost grow" type="button">Reset</button>
+      </div>
+      <div class="btn-row">
+        <button id="sw-copy" class="btn btn-ghost full" type="button" disabled>Copy laps</button>
+      </div>
+      <ol id="sw-laps" class="list laps" reversed></ol>
+      <p id="sw-empty" class="empty">No laps recorded.</p>
+    </section>
+
+    <!-- ------------------------------------------------------ alarms -->
+    <section id="view-alarms" class="view" role="tabpanel" hidden>
+      <form id="alarm-form" class="row-form" autocomplete="off">
+        <input id="alarm-label" class="input" type="text" placeholder="Name (optional)" maxlength="40" />
+        <div class="row-form-bottom">
+          <input id="alarm-time" class="input" type="time" value="07:00" required aria-label="Alarm time" />
+          <select id="alarm-repeat" class="input" aria-label="Repeat">
+            <option value="once">Once</option>
+            <option value="daily">Daily</option>
+            <option value="weekdays">Weekdays</option>
+          </select>
+          <button class="btn btn-accent grow" type="submit">Add</button>
+        </div>
+      </form>
+      <ul id="alarm-list" class="list"></ul>
+      <p id="alarms-empty" class="empty">No alarms yet.</p>
+    </section>
+
+    <!-- ---------------------------------------------------- settings -->
+    <section id="view-settings" class="view panel" role="region" aria-label="Settings" hidden>
+      <div class="field">
+        <span>Accent colour</span>
+        <div id="accent-swatches" class="swatches" role="group" aria-label="Accent colour"></div>
+        <p class="note">The rest of King Timer stays black and white.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="field">
+        <span>Tone</span>
+        <span class="field-row">
+          <select id="set-tone" class="input grow"></select>
+          <button id="set-preview" class="btn btn-outline" type="button">Play</button>
+        </span>
+      </label>
+
+      <label class="field">
+        <span>Volume: <b id="set-volume-value">80%</b></span>
+        <input id="set-volume" class="range" type="range" min="0" max="100" step="5" value="80" />
+      </label>
+
+      <label class="field">
+        <span>Stop ringing after</span>
+        <select id="set-autostop" class="input">
+          <option value="30">30 seconds</option>
+          <option value="60">1 minute</option>
+          <option value="120">2 minutes</option>
+          <option value="300">5 minutes</option>
+          <option value="0">Only when I dismiss it</option>
+        </select>
+      </label>
+
+      <label class="check" id="set-badge-wrap">
+        <input id="set-badge" type="checkbox" checked />
+        <span>Show remaining time on the toolbar icon</span>
+      </label>
+
+      <p class="note" id="platform-note"></p>
+      <p class="note">
+        King Timer stores everything on this device only. No account, no ads, no
+        tracking, no network access.
+      </p>
+    </section>
+
+    <!-- ------------------------------------------------------- about -->
+    <section id="view-about" class="view panel" role="region" aria-label="About" hidden>
+      <div class="about-head">
+        <img src="icons/icon128.png" alt="King Timer icon" />
+        <div>
+          <div class="about-title">King Timer</div>
+          <div class="about-sub">Timers &middot; Stopwatch &middot; Alarms</div>
+          <div class="about-sub">Version <span id="version">1.0.0</span></div>
+        </div>
+      </div>
+
+      <dl class="about-rows">
+        <div class="about-row">
+          <dt>Developer</dt>
+          <dd>Yashwanth Ram Somireddy</dd>
+        </div>
+        <div class="about-row">
+          <dt>Brand</dt>
+          <dd>TeamExyKings</dd>
+        </div>
+        <div class="about-row">
+          <dt>Website</dt>
+          <dd><a href="https://teamexykings.in" target="_blank" rel="noopener">teamexykings.in</a></dd>
+        </div>
+        <div class="about-row">
+          <dt>Contact</dt>
+          <dd><a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></dd>
+        </div>
+        <div class="about-row">
+          <dt>Build</dt>
+          <dd id="about-build">—</dd>
+        </div>
+      </dl>
+
+      <div class="divider"></div>
+
+      <p class="note">
+        King Timer is built and maintained by Yashwanth Ram Somireddy under the
+        TeamExyKings brand. Free to use, with no ads, no account, no tracking and
+        no network access of any kind.
+      </p>
+      <p class="note">
+        Built with plain JavaScript, HTML and CSS. No third-party libraries,
+        frameworks or trackers are included.
+      </p>
+      <p class="note">
+        <a href="https://teamexykings.in/king-timer/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>
+        &middot;
+        <a href="https://teamexykings.in/king-timer/terms-of-service.html" target="_blank" rel="noopener">Terms of service</a>
+      </p>
+      <p class="note">&copy; TeamExyKings</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

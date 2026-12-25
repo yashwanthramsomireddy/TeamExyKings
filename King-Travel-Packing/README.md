@@ -3,7 +3,7 @@
 Packing checklists that reset and reuse — a free, offline Android app under the **TeamExyKings** brand.
 
 - **Package:** `com.teamexykings.kingtravelcheck`
-- **Version:** 1.1.2 (versionCode 5)
+- **Version:** 1.2.0 (versionCode 6)
 - **Min SDK:** 26 · **Target/Compile SDK:** 36
 - Free forever · no ads · no subscription · no sign-in · no tracking · no internet permission
 
@@ -23,7 +23,7 @@ Packing checklists that reset and reuse — a free, offline Android app under th
 | Theme | Pitch black (default), Dark, Light, Follow system — white accent |
 | About | Website, privacy policy, terms, changelog, bordered credits popup, support email, rate us, share, Play developer page |
 | Updates | Play In-App Updates check; card in About, one-time popup per version on home; updating happens in the Play Store |
-| Exit | Back on the trips list asks before closing |
+| Exit | Back on the trips list asks before closing; back pressed twice quickly on that prompt closes the app |
 
 ## Stack
 
@@ -57,7 +57,7 @@ privacy-policy.html
 terms-of-service.html
 STORE_LISTING.md
 CHANGELOG.md
-RELEASE_NOTES_1.1.2.md
+RELEASE_NOTES_1.2.0.md
 LICENSE
 docs/store-assets/   app-icon-512.png · feature-graphic-1024x500.png
 ```

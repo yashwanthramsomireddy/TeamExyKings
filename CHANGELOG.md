@@ -2,13 +2,18 @@
 
 ---
 
-## v3z1 — 2026-12-05
+## v4.0.1 — 2026-12-25
 
 ### Changed
-- **King Estate is live** — its card now has a Google Play button.
-- **Closed Testing badge** — Android apps still in Play closed testing show a "Closed Testing" badge instead of "Soon".
-- **Card order** — Google Play apps first (King Calc, RecruitLens, KingEstate), then Bookmark Tab Manager, then the remaining apps.
 
-### New
-- **King Player** card added.
-- **Index button** on every app card whose folder has an index page.
+- **King Dev Kit** card now describes all twelve tools (JSON, Base64, Timestamp, Regex, Diff, HTML,
+  CSS, Python, URL, Hash & ID, JWT, Text), matching its README.
+- **King Fill** and **King Timer** card descriptions updated to match their READMEs.
+- `opensource` is now `true` for QuickOff, PurgeKit, DebloatKit, King Animated Desktop, Samsung TV
+  Debloat Kit and Pitch Black Theme. It stays `false` for every Android app and extension. The field
+  is not shown on the page.
+- King Color Picker's handle is now "Color Picker", so it no longer matches the King Color extension.
+
+### Notes
+
+- Delete the unused `projects.json` from the repo root.

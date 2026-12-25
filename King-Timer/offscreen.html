@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>King Timer audio</title>
+</head>
+<body>
+  <!-- Chrome only. A service worker has no DOM, so the looping tone is played
+       here. Created on demand when a timer finishes, closed when it stops. -->
+  <script type="module" src="offscreen.js"></script>
+</body>
+</html>

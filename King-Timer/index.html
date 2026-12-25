@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>King Timer - Timers, Stopwatch &amp; Alarms | TeamExyKings</title>
+<meta name="description" content="King Timer is a free browser extension with multiple named timers, a lap stopwatch and clock alarms. Pitch-black theme, no ads, no login, no tracking. Chrome, Firefox and Firefox for Android." />
+<link rel="icon" href="icons/icon48.png" />
+<style>
+  :root{color-scheme:dark;--bg:#000;--surface:#0b0b0d;--surface-2:#141417;--line:#26262b;--text:#f5f5f6;--muted:#8b8b93;--accent:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent)}
+  .logo{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .logo img{width:56px;height:56px;border-radius:14px}
+  h1{font-size:34px;margin:0 0 8px;letter-spacing:-.4px}
+  .tag{color:var(--muted);font-weight:600;margin:0 0 14px;letter-spacing:.3px}
+  .lede{color:var(--muted);max-width:60ch;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:650;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#000}
+  h2{font-size:22px;margin:44px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  ul{color:var(--muted)}
+  li{margin-bottom:6px}
+  .note{border-left:3px solid var(--line);padding:10px 14px;background:var(--surface);border-radius:0 12px 12px 0;color:var(--muted);font-size:14.5px}
+  .dots{display:flex;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+  .dots li{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+  footer{margin-top:56px;padding:26px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  a{color:var(--text)}
+  code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <img src="icons/icon128.png" alt="King Timer icon" />
+      <div>
+        <h1>King Timer</h1>
+        <p class="tag">Timers &middot; Stopwatch &middot; Alarms</p>
+      </div>
+    </div>
+    <p class="lede">
+      Run several named timers at once, time laps with a stopwatch, and set alarms
+      for a clock time &mdash; all from one toolbar button. Free, no ads, no login,
+      no tracking, and everything stays on your own device.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href="privacy-policy.html">Privacy policy</a>
+      <a class="btn" href="terms-of-service.html">Terms</a>
+      <a class="btn" href="https://teamexykings.in">More TeamExyKings apps</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Up to five timers at once</h3>
+      <p>Up to five at a time. One-tap presets for 1, 5, 10 and 25 minutes, or any custom time. Name each timer, pause, resume, reset or add a minute.</p>
+    </div>
+    <div class="card">
+      <h3>Stopwatch with laps</h3>
+      <p>Start, stop and lap to hundredths of a second. Copy every lap and split to the clipboard as a tidy table.</p>
+    </div>
+    <div class="card">
+      <h3>Clock alarms</h3>
+      <p>Ring at a set time, once, every day or Monday to Friday.</p>
+    </div>
+    <div class="card">
+      <h3>Pomodoro 25 / 5</h3>
+      <p>One button starts a 25 minute focus timer, and offers the 5 minute break when it finishes.</p>
+    </div>
+    <div class="card">
+      <h3>Rings properly</h3>
+      <p>A system notification plus a looping tone until you dismiss it. Four bundled tones and a volume control.</p>
+    </div>
+    <div class="card">
+      <h3>Survives a sleeping browser</h3>
+      <p>Nothing counts down in the background. Timers are stored as end times, so the numbers are right the moment you open the popup.</p>
+    </div>
+  </div>
+
+  <h2>Pitch black, your accent</h2>
+  <p class="note">
+    A true black interface built for OLED screens and late nights. Black and
+    white by default &mdash; pick an accent colour in Settings if you want one.
+  </p>
+  <ul class="dots" aria-label="Accent colours: White, Rose, Amber, Emerald, Sky, Violet">
+    <li style="background:#ffffff"></li>
+    <li style="background:#f43f5e"></li>
+    <li style="background:#f59e0b"></li>
+    <li style="background:#10b981"></li>
+    <li style="background:#38bdf8"></li>
+    <li style="background:#a855f7"></li>
+  </ul>
+
+  <h2 id="install">Install</h2>
+  <ul>
+    <li><strong>Chrome (desktop)</strong> &mdash; from the Chrome Web Store listing.</li>
+    <li><strong>Firefox (desktop)</strong> &mdash; from the Firefox Add-ons listing. Firefox 140 or newer.</li>
+    <li><strong>Firefox for Android</strong> &mdash; the same Firefox Add-ons listing. Firefox 142 or newer.</li>
+    <li><strong>King Browser</strong> &mdash; open the Extensions button and install King Timer from the Firefox Add-ons listing. It is not bundled with the browser, so it updates on its own.</li>
+  </ul>
+  <p class="note">
+    Chrome for Android does not support extensions, so the Chrome build is for desktop only.
+  </p>
+
+  <h2>On Android</h2>
+  <p class="note">
+    On Android, King Timer can only ring while the browser is running. If the browser
+    was closed or killed by the system when a timer finished, the popup shows it under
+    <strong>Missed</strong> the next time you open it, with the time it finished.
+    The toolbar badge countdown is a desktop feature.
+  </p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><code>alarms</code> &mdash; wake the extension at the moment a timer or alarm is due.</li>
+    <li><code>notifications</code> &mdash; tell you a timer finished.</li>
+    <li><code>storage</code> &mdash; keep your timers, alarms and settings on this device.</li>
+    <li><code>offscreen</code> &mdash; Chrome only; play the tone, which a service worker cannot do by itself.</li>
+  </ul>
+  <p>No website access, no host permissions, no network requests of any kind.</p>
+</main>
+
+<footer class="wrap">
+  <p>
+    King Timer is built and maintained by Yashwanth Ram Somireddy under the
+    TeamExyKings brand. Questions or feedback:
+    <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
+  </p>
+  <p>&copy; TeamExyKings &middot; <a href="https://teamexykings.in">teamexykings.in</a></p>
+</footer>
+</body>
+</html>

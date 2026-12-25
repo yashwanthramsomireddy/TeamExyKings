@@ -14,7 +14,7 @@
 ## What it is
 
 King Calc Watch is a standalone Wear OS app — it installs and runs entirely on the watch,
-with no companion phone app required. It has three tools, side by side (swipe left/right):
+with no companion phone app required. It has four tools, side by side (swipe left/right):
 
 - **Calculator** — add, subtract, multiply, divide, percent. *Compact* mode (default) fits
   one glance; *Expanded* mode adds memory (MC, MR, M−, M+), √, x² and 1/x and scrolls with the
@@ -24,10 +24,12 @@ with no companion phone app required. It has three tools, side by side (swipe le
   see it converted into every currency at once.
 - **Unit converter** — length, weight, temperature, area (including the Indian cent, guntha and
   ground), volume, speed, time and data, with every unit shown at once.
+- **Bill** — a GST calculator (add GST to a price or take it out, with the CGST/SGST halves;
+  3, 5, 12, 18, 28 and 40 % rates) and a tip and split-the-bill calculator. Works offline.
 
 Settings (gear icon) has Pitch Black / White / System themes, accent colors, key style
 (Round or Classic), the Compact/Expanded switch, and an optional keep-screen-on setting
-(off by default, as it uses more battery).
+(off by default and reset every time the app is reopened, as it uses more battery).
 
 - **Standalone** — no phone bridge needed
 - **Calculator and units work fully offline**; only the currency converter uses the internet, to fetch public rates
@@ -48,6 +50,8 @@ Jetpack Compose for Wear OS project rather than an update to King Calc itself.
 - **Currency converter** — pick the From and To currencies, type an amount on the keypad
   (red C clears it), and see the result plus every other currency below.
 - **Unit converter** — pick a category and From/To units; every unit in the category is listed.
+- **Bill** — GST tab (rate chip, Add/Remove GST, CGST/SGST breakdown) and Split tab (tip chip,
+  − / + people, tip, total and per-person amount).
 - **Settings** and **About**.
 
 ## Source code

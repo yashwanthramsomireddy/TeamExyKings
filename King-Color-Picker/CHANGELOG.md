@@ -2,6 +2,21 @@
 
 All notable changes to King Color Picker are documented here.
 
+## [1.3.6] — 2026-12-25
+
+### Added
+- Pressing back a second time while the "Exit App?" prompt is showing now closes the app. Tapping outside the prompt no longer dismisses it.
+- FAQ: new entries for Contact Support and for closing the app.
+
+### Changed
+- Release build explicitly set to non-debuggable (`isDebuggable = false`); the `.debug` build variant remains local-only and is never what Play receives.
+- Privacy Policy updated to describe the Contact Support email (pre-filled by the app, sent only if you press send in your own email app).
+
+## [1.3.5] — 2026-12-24
+
+### Improved
+- Lower memory use on the camera screen: each live color reading now frees its camera frame immediately after reading the centre pixel, and sampling only runs while the screen is visible (it stops when the app is in the background). No change to how the picker looks or works.
+
 ## [1.3.4] — 2026-12-03
 
 ### Added

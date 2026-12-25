@@ -21,7 +21,7 @@ Part of the King Ecosystem by **TeamExyKings**.
 - **Pitch black AMOLED theme** by default, plus Dark and Light.
 - **Update notice** — a one-time popup on Home and a card on About when a newer version is on
   Google Play, via the Play in-app update library (no network call of the app's own).
-- **Exit confirmation** — back clears a search or selection first, then asks before closing.
+- **Exit confirmation** — back clears a search or selection first, then asks before closing; pressing back again on the exit box closes the app.
 - **No `INTERNET` permission.** Nothing is collected, nothing is sent.
 
 ## The one real limit

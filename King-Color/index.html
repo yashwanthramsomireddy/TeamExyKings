@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Color — Eyedropper &amp; Palettes | TeamExyKings</title>
+<meta name="description" content="King Color is a free browser extension that picks any colour on any web page with a magnifier loupe. HEX, RGB, HSL, colour names, history, palettes and a WCAG contrast checker. No ads, no login, no telemetry.">
+<link rel="icon" href="icons/icon48.png">
+<meta property="og:title" content="King Color — Eyedropper &amp; Palettes">
+<meta property="og:description" content="Pick any colour on any web page with a magnifier loupe. HEX, RGB, HSL, palettes and WCAG contrast. Free, offline, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teamexykings.in/kingcolor/">
+<meta property="og:image" content="docs/store_promo_assets/SocialKit_Banner_1200x630.png">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#000;--surface:#0a0a0c;--surface2:#121216;--line:rgba(255,255,255,.09);
+    --line2:rgba(255,255,255,.16);--text:#fff;--dim:rgba(255,255,255,.6);
+    --faint:rgba(255,255,255,.4);--accent:#8b5cf6;--accent2:#ff007f;
+    --soft:rgba(139,92,246,.16);--aline:rgba(139,92,246,.45);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg);scroll-behavior:smooth}
+  ::-webkit-scrollbar{width:11px;height:11px;background:var(--bg)}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border:3px solid var(--bg);border-radius:999px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(139,92,246,.55)}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:400 16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:100%;max-width:1000px;margin:0 auto;padding:0 20px}
+  header.site{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.9);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px}
+  .brand img{border-radius:8px;display:block}
+  .nav .spacer{margin-left:auto}
+  .nav a{color:var(--dim);font-size:14.5px;font-weight:550}
+  .nav a:hover{color:var(--text);text-decoration:none}
+  .hero{position:relative;padding:72px 0 56px;overflow:hidden;text-align:center}
+  .hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:520px;
+    background:radial-gradient(60% 60% at 50% 40%,rgba(139,92,246,.22),transparent 70%),
+               radial-gradient(40% 40% at 80% 70%,rgba(255,0,127,.12),transparent 70%);
+    pointer-events:none}
+  .hero>*{position:relative}
+  .hero img.mark{width:104px;height:104px;border-radius:24px;margin-bottom:22px}
+  h1{margin:0 0 14px;font-size:clamp(30px,5.2vw,46px);line-height:1.12;
+    letter-spacing:-.02em;font-weight:700}
+  .tag{margin:0 auto 26px;max-width:640px;color:var(--dim);font-size:clamp(16px,2.2vw,18px)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;
+    border-radius:12px;background:var(--soft);border:1px solid var(--aline);
+    color:var(--text);font-weight:600;font-size:15px}
+  .btn:hover{background:rgba(139,92,246,.26);text-decoration:none}
+  .btn.ghost{background:var(--surface2);border-color:var(--line)}
+  .pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .pill{padding:6px 13px;border-radius:999px;background:var(--surface2);
+    border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim)}
+  .strip{display:flex;gap:10px;justify-content:center;margin:34px auto 0;max-width:560px}
+  .strip i{display:block;height:46px;flex:1;border-radius:11px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{margin:0 0 10px;font-size:clamp(22px,3.4vw,28px);letter-spacing:-.01em;font-weight:650}
+  .lead{margin:0 0 30px;color:var(--dim);max-width:700px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{margin:0 0 7px;font-size:16px;font-weight:650}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+  .card .ico{display:inline-flex;width:38px;height:38px;align-items:center;
+    justify-content:center;border-radius:11px;background:var(--soft);
+    border:1px solid var(--aline);margin-bottom:13px;font-size:18px}
+  ol.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:20px;color:var(--dim);font-size:14.5px}
+  ol.steps li::before{content:counter(s);display:flex;width:30px;height:30px;
+    align-items:center;justify-content:center;border-radius:9px;margin-bottom:12px;
+    background:var(--soft);border:1px solid var(--aline);color:var(--text);
+    font:700 14px/1 var(--mono)}
+  ol.steps li b{display:block;color:var(--text);font-size:15.5px;margin-bottom:4px;font-weight:650}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--faint);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+  td code{font:500 13px/1 var(--mono);color:var(--accent);background:var(--surface2);
+    padding:2px 6px;border-radius:5px}
+  .note{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:20px;color:var(--dim);font-size:14.5px}
+  .note strong{color:var(--text)}
+  footer.site{padding:38px 0 48px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px}
+  .frow{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .frow .spacer{margin-left:auto}
+  @media (max-width:640px){
+    .hero{padding:52px 0 42px}
+    section{padding:44px 0}
+    .strip i{height:36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <span class="brand"><img src="icons/icon48.png" alt="" width="26" height="26">King Color</span>
+    <span class="spacer"></span>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="privacy-policy.html">Policy</a>
+    <a href="terms-of-service.html">Terms</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="mark" src="icons/icon128.png" alt="King Color icon">
+    <h1>Pick any colour,<br>on any page.</h1>
+    <p class="tag">
+      A pitch-black eyedropper for your browser. Magnify any pixel, read it as HEX, RGB or
+      HSL with its nearest colour name, and copy it in one click. Keep a history, build
+      palettes, export them, and check contrast — all offline.
+    </p>
+    <div class="cta">
+      <a class="btn" href="#install">Install</a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <div class="pills">
+      <span class="pill">Free</span>
+      <span class="pill">No ads</span>
+      <span class="pill">No login</span>
+      <span class="pill">No telemetry</span>
+      <span class="pill">Works offline</span>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <i style="background:#8b5cf6"></i><i style="background:#ff007f"></i>
+      <i style="background:#22d3ee"></i><i style="background:#34d399"></i>
+      <i style="background:#f59e0b"></i><i style="background:#f8fafc"></i>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lead">Everything a colour picker should do, and nothing it shouldn't.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="ico">🔍</span>
+        <h3>Magnifier loupe</h3>
+        <p>4× to 16× zoom with a pixel grid and a centre reticle, so you land on the exact
+           pixel you meant. Arrow keys nudge one pixel at a time.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🎨</span>
+        <h3>Three formats, one name</h3>
+        <p>HEX, RGB and HSL side by side, plus the nearest CSS colour name. Copy any of
+           them with a single click.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🕘</span>
+        <h3>History of 100</h3>
+        <p>Your last hundred picks, newest first and de-duplicated. Select several at once
+           to delete them or drop them into a palette.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🗂️</span>
+        <h3>Named palettes</h3>
+        <p>Group colours into palettes you can rename and reorganise. Build them from
+           history in bulk or type a hex straight in.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📤</span>
+        <h3>Export &amp; import</h3>
+        <p>Export as CSS custom properties, JSON, or a PNG swatch sheet. Paste a whole
+           stylesheet in and every hex becomes a palette.</p>
+      </div>
+      <div class="card">
+        <span class="ico">♿</span>
+        <h3>WCAG contrast</h3>
+        <p>Ratio between any two colours with AA and AAA verdicts for normal text, large
+           text and UI components, plus a live preview.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Four steps, about three seconds.</p>
+    <ol class="steps">
+      <li><b>Start a pick</b>Click the King Color button in the toolbar, or press
+          <code>Alt+Shift+C</code>.</li>
+      <li><b>Hover</b>The loupe follows your cursor and shows the colour under the
+          crosshair, live.</li>
+      <li><b>Click</b>The colour is saved to your history and copied to the clipboard in
+          your preferred format.</li>
+      <li><b>Organise</b>Open the manager to group picks into palettes, export them, or
+          check a contrast pairing.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Privacy by construction</h2>
+    <p class="lead">
+      King Color has no network code. Not a <code>fetch</code>, not an analytics snippet,
+      not a CDN reference. There is nowhere for your data to go.
+    </p>
+    <table>
+      <tr><th>Permission</th><th>Why it is needed</th></tr>
+      <tr><td><code>activeTab</code></td>
+          <td>Read the pixels of the tab you are on, and only after you start a pick.
+              No standing access to any website, and no host permissions at all.</td></tr>
+      <tr><td><code>scripting</code></td>
+          <td>Place the magnifier overlay on that tab for the length of a pick.</td></tr>
+      <tr><td><code>storage</code></td>
+          <td>Keep your history, palettes and settings on this device. Local storage
+              only — never synced to a browser account.</td></tr>
+      <tr><td><code>clipboardWrite</code></td>
+          <td>Copy the colour you picked. Nothing is ever read from the clipboard.</td></tr>
+    </table>
+    <p class="lead" style="margin-top:26px">
+      A pick records the colour and the time. The address of the page you picked it from is
+      never stored. Settings → <strong>Erase all data</strong> clears everything in one tap.
+      Full detail in the <a href="privacy-policy.html">privacy policy</a>.
+    </p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lead">Available for Chrome and Firefox on desktop.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="ico">🌐</span>
+        <h3>Chrome</h3>
+        <p>Install from the Chrome Web Store, then pin King Color to your toolbar so the
+           button is always a click away.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🦊</span>
+        <h3>Firefox</h3>
+        <p>Install from Firefox Add-ons. The extension works the same way on both
+           browsers — the same code, one screenshot-based picker.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:20px">
+      <strong>Desktop only for now.</strong> Firefox for Android cannot capture a page
+      screenshot reliably, and without that there is no eyedropper. Everything else in the
+      extension is already built for small screens, so Android support can follow once
+      capture is dependable there.
+    </p>
+    <p class="note" style="margin-top:14px">
+      <strong>Pages the browser protects.</strong> No extension may read
+      <code>chrome://</code> or <code>about:</code> pages, the extension stores, the
+      built-in PDF viewer or local <code>file://</code> views. King Color tells you plainly
+      instead of failing silently. Pause a video before picking from it.
+    </p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap frow">
+    <span>© 2026 TeamExyKings · King Color v1.0.1</span>
+    <span class="spacer"></span>
+    <a href="https://teamexykings.in">teamexykings.in</a>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="terms-of-service.html">Terms</a>
+  </div>
+  <div class="wrap frow" style="margin-top:10px">
+    <span>Built by Yashwanth Ram Somireddy · Chennai, India</span>
+  </div>
+</footer>
+
+</body>
+</html>

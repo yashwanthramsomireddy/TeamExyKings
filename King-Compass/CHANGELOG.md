@@ -9,33 +9,29 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [1.1.1] — 2026-12-03
+## [1.1.3] — 2026-12-25
 
-versionCode 3
+versionCode 5
+
+### Added
+
+- **Double back press exits.** Back on the Compass tab still opens the exit
+  prompt; pressing back again while it is showing now closes the app. A
+  deliberate double tap therefore leaves immediately, while a single stray
+  press is still caught. Tapping outside or "No, stay" dismisses as before.
+  The prompt's wording now says so.
 
 ### Changed
 
-- **Support / Contact email is now pre-filled.** Tapping it opens a message
-  already carrying the subject `King Compass Support/Request - dd/MM/yyyy,
-  h:mm:ss am/pm`, a description placeholder, and the app version, versionCode,
-  device manufacturer and model, Android release and API level, and a
-  timestamp. The subject and body go in the `mailto:` URI as well as in the
-  intent extras, because Gmail opens blank when given the extras alone.
-- App name and version now come from a single `AppInfo` object backed by
-  `BuildConfig`, instead of a PackageManager lookup and hardcoded strings.
+- FAQ entry on the exit prompt rewritten to describe the double-press.
+- `index.html` gains a card covering the calibration shortcut, the in-app
+  changelog and credits, and the exit confirmation.
+- `isDebuggable = false` and `isJniDebuggable = false` stated explicitly on the
+  release build type. Both were already the defaults — this just makes it
+  visible that production builds are never debuggable.
 
-### Fixed
+### Unchanged
 
-- **Native debug symbols** are now shipped inside the release bundle
-  (`ndk { debugSymbolLevel = "FULL" }`), clearing Play Console's "you've not
-  uploaded debug symbols" warning. The native code comes from AndroidX
-  (graphics-path, DataStore), not from King Compass.
-- **Outdated `androidx.fragment` 1.1.0** pulled in transitively by the Play
-  in-app update library, which Play Console flagged as an outdated SDK. A
-  dependency constraint raises it to 1.8.5. Nothing in King Compass uses
-  Fragment directly.
-
-### Build
-
-- `compileSdk` and `targetSdk` raised to 36.
-- `buildConfig` build feature enabled.
+- `privacy-policy.html` and `terms-of-service.html` are untouched. Nothing in
+  this release affects data handling or the terms, so their "Last updated"
+  dates deliberately stay where they are.

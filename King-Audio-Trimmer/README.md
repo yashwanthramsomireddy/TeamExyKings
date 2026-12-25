@@ -3,7 +3,7 @@
 Free, offline audio trimmer, cutter and merger for Android by TeamExyKings (Yashwanth Ram Somireddy).
 
 - Package: `com.teamexykings.kingaudiotrimmer`
-- Version: 1.6.0 (versionCode 8)
+- Version: 1.6.2 (versionCode 10)
 - Min SDK 29 · Target SDK 36 · AGP 8.9.1 · Gradle 8.11.1 · Kotlin 2.0.21
 
 ## Features
@@ -54,7 +54,7 @@ app/src/main/java/com/teamexykings/kingaudiotrimmer/
 index.html, privacy-policy.html,
   terms-of-service.html        website pages (project root) → teamexykings.in/King-Audio-Trimmer/
 docs/store-assets/            icon-512.png, feature-graphic-1024x500.png (Google Play)
-v1.6.0.md                    release notes for the current version (latest only)
+v1.6.2.md                    release notes for the current version (latest only)
 ```
 
 ## How export works

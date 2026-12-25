@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>King Break — Eye, Water &amp; Posture Reminders | TeamExyKings</title>
+    <meta
+      name="description"
+      content="King Break is a free Chrome and Firefox extension with 20-20-20 eye, water and posture break reminders. No ads, no login, no tracking, no network access."
+    />
+    <link rel="icon" href="icons/icon-48.png" />
+    <style>
+      :root {
+        --bg: #000;
+        --surface: #0a0a0c;
+        --surface-2: #121216;
+        --line: rgba(255, 255, 255, 0.08);
+        --text: #f4f6f8;
+        --muted: #8d95a3;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      .wrap { width: min(100% - 32px, 820px); margin: 0 auto; }
+      header {
+        padding: 64px 0 40px;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header img { border-radius: 20px; }
+      h1 { margin: 0; font-size: clamp(28px, 6vw, 40px); letter-spacing: -0.5px; }
+      .tag { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
+      .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .pill {
+        font-size: 12.5px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        background: rgba(56, 189, 248, 0.1);
+        color: var(--accent);
+      }
+      .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+      .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #001018;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .btn.secondary {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      section { padding: 28px 0; border-top: 1px solid var(--line); }
+      h2 { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+      .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .card h3 { margin: 0 0 6px; font-size: 16px; }
+      .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .emoji { font-size: 22px; display: block; margin-bottom: 8px; }
+      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; }
+      code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+      footer { padding: 36px 0 56px; color: var(--muted); font-size: 13.5px; }
+      footer a { margin-right: 16px; }
+      .note { color: var(--muted); font-size: 14.5px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <img src="icons/icon-128.png" alt="King Break icon" width="88" height="88" />
+        <div>
+          <h1>King Break</h1>
+          <p class="tag">Eye, water and posture reminders that fit around your day.</p>
+          <div class="pills">
+            <span class="pill">Free</span>
+            <span class="pill">No ads</span>
+            <span class="pill">No login</span>
+            <span class="pill">No tracking</span>
+            <span class="pill">Works offline</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="cta">
+        <a class="btn" href="https://chromewebstore.google.com/" rel="noreferrer noopener">Chrome Web Store</a>
+        <a class="btn secondary" href="https://addons.mozilla.org/" rel="noreferrer noopener">Firefox Add-ons</a>
+      </div>
+      <p class="note">Version 1.0.2 — Chrome and Firefox on the desktop.</p>
+
+      <section>
+        <h2>Three reminders, each on its own timer</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="emoji">👁️</span>
+            <h3>Eye rest</h3>
+            <p>
+              The 20-20-20 rule. Every 20 minutes, look about 20 feet away for 20 seconds — with a
+              ring countdown so you actually wait it out.
+            </p>
+          </div>
+          <div class="card">
+            <span class="emoji">💧</span>
+            <h3>Water</h3>
+            <p>A nudge to take a few sips, every 45 minutes by default. Small and often.</p>
+          </div>
+          <div class="card">
+            <span class="emoji">🧘</span>
+            <h3>Posture</h3>
+            <p>Stand up, roll your shoulders, straighten your back. Every 30 minutes by default.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>On your schedule, not its own</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Active hours and days</h3>
+            <p>Default 9:30 am to 6:30 pm, Monday to Saturday. Overnight shifts work too.</p>
+          </div>
+          <div class="card">
+            <h3>Snooze and pause</h3>
+            <p>Snooze 5, 15 or 60 minutes, or pause everything until tomorrow in one tap.</p>
+          </div>
+          <div class="card">
+            <h3>Knows when you are away</h3>
+            <p>
+              Pauses while the computer is idle or locked. Come back and you get a fresh interval,
+              not a pile-up of missed reminders.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Survives a restart</h3>
+            <p>Timers are stored as real timestamps, so closing the browser does not lose them.</p>
+          </div>
+          <div class="card">
+            <h3>Countdown on the icon</h3>
+            <p>The toolbar badge shows the time to your next break, and the seconds during one.</p>
+          </div>
+          <div class="card">
+            <h3>Counts and streaks</h3>
+            <p>A daily break count and a day streak, kept on your computer and nowhere else.</p>
+          </div>
+          <div class="card">
+            <h3>Everything in one popup</h3>
+            <p>
+              Home, Settings and About are three views in the popup itself — a gear and an info
+              icon in the header, no extra options tab to hunt for.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What it asks for, and why</h2>
+        <table>
+          <thead>
+            <tr><th>Permission</th><th>Why King Break needs it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>alarms</code></td><td>To schedule the reminders. In Manifest V3 this is the only way to wake up on time.</td></tr>
+            <tr><td><code>notifications</code></td><td>To show the reminder.</td></tr>
+            <tr><td><code>storage</code></td><td>To keep your settings and counts on this device.</td></tr>
+            <tr><td><code>idle</code></td><td>To pause while you are away from the computer.</td></tr>
+            <tr><td><code>offscreen</code></td><td>Chrome only. A Chrome service worker cannot play audio, so the optional chime is made in a tiny silent page.</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top: 14px">
+          There are no host permissions and no content scripts. King Break never reads, changes or
+          sees the pages you visit, and makes no network requests at all.
+        </p>
+      </section>
+
+      <section>
+        <h2>Desktop only, for now</h2>
+        <p class="note">
+          Version 1.0 runs on Chrome and Firefox on the desktop. A reminder that arrives forty
+          minutes late is worse than no reminder, and mobile browsers suspend background work too
+          aggressively to promise otherwise — so Android is not in this release. Chrome for Android
+          has no extension support at all.
+        </p>
+      </section>
+
+      <section>
+        <h2>Who makes it</h2>
+        <p class="note">
+          King Break is built by <strong>Yashwanth Ram Somireddy</strong> under the
+          <strong>TeamExyKings</strong> brand, alongside the rest of the King app family.
+          Questions, bugs and feature requests all go to
+          <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>.
+        </p>
+      </section>
+
+      <footer>
+        <div>
+          <a href="privacy-policy.html">Privacy policy</a>
+          <a href="terms-of-service.html">Terms of service</a>
+          <a href="https://teamexykings.in">TeamExyKings</a>
+          <a href="mailto:Yashwanthramsomireddy@gmail.com">Contact</a>
+        </div>
+        <p>© TeamExyKings. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>

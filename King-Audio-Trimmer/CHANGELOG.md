@@ -1,9 +1,8 @@
 # Changelog
 
-## 1.6.0 (versionCode 8) — 4 Dec 2026
+## 1.6.2 (versionCode 10) — 25 Dec 2026
 
-- New: save as MP3 (96–320 kbps) in the editor, video to audio, Merge and ringtone/notification/alarm saves, using a bundled LAME encoder (LGPL)
-- Fixed: video to audio with an .mp4 failed with "The selected range contains no audio" when the start was 0 s (lossless cut no longer seeks when it is already at the first sample; if a cut still copies nothing, the app re-encodes automatically)
-- Updated androidx.fragment to 1.8.9 (Google Play flagged 1.1.0 as outdated)
-- Native libraries are 16 KB page aligned and release builds include native debug symbols
-- FAQ and Credits updated for MP3 / LAME
+- Home: pressing Back twice quickly closes the app (first press closes the "Exit App?" pop-up, the second exits); tapping outside the pop-up no longer dismisses it; added a hint line
+- Release build: `isDebuggable = false` / `isJniDebuggable = false` made explicit, `Log.d`/`Log.v` stripped by R8, and `bundleRelease` now refuses to build without an upload key
+- FAQ: MP3 added to the formats answer, new "How do I close the app?" item
+- Website: privacy policy and terms updated (25 Dec 2026), mention of the bundled MP3 encoder

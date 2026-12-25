@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>King Color</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="bar">
+    <button class="icon-btn back" id="back" type="button" title="Back" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+        <path d="M15.3 4.7 8 12l7.3 7.3 1.4-1.4L10.8 12l5.9-5.9z" fill="currentColor"/>
+      </svg>
+      <span class="sr-only">Back</span>
+    </button>
+
+    <span class="brand">
+      <img src="icons/icon32.png" alt="" width="20" height="20">
+      <span id="title">King Color</span>
+    </span>
+
+    <span class="bar-actions">
+      <button class="icon-btn" id="nav-settings" type="button" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+          <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 3.5a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7.6 7.6 0 0 1-2 1.2l-.4 2.6h-4l-.4-2.6a7.6 7.6 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6a7.5 7.5 0 0 1 0-2.4l-2-1.6 2-3.4 2.4 1a7.6 7.6 0 0 1 2-1.2L10.1 2h4l.4 2.6a7.6 7.6 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.07.4.1.8.1 1.2z" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">Settings</span>
+      </button>
+      <button class="icon-btn" id="nav-about" type="button" title="About King Color">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19">
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM13.3 17h-2.6v-6.3h2.6z" fill="currentColor"/>
+        </svg>
+        <span class="sr-only">About King Color</span>
+      </button>
+    </span>
+  </header>
+
+  <!-- ============================================ MAIN ========== -->
+  <main class="view" id="view-main">
+    <button class="pick-btn" id="pick" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+        <path d="M17.2 2.8a2.7 2.7 0 0 1 3.8 3.8l-1.9 1.9-3.8-3.8zM13.9 6.1l3.8 3.8-8.3 8.3-1.2 3.4a.7.7 0 0 1-.9.4l-.6-.2-.2-.6a.7.7 0 0 1 .4-.9l3.4-1.2z" fill="currentColor"/>
+      </svg>
+      <span>Pick a colour</span>
+    </button>
+    <p class="shortcut-note" id="shortcut-note" hidden></p>
+
+    <p class="notice" id="notice" role="alert" hidden></p>
+
+    <section class="card" id="last-card" hidden>
+      <div class="last-head">
+        <span class="swatch" id="last-swatch"></span>
+        <div class="last-meta">
+          <strong id="last-name">—</strong>
+          <span id="last-when">—</span>
+        </div>
+      </div>
+      <div class="values" id="values"></div>
+    </section>
+
+    <section class="card empty" id="empty-card">
+      <p>No colours yet. Hit <strong>Pick a colour</strong>, hover the page and click the pixel you want.</p>
+    </section>
+
+    <section class="recent" id="recent-wrap" hidden>
+      <div class="row">
+        <span class="row-label">Recent 10</span>
+        <button class="link-btn" id="open-history" type="button">See all</button>
+      </div>
+      <div class="recent-strip" id="recent"></div>
+    </section>
+
+    <nav class="tabrow">
+      <button class="tab-btn" id="go-history" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M13 3a9 9 0 1 0 8.5 12h-2.2A6.8 6.8 0 1 1 13 5.2a6.8 6.8 0 0 1 4.8 2L15 10h7V3l-2.6 2.6A9 9 0 0 0 13 3zm-1 4v6l5 3 .9-1.5-4.1-2.4V7z" fill="currentColor"/></svg>
+        <span>History</span>
+      </button>
+      <button class="tab-btn" id="go-palettes" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="currentColor"/></svg>
+        <span>Palettes</span>
+      </button>
+      <button class="tab-btn" id="go-contrast" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 2.2V19.8a7.8 7.8 0 0 1 0-15.6z" fill="currentColor"/></svg>
+        <span>Contrast</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- ========================================= HISTORY ========== -->
+  <section class="view" id="view-history" hidden>
+    <div class="row">
+      <span class="row-label" id="history-count">—</span>
+      <span class="row-actions">
+        <button class="link-btn" id="copy-all" type="button">Copy all</button>
+        <button class="link-btn danger-link" id="clear-history" type="button">Clear</button>
+      </span>
+    </div>
+
+    <div class="selbar" id="selbar" hidden>
+      <span id="sel-count">0 selected</span>
+      <span class="selbar-actions">
+        <button class="btn ghost small" id="sel-clear" type="button">Cancel</button>
+        <button class="btn ghost small" id="sel-delete" type="button">Delete</button>
+        <button class="btn small" id="sel-to-palette" type="button">To palette</button>
+      </span>
+    </div>
+
+    <div class="swatch-grid" id="history-grid"></div>
+    <p class="empty-note" id="history-empty" hidden>
+      Nothing picked yet. Go back and hit <strong>Pick a colour</strong>.
+    </p>
+  </section>
+
+  <!-- ======================================== PALETTES ========== -->
+  <section class="view" id="view-palettes" hidden>
+    <div class="card create-row">
+      <input class="field" id="new-palette-name" type="text" maxlength="60"
+             placeholder="New palette name" aria-label="New palette name">
+      <button class="btn small" id="create-palette" type="button">Create</button>
+    </div>
+
+    <details class="card import-card">
+      <summary>Import hex colours</summary>
+      <p class="hint">
+        Paste anything — one hex per line, a comma list, or a whole CSS file. Every
+        <code>#rrggbb</code> or <code>#rgb</code> found is imported, in order, no duplicates.
+      </p>
+      <textarea class="field area" id="import-text" rows="4"
+                placeholder="#0f172a&#10;#8b5cf6&#10;#f8fafc" aria-label="Hex colours to import"></textarea>
+      <div class="import-actions">
+        <input class="field" id="import-name" type="text" maxlength="60"
+               placeholder="Palette name" aria-label="Imported palette name">
+        <button class="btn small" id="import-run" type="button">Import</button>
+      </div>
+    </details>
+
+    <div id="palette-list"></div>
+    <p class="empty-note" id="palettes-empty" hidden>
+      No palettes yet. Create one above, or select colours in <strong>History</strong>
+      and send them to a palette.
+    </p>
+  </section>
+
+  <!-- ======================================== CONTRAST ========== -->
+  <section class="view" id="view-contrast" hidden>
+    <div class="card slot">
+      <span class="row-label">Foreground</span>
+      <div class="slot-row">
+        <span class="swatch lg" id="ca-swatch"></span>
+        <div class="slot-fields">
+          <input class="field mono" id="ca-hex" type="text" maxlength="7"
+                 spellcheck="false" aria-label="Foreground hex">
+          <select class="field" id="ca-pick" aria-label="Foreground from history"></select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn ghost" id="swap" type="button">⇅ Swap</button>
+
+    <div class="card slot">
+      <span class="row-label">Background</span>
+      <div class="slot-row">
+        <span class="swatch lg" id="cb-swatch"></span>
+        <div class="slot-fields">
+          <input class="field mono" id="cb-hex" type="text" maxlength="7"
+                 spellcheck="false" aria-label="Background hex">
+          <select class="field" id="cb-pick" aria-label="Background from history"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card ratio-card">
+      <div class="ratio" id="ratio">—</div>
+      <div class="badges" id="badges"></div>
+    </div>
+
+    <div class="card preview" id="preview">
+      <p class="pv-large">Large heading 24px</p>
+      <p class="pv-normal">Normal body text at 16px.</p>
+      <p class="pv-small">Small print 12px</p>
+    </div>
+  </section>
+
+  <!-- ======================================== SETTINGS ========== -->
+  <section class="view" id="view-settings" hidden>
+    <div class="card setting">
+      <div class="setting-text">
+        <strong>Preferred format</strong>
+        <span>What copy-on-pick and the swatch taps use.</span>
+      </div>
+      <div class="chips" id="set-format" role="group" aria-label="Preferred format"></div>
+    </div>
+
+    <div class="card setting">
+      <div class="setting-text">
+        <strong>Copy on pick</strong>
+        <span>Put the colour on the clipboard the moment you click it.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="set-copy">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="card setting">
+      <div class="setting-text">
+        <strong>Magnifier zoom</strong>
+        <span><b id="zoom-val">8</b>× — how far the loupe magnifies.</span>
+      </div>
+      <input class="range" id="set-zoom" type="range" min="4" max="16" step="1"
+             aria-label="Magnifier zoom">
+    </div>
+
+    <div class="card setting">
+      <div class="setting-text">
+        <strong>Pixel grid</strong>
+        <span>Draw grid lines between pixels inside the loupe.</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="set-grid">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="card setting">
+      <div class="setting-text">
+        <strong>Keyboard shortcut</strong>
+        <span id="shortcut-text">Managed by your browser.</span>
+      </div>
+      <button class="btn ghost small" id="open-shortcuts" type="button">Change</button>
+    </div>
+
+    <div class="card setting danger-zone">
+      <div class="setting-text">
+        <strong>Erase all data</strong>
+        <span>Deletes history, palettes and settings from this browser. Cannot be undone.</span>
+      </div>
+      <button class="btn danger small" id="wipe" type="button">Erase</button>
+    </div>
+  </section>
+
+  <!-- =========================================== ABOUT ========== -->
+  <section class="view" id="view-about" hidden>
+    <div class="about-hero">
+      <img src="icons/icon128.png" alt="" width="64" height="64">
+      <strong>King Color</strong>
+      <span id="about-version">Version 1.0.1</span>
+      <em>Eyedropper, palettes &amp; contrast for the web</em>
+    </div>
+
+    <div class="card about-rows">
+      <div class="about-row">
+        <span class="k">Developer</span>
+        <span class="v">Yashwanth Ram Somireddy</span>
+      </div>
+      <div class="about-row">
+        <span class="k">Brand</span>
+        <span class="v">TeamExyKings</span>
+      </div>
+      <div class="about-row">
+        <span class="k">Contact</span>
+        <a class="v" href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
+      </div>
+      <div class="about-row">
+        <span class="k">Website</span>
+        <a class="v" href="https://teamexykings.in" target="_blank" rel="noreferrer noopener">teamexykings.in</a>
+      </div>
+    </div>
+
+    <div class="card about-badges">
+      <span class="pill">No ads</span>
+      <span class="pill">No login</span>
+      <span class="pill">No telemetry</span>
+      <span class="pill">No remote code</span>
+      <span class="pill">Works offline</span>
+    </div>
+
+    <div class="card about-copy">
+      <p>
+        Everything King Color stores — your pick history, palettes and settings — stays in
+        this browser on this device. Nothing is uploaded and no page address is ever recorded.
+      </p>
+      <h3>Permissions</h3>
+      <ul>
+        <li><code>activeTab</code> — read pixels of the tab you are on, only once you start a pick.</li>
+        <li><code>scripting</code> — place the magnifier overlay for the length of a pick.</li>
+        <li><code>storage</code> — keep history, palettes and settings on this device.</li>
+        <li><code>clipboardWrite</code> — copy the colour you picked.</li>
+      </ul>
+    </div>
+
+    <div class="about-links">
+      <a href="privacy-policy.html" target="_blank">Privacy policy</a>
+      <a href="terms-of-service.html" target="_blank">Terms of service</a>
+    </div>
+
+    <p class="about-foot">© 2026 TeamExyKings · Made in Chennai, India</p>
+  </section>
+
+  <!-- Add-to-palette chooser -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">Add to palette</h2>
+      <div class="sheet-list" id="sheet-list"></div>
+      <div class="sheet-new">
+        <input class="field" id="sheet-name" type="text" maxlength="60"
+               placeholder="…or a new palette name" aria-label="New palette name">
+        <button class="btn small" id="sheet-create" type="button">Create</button>
+      </div>
+      <button class="btn ghost small full" id="sheet-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

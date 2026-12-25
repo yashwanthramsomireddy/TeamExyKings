@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>King Calc Pop - Calculator &amp; Unit Converter | TeamExyKings</title>
+    <meta
+      name="description"
+      content="King Calc Pop is a free offline calculator and unit converter browser extension for Chrome and Firefox, with scientific mode, history and Indian units."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="icons/icon-128.png" />
+    <style>
+      :root {
+        --bg: #000;
+        --surface: #0b0b0d;
+        --line: rgba(255, 255, 255, 0.08);
+        --text: #fff;
+        --muted: #8b8b96;
+        --accent: #4cc2ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+      header { padding: 64px 0 40px; text-align: center; }
+      .mark { width: 96px; height: 96px; border-radius: 22px; }
+      h1 { font-size: clamp(28px, 6vw, 40px); margin: 20px 0 8px; letter-spacing: -0.02em; }
+      .tag { color: var(--accent); font-size: clamp(15px, 3.4vw, 18px); margin: 0 0 18px; }
+      .lede { color: var(--muted); max-width: 580px; margin: 0 auto; }
+      .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0 0; }
+      .pill {
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+        font-size: 13px; color: var(--muted); background: var(--surface);
+      }
+      h2 { font-size: 22px; margin: 44px 0 14px; letter-spacing: -0.01em; }
+      h3 { font-size: 16px; margin: 24px 0 8px; }
+      p { margin: 0 0 14px; }
+      .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+      .card h3 { margin-top: 0; color: var(--accent); font-size: 15px; }
+      .card p { margin: 0; color: var(--muted); font-size: 14px; }
+      ul { margin: 0 0 14px; padding-left: 20px; color: var(--muted); }
+      li { margin-bottom: 6px; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+      th { color: var(--accent); font-weight: 600; font-size: 13px; }
+      td { color: var(--muted); }
+      .table-scroll { overflow-x: auto; }
+      a { color: var(--accent); }
+      footer {
+        margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line);
+        text-align: center; color: var(--muted); font-size: 13px;
+      }
+      footer a { margin: 0 8px; }
+      .note {
+        border-left: 2px solid var(--accent); padding: 2px 0 2px 14px;
+        color: var(--muted); font-size: 14px; margin: 0 0 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <img class="mark" src="icons/icon-128.png" alt="King Calc Pop icon" width="96" height="96" />
+        <h1>King Calc Pop</h1>
+        <p class="tag">Calculator &amp; unit converter, in your toolbar</p>
+        <p class="lede">
+          A proper calculator and a full unit converter, one click away. Opens instantly,
+          works completely offline, and never asks you to sign in.
+        </p>
+        <div class="pills">
+          <span class="pill">Free</span>
+          <span class="pill">No ads</span>
+          <span class="pill">No login</span>
+          <span class="pill">No tracking</span>
+          <span class="pill">Works offline</span>
+          <span class="pill">One permission</span>
+        </div>
+      </header>
+
+      <main>
+        <h2>What it does</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Calculator</h3>
+            <p>
+              Standard and scientific modes, live result preview as you type, history of your
+              last 50 calculations, memory keys and a degrees/radians toggle. Half-typed sums
+              show their running value instead of an error.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Unit converter</h3>
+            <p>
+              Length, weight, temperature, area, volume, speed, data size and time. Enter one
+              value and every unit in the category updates at once. Tap a row to copy it, and
+              step between categories with the arrows.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Built for India</h3>
+            <p>
+              Lakh and crore number grouping. Tola, sovereign (pavan) and troy ounce for gold.
+              Cent, ground, guntha and square yard for land.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Private by design</h3>
+            <p>
+              No network requests at all. One permission — storage — used only to keep your
+              settings, memory and history on your own device.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Phone ready</h3>
+            <p>
+              The Firefox build runs on Firefox for Android and in King Browser, with the same
+              features and a keypad sized for touch.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Two themes</h3>
+            <p>
+              Pitch black by default, built for OLED screens, with a white theme if you prefer
+              light. Want a touch of colour? Pick one of eight accents, or leave it on Mono
+              and it follows the theme.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Fast and light</h3>
+            <p>
+              No framework, no bundler, no background process. Just the popup, opening as
+              quickly as the browser can draw it.
+            </p>
+          </div>
+        </div>
+
+        <h2>Percentages that behave</h2>
+        <p>Percent is contextual, the way a calculator should work:</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>You type</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>200 + 10%</td><td>220</td></tr>
+              <tr><td>200 − 10%</td><td>180</td></tr>
+              <tr><td>200 × 10%</td><td>20</td></tr>
+              <tr><td>200 ÷ 10%</td><td>2000</td></tr>
+              <tr><td>50%</td><td>0.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Indian units, exact</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Unit</th><th>Equals</th></tr></thead>
+            <tbody>
+              <tr><td>Tola</td><td>11.664 g</td></tr>
+              <tr><td>Sovereign (pavan)</td><td>8 g</td></tr>
+              <tr><td>Troy ounce</td><td>31.1034768 g</td></tr>
+              <tr><td>Cent</td><td>435.6 sq ft (1/100 acre)</td></tr>
+              <tr><td>Ground</td><td>2,400 sq ft</td></tr>
+              <tr><td>Guntha</td><td>1,089 sq ft (1/40 acre)</td></tr>
+              <tr><td>Square yard (gaj)</td><td>9 sq ft</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          The jewellery troy ounce (31.1034768 g) and the kitchen ounce (28.349523125 g) are
+          listed separately, so the two are never mixed up.
+        </p>
+
+        <h2>Where it runs</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Browser</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Chrome desktop</td><td>Supported</td></tr>
+              <tr><td>Edge, Brave and other Chromium desktop browsers</td><td>Supported</td></tr>
+              <tr><td>Firefox desktop</td><td>Supported</td></tr>
+              <tr><td>Firefox for Android</td><td>Supported</td></tr>
+              <tr><td>King Browser</td><td>Supported — install from the Firefox Add-ons listing</td></tr>
+              <tr><td>Chrome for Android</td><td>Not possible — Chrome on Android has no extension support</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Half-typed sums keep working</h2>
+        <p>
+          A trailing operator or an unclosed bracket is not a mistake, it is a sum you have
+          not finished. The display shows the running value of the finished part, dimmed,
+          until the expression is complete.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>You have typed</th><th>Display shows</th></tr></thead>
+            <tbody>
+              <tr><td>8 ×</td><td>8</td></tr>
+              <tr><td>(2 + 3</td><td>5</td></tr>
+              <tr><td>200 + 10% −</td><td>220</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Real mistakes still say so: dividing by zero, an unknown name or the square root of
+          a negative number each show their own message.
+        </p>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>No currency conversion — that needs a live rate feed, and this extension makes no network requests.</li>
+          <li>No access to the pages you visit. No content scripts, no host permissions.</li>
+          <li>No accounts, no sync, no cloud. Your data stays on your device.</li>
+        </ul>
+
+        <h2>Who makes it</h2>
+        <p>
+          King Calc Pop is built by <strong style="color:#fff">Yashwanth Ram Somireddy</strong>
+          under the <strong style="color:#fff">TeamExyKings</strong> brand, alongside the rest
+          of the King Ecosystem. The same credit and these links are in the About panel inside
+          the extension.
+        </p>
+
+        <h2>Support</h2>
+        <p>
+          Questions, bugs or feature requests:
+          <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
+        </p>
+      </main>
+
+      <footer>
+        <p>
+          <a href="privacy-policy.html">Privacy policy</a> ·
+          <a href="terms-of-service.html">Terms of service</a> ·
+          <a href="https://teamexykings.in">TeamExyKings</a>
+        </p>
+        <p>© 2026 TeamExyKings. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>

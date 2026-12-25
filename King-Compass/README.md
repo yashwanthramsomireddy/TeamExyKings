@@ -4,7 +4,7 @@ A compass, bubble level and inclinometer in one pitch-black Android app.
 Free forever, no ads, no tracking, no login; every measurement is offline.
 
 **Package:** `com.teamexykings.kingcompass`
-**Current version:** 1.1.1 (versionCode 3)
+**Current version:** 1.1.3 (versionCode 5)
 **Brand:** TeamExyKings — built by Yashwanth Ram Somireddy
 
 ---
@@ -69,7 +69,7 @@ index.html                           Landing page
 privacy-policy.html
 terms-of-service.html
 CHANGELOG.md
-RELEASE_NOTES_1.1.1.md
+RELEASE_NOTES_1.1.3.md
 ```
 
 ---

@@ -2,7 +2,7 @@
 
 # 👑 King Animated Desktop
 
-**Free, open-source animated companions for your Windows desktop** — a web-swinging hero, a Labrador trotting along the taskbar, a Puffy Cat that follows your mouse around, a neon **TeamExyKings** badge, **58 objects** to mix and match, and **your own custom text** with animation and swing. They float over every app you have open.
+**Free, open-source animated companions for your Windows desktop** — a web-swinging hero, a Labrador trotting along the taskbar, a slithering snake, a neon **TeamExyKings** badge, **121 objects** (including a full alphabet and number set) to mix and match, and **your own custom text** with animation and swing. They float over every app you have open.
 
 [![CI](https://github.com/yashwanthramsomireddy/king-animated-desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/yashwanthramsomireddy/king-animated-desktop/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-00ffd0.svg)](LICENSE)
@@ -13,7 +13,7 @@
 
 ## Features
 
-- **58 objects** – animals, birds, characters, swingers, flyers, floaters, fallers, sports balls and corner decor. One of them, the Puffy Cat, follows your mouse cursor around the desktop instead of patrolling back and forth — it stands on top of whichever app window is under the pointer (or the taskbar when nothing is), then sits and scratches until you move the mouse again.
+- **121 objects** – animals (including 3 snakes), birds, characters, swingers, flyers, floaters, fallers, sports balls, corner decor, and a full set of 36 bouncing letter/number tiles (A-Z, 0-9).
 - **Custom text objects** (up to 20): any text, font, colour, glow, box style, exact position (corner presets or % + pixel offsets, any monitor), 16 animations (pulse, float, bounce, shake, blink, wave, rainbow, spin, typewriter, marquee, rise, fall, walk, fly) and an optional **swing** from a thread — 31 options each, plus 8 templates
 - **68 global settings + 7 per-object settings**: size, speed, opacity, hue, lane/corner, rainbow mode, outline style, shadows, swing physics, quiet hours, full-screen auto-hide, multi-monitor and more
 - **Live preview** – changes apply on screen as you adjust them

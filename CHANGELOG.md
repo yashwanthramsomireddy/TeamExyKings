@@ -2,18 +2,19 @@
 
 ---
 
-## v4.0.1 — 2026-12-25
+## v4.0.2 — 2026-12-25
+
+### New
+
+- **Drag the hero crown to turn it.** Click (or touch) and drag the 3D crown in any direction and it
+  rotates with you, the same way the project stage does. Until you grab it, it still follows the
+  mouse a little. Double-click the crown to reset it. The view stops before going under the platform.
 
 ### Changed
 
-- **King Dev Kit** card now describes all twelve tools (JSON, Base64, Timestamp, Regex, Diff, HTML,
-  CSS, Python, URL, Hash & ID, JWT, Text), matching its README.
-- **King Fill** and **King Timer** card descriptions updated to match their READMEs.
-- `opensource` is now `true` for QuickOff, PurgeKit, DebloatKit, King Animated Desktop, Samsung TV
-  Debloat Kit and Pitch Black Theme. It stays `false` for every Android app and extension. The field
-  is not shown on the page.
-- King Color Picker's handle is now "Color Picker", so it no longer matches the King Color extension.
+- The hero's layout layers now let the mouse through to the crown, while the text, buttons and stats
+  still take clicks as before.
 
 ### Notes
 
-- Delete the unused `projects.json` from the repo root.
+- Delete the unused `projects.json` from the repo root, if it is still there.

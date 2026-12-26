@@ -2,7 +2,7 @@
 
 Offline property document checklist for Indian property transactions, by TeamExyKings.
 Kotlin · Jetpack Compose · Room · DataStore · WorkManager. No account, no network, no analytics.
-Current version: 2.2.3 (build 16). See CHANGELOG.md for release notes.
+Current version: 2.2.4 (build 19). See CHANGELOG.md for release notes.
 
 ## Build
 1. Open the folder in Android Studio and let Gradle sync (install "Android SDK Platform 36" in SDK Manager).

@@ -2,18 +2,16 @@
 
 ---
 
-## v4.0.2 — 2026-12-25
-
-### New
-
-- **Drag the hero crown to turn it.** Click (or touch) and drag the 3D crown in any direction and it
-  rotates with you, the same way the project stage does. Until you grab it, it still follows the
-  mouse a little. Double-click the crown to reset it. The view stops before going under the platform.
+## v4.2.2 — 2026-12-26
 
 ### Changed
 
-- The hero's layout layers now let the mouse through to the crown, while the text, buttons and stats
-  still take clicks as before.
+- **Category names no longer overlap.** The names under the bars now alternate between a front and a back
+  row on every screen size, so neighbouring chips never sit on top of each other, and the platform is a
+  little deeper to hold them.
+- **The rotate button is now the reset button.** It sets the tab to All and resets the chart view, from any
+  category or project. The turn-the-view action and the separate reset button are gone, so the stage has
+  three buttons: zoom in, zoom out, reset to All.
 
 ### Notes
 

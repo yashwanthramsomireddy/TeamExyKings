@@ -398,6 +398,21 @@ nav{
 .panel .big{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;line-height:1.25;margin:2px 0 6px;overflow-wrap:anywhere}
 .panel .pdesc{font-size:12px;color:var(--text-muted);line-height:1.55;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .panel .plinks{display:flex;flex-wrap:wrap;gap:6px}
+.barval,.barname{position:absolute;left:0;top:0;visibility:hidden;z-index:2;pointer-events:none;white-space:nowrap;will-change:transform}
+.barval{
+  min-width:34px;height:26px;padding:0 10px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:var(--pill);color:var(--pill-ink);font-weight:800;font-size:13px;
+  box-shadow:0 3px 0 var(--c,var(--pill-edge)),0 10px 16px -4px rgba(0,0,0,0.55);
+}
+.barname{font-size:11.5px;font-weight:800;color:var(--c,var(--text));text-align:center;line-height:1.15;white-space:normal;width:84px;padding:4px 6px;border-radius:9px;background:rgba(6,10,20,0.82);box-shadow:inset 0 0 0 1px var(--c),0 6px 12px -4px rgba(0,0,0,0.6)}
+.tab-btn .cdot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:-0.5px;box-shadow:0 1px 0 rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.4)}
+.panel .stats2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.panel .stats2 > div{border-radius:12px;padding:8px 6px;text-align:center;background:var(--well,rgba(0,0,0,0.25));box-shadow:inset 0 2px 5px rgba(0,0,0,0.35)}
+.panel .stats2 b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.1}
+.panel .stats2 small{font-size:10.5px;color:var(--text-dim)}
+.panel .pnav{display:flex;gap:6px}
+.panel .pnav button{flex:1;padding:8px 6px;font-size:12px;font-weight:700;cursor:pointer}
+@media(max-width:600px){.barname{font-size:9.5px;width:58px;padding:3px 3px}.barval{height:22px;font-size:11.5px;min-width:26px;padding:0 7px}}
 .no3d{position:absolute;left:24px;top:110px;max-width:420px;margin:0;color:var(--text-muted);font-size:13px}
 
 /* ═══════════════════════════════ PROJECT CARDS ═══════════════════════════════ */
@@ -730,18 +745,17 @@ details[open].faq-item summary::after{transform:rotate(90deg);background-size:9p
     <div class="section-title-group">
       <div class="section-eyebrow">Current Projects</div>
       <h2>What we're building</h2>
-      <p>Free tools actively maintained by the TeamExyKings team. Tap a tile to see it.</p>
+      <p>Free tools actively maintained by the TeamExyKings team. Tap a bar to see every project in that category.</p>
     </div>
   </div>
 
-  <section class="stage reveal" aria-label="Projects in 3D">
+  <section class="stage reveal" aria-label="Projects by category in 3D">
     <div class="stage-top">
       <div class="legend glass" id="stageLegend"></div>
       <div class="cams glass">
         <button class="ghost ib" type="button" id="camIn" aria-label="Zoom in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="ghost ib" type="button" id="camOut" aria-label="Zoom out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-        <button class="ghost ib" type="button" id="camTurn" aria-label="Turn the view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M19.5 10a8 8 0 1 0 .3 4"/></svg></button>
-        <button class="ghost ib" type="button" id="camHome" aria-label="Reset the view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="ghost ib" type="button" id="camTurn" aria-label="Reset to All" title="Reset to All"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M19.5 10a8 8 0 1 0 .3 4"/></svg></button>
       </div>
     </div>
     <div class="stagebox" id="projectStage">
@@ -945,49 +959,49 @@ const PROJECTS = [
   // Per-app web pages (privacy-policy.html, terms etc.) live in the site repo's <App-Name>/ folders (case-sensitive),
   // served at teamexykings.in/<App-Name>/. Card descriptions come from each folder's README.md.
   // github:"#" = private repo (no public link shown).
-  { id:1, name:"King Calc", handle:"King Calc", desc:"A clean, fast, free calculator for Android — calculator, currency and unit converters, percentage tools and a loan/EMI calculator. No ads, no tracking, no account.", cat:"Android Tool", icon:"🧮", github:"#", store:null, firefoxStore:null, playStore:"https://play.google.com/store/apps/details?id=in.teamexykings.kingcalc", home:"https://teamexykings.in/King-Calc/", status:"live", opensource:false,privacy:"https://teamexykings.in/King-Calc/privacy-policy.html" },
-  { id:2, name:"RecruitLens", handle:"RecruitLens", desc:"Scan your resumes — an Android app that reads a resume, scores it with AI and keeps every candidate in one place. Includes a Resume Builder with 16 templates.", cat:"Android Tool", icon:"🔍", github:"#", store:null, firefoxStore:null, playStore:"https://play.google.com/store/apps/details?id=com.teamexykings.recruitlens", home:"https://teamexykings.in/Recruit-Lens/", status:"live", opensource:false,privacy:"https://teamexykings.in/Recruit-Lens/privacy-policy.html" },
-  { id:3, name:"KingEstate", handle:"KingEstate", desc:"Offline property document checklist for Indian property transactions. No account, no network, no analytics.", cat:"Android Tool", icon:"🏠", github:"#", store:null, firefoxStore:null, playStore:"https://play.google.com/store/apps/details?id=com.teamexykings.kingestate", status:"live", opensource:false,privacy:"https://teamexykings.in/King-Estate/privacy-policy.html" },
-  { id:4, name:"Bookmark Tab Manager", handle:"BTM", desc:"A beautiful, fast new-tab replacement for Chrome and Firefox — organize bookmarks into folders and spaces, with a clock, weather, themes and productivity tools built in.", cat:"Browser Extension", icon:"🔖", github:"#", store:"https://chromewebstore.google.com/detail/bookmark-tab-manager/liamjkjiaklgnjeemocgmlmlgbgomloj", firefoxStore:"https://addons.mozilla.org/en-GB/firefox/addon/bookmark-tab-manager-fx/", home:"https://teamexykings.in/Bookmark-Tab-Manager/", status:"live", opensource:false,privacy:"https://teamexykings.in/Bookmark-Tab-Manager/privacy-policy.html" },
-  { id:5, name:"King Rate", handle:"King Rate", desc:"Today's gold and silver rate in your browser toolbar — 22K and 24K per gram or sovereign for Chennai, Delhi and Mumbai, with change since yesterday. Free, no ads, no tracking.", cat:"Browser Extension", icon:"💰", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Rate/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Rate/privacy-policy.html" },
-  { id:6, name:"King Fill", handle:"King Fill", desc:"Fill any screen with no black bars — zoom, stretch, crop to aspect, picture tuning and screen glow for any video. Chrome, Edge and Firefox. Free, with no paid tier.", cat:"Browser Extension", icon:"🔲", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Fill/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Fill/privacy-policy.html" },
-  { id:7, name:"King Calc Pop", handle:"King Calc Pop", desc:"A calculator and unit converter in your browser toolbar — scientific mode, history, Indian lakh/crore grouping and converters for length, weight, area, gold and land. Fully offline.", cat:"Browser Extension", icon:"🧮", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Calc-Pop/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Calc-Pop/privacy-policy.html" },
-  { id:8, name:"King Timer", handle:"King Timer", desc:"Up to five named timers, a stopwatch with laps, clock alarms and a Pomodoro, right in your browser toolbar. Free, no ads, no tracking.", cat:"Browser Extension", icon:"⏱️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Timer/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Timer/privacy-policy.html" },
-  { id:9, name:"King Break", handle:"King Break", desc:"Gentle eye (20-20-20), water and posture break reminders for Chrome and Firefox. Free, no ads, no tracking.", cat:"Browser Extension", icon:"👁️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Break/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Break/privacy-policy.html" },
-  { id:10, name:"King Color", handle:"King Color", desc:"A web eyedropper and palette tool — pick any color on a page as HEX, RGB or HSL, save named palettes and check WCAG contrast. Chrome and Firefox desktop.", cat:"Browser Extension", icon:"🎨", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Color/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Color/privacy-policy.html" },
-  { id:11, name:"King Dark", handle:"King Dark", desc:"Pitch-black dark mode for every site, with per-site exclusions that are remembered. Leaves video untouched.", cat:"Browser Extension", icon:"🌑", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Dark/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Dark/privacy-policy.html" },
-  { id:12, name:"King Dev Kit", handle:"King Dev Kit", desc:"Twelve developer tools in one browser popup — JSON, Base64, timestamp, regex, diff, HTML, CSS, Python, URL, hash and ID, JWT and text. Free and fully offline.", cat:"Browser Extension", icon:"🧰", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Dev-Kit/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Dev-Kit/privacy-policy.html" },
-  { id:13, name:"DreamLoop", handle:"DreamLoop", desc:"A private dream journal for Android. Your dreams live on your phone, with on-device pattern detection and gentle AI help only when you ask.", cat:"Android Tool", icon:"🌙", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/Dream-Loop/", status:"testing", opensource:false,privacy:"https://teamexykings.in/Dream-Loop/privacy-policy.html" },
-  { id:14, name:"KingLog", handle:"KingLog", desc:"Private, offline-first Android app that keeps your Vault (banking, cards, passwords, WiFi), Finance (salary, EMI plans) and Fuel Log in one place — encrypted on your phone.", cat:"Android Tool", icon:"🔐", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Log/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Log/privacy-policy.html" },
-  { id:15, name:"King Info", handle:"King Info", desc:"A free, offline, ad-free device information tool for Android — system details in one place, shareable as a single report.", cat:"Android Tool", icon:"📊", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Info/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Info/privacy-policy.html" },
-  { id:16, name:"King Color Picker", handle:"Color Picker", desc:"Free, offline live camera color picker — point at anything and read its color as HEX, RGB and HSL. No photo is ever stored.", cat:"Android Tool", icon:"🎨", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Color-Picker/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Color-Picker/privacy-policy.html" },
-  { id:17, name:"King Craft", handle:"King Craft", desc:"Free, offline PDF and image tools for Android — merge, split, compress, resize, OCR and image-to-PDF. No ads, no tracking.", cat:"Android Tool", icon:"🛠️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Craft/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Craft/privacy-policy.html" },
-  { id:18, name:"King Six", handle:"King Six", desc:"A ball-by-ball cricket scorer for backyard, club and street cricket. Google sign-in, all data on your phone, no ads, no tracking.", cat:"Android Tool", icon:"🏏", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Six/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Six/privacy-policy.html" },
-  { id:19, name:"King Browser", handle:"King Browser", desc:"A lightweight, private Android browser built on Mozilla's GeckoView. No ads, no analytics, no tracking; sign-in is optional.", cat:"Android Tool", icon:"🌐", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Browser/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Browser/privacy-policy.html" },
-  { id:20, name:"King Player", handle:"King Player", desc:"A free, offline music and video player for Android — equalizer, lyrics, A–B repeat, playlists and resume points. No ads, no login, no tracking.", cat:"Android Tool", icon:"🎵", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Player/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Player/privacy-policy.html" },
-  { id:21, name:"King Reel", handle:"King Reel", desc:"Free, ad-free photo collage and effects for Android, built for riding content — pick 1 to 6 photos, build a collage, add a Look, effects and text, then export and share.", cat:"Android Tool", icon:"🎞️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Reel/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Reel/privacy-policy.html" },
-  { id:22, name:"King Calc Watch", handle:"KC Watch", desc:"A calculator and currency converter for Wear OS, built for the Galaxy Watch 8 Classic's round display. Runs standalone on the watch.", cat:"Android Tool", icon:"⌚", github:"#", store:null, firefoxStore:null, status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Calc-Watch/privacy-policy.html" },
-  { id:23, name:"King Audio Trimmer", handle:"Audio Trimmer", desc:"Free, offline audio trimmer, cutter and merger for Android — waveform editor, effects, ringtone maker and video-to-audio.", cat:"Android Tool", icon:"✂️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Audio-Trimmer/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Audio-Trimmer/privacy-policy.html" },
-  { id:24, name:"King Kids Drawing", handle:"Kids Drawing", desc:"A free, offline drawing and coloring app for kids. No ads, no login, no analytics, no tracking.", cat:"Android Tool", icon:"🖍️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Kids-Drawing/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Kids-Drawing/privacy-policy.html" },
-  { id:25, name:"King Sudoku", handle:"King Sudoku", desc:"A free, offline, ad-free Sudoku app — four difficulty levels, daily puzzle, notes mode, stats and streaks.", cat:"Android Tool", icon:"🔢", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Sudoku/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Sudoku/privacy-policy.html" },
-  { id:26, name:"King App Backup", handle:"App Backup", desc:"Back up the apps on your Android phone as APK files into a folder you choose, and restore them later. Free, offline, no ads, no sign-in.", cat:"Android Tool", icon:"💾", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-App-Backup/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-App-Backup/privacy-policy.html" },
-  { id:27, name:"King Compass", handle:"King Compass", desc:"A compass, bubble level and inclinometer in one pitch-black Android app. Free, offline, no ads, no tracking.", cat:"Android Tool", icon:"🧭", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Compass/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Compass/privacy-policy.html" },
-  { id:28, name:"King GPS Camera", handle:"GPS Camera", desc:"An Android camera that burns location, coordinates, altitude and date/time into the photo itself — for site engineers, surveyors and field inspectors.", cat:"Android Tool", icon:"📷", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-GPS-Camera/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-GPS-Camera/privacy-policy.html" },
-  { id:29, name:"King Grid", handle:"King Grid", desc:"Split any photo into a perfect grid — 3×3, 2×2, 2×3 and more — numbered in posting order for Instagram multi-posts and profile grids.", cat:"Android Tool", icon:"🔲", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Grid/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Grid/privacy-policy.html" },
-  { id:30, name:"King PDF Reader", handle:"PDF Reader", desc:"A lightweight, pitch-black PDF reader for Android — continuous scroll, zoom, night mode, bookmarks and recent files. Fully offline.", cat:"Android Tool", icon:"📄", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-PDF-Reader/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-PDF-Reader/privacy-policy.html" },
-  { id:31, name:"King Parking", handle:"King Parking", desc:"Never lose your car again — save your parking spot with GPS, an optional photo and a note, then walk back to it. Free and offline.", cat:"Android Tool", icon:"🅿️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Parking/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Parking/privacy-policy.html" },
-  { id:32, name:"King QR", handle:"King QR", desc:"A fast, private QR code and barcode scanner and generator for Android. No ads, no sign-in, no internet permission.", cat:"Android Tool", icon:"🔳", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-QR/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-QR/privacy-policy.html" },
-  { id:33, name:"King Random", handle:"King Random", desc:"Random numbers, dice, coin flips, a decision spin wheel and a list shuffler in one small, offline Android app.", cat:"Android Tool", icon:"🎲", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Random/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Random/privacy-policy.html" },
-  { id:34, name:"King System App Remover", handle:"App Remover", desc:"A clean, ad-free Android app manager — batch-uninstall apps you installed and see sizes, install dates and last-used dates.", cat:"Android Tool", icon:"🗑️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-System-App-Remover/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-System-App-Remover/privacy-policy.html" },
-  { id:35, name:"King Travel", handle:"King Travel", desc:"Packing checklists that reset and reuse — a free, offline Android app with trip templates and progress tracking.", cat:"Android Tool", icon:"🧳", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Travel-Packing/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Travel-Packing/privacy-policy.html" },
-  { id:36, name:"QuickOff", handle:"QuickOff", desc:"A compact power menu widget for Windows 10 and 11 — Hibernate, Sleep, Shut Down, Restart, Lock and Sign Out with a delay timer. No install required.", cat:"Windows Tool", icon:"⚡", github:"https://github.com/yashwanthramsomireddy/Quick-Off", store:null, firefoxStore:null, home:"https://teamexykings.in/Quick-Off/", status:"live", opensource:true,privacy:"https://teamexykings.in/Quick-Off/privacy-policy.html" },
-  { id:37, name:"PurgeKit", handle:"PurgeKit", desc:"A free Windows temp and cache cleaner with a modern dark interface — removes temp files, browser and app caches, logs and old installers in one click.", cat:"Windows Tool", icon:"🧹", github:"https://github.com/yashwanthramsomireddy/Purge-Kit", store:null, firefoxStore:null, home:"https://teamexykings.in/Purge-Kit/", status:"live", opensource:true,privacy:"https://teamexykings.in/Purge-Kit/privacy-policy.html" },
-  { id:38, name:"DebloatKit", handle:"DebloatKit", desc:"Safely disable and uninstall bloatware on Samsung Galaxy phones via ADB from Windows — no root required.", cat:"Windows Tool", icon:"📱", github:"https://github.com/yashwanthramsomireddy/Debloat-Kit", store:null, firefoxStore:null, home:"https://teamexykings.in/Debloat-Kit/", status:"live", opensource:true,privacy:"https://teamexykings.in/Debloat-Kit/privacy-policy.html" },
-  { id:39, name:"King Animated Desktop", handle:"King Desktop", desc:"Animated companions for your Windows desktop — a web-swinging hero, a Labrador, a neon TeamExyKings badge, 61 objects and your own custom text.", cat:"Windows Tool", icon:"🐾", github:"https://github.com/yashwanthramsomireddy/King-Animated-Desktop", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Animated-Desktop/", status:"live", opensource:true,privacy:"https://teamexykings.in/King-Animated-Desktop/privacy-policy.html" },
-  { id:40, name:"Samsung TV Debloat Kit", handle:"TV Debloat", desc:"Debloat tool for Samsung TVs — remove pre-installed apps and tidy up your TV.", cat:"TV Tool", icon:"📺", github:"https://github.com/yashwanthramsomireddy/Samsung-TV-Debloat-Kit", store:null, firefoxStore:null, status:"live", opensource:true },
-  { id:41, name:"Pitch Black Theme", handle:"Telegram Theme", desc:"A true AMOLED pitch-black theme for Telegram Desktop and Telegram for Android. Unofficial and not affiliated with Telegram.", cat:"Theme", icon:"🌑", github:"https://github.com/yashwanthramsomireddy/Telegram-Android-Win-Pitch-Black-Theme", store:null, firefoxStore:null, home:"https://teamexykings.in/Telegram-Android-Win-Pitch-Black-Theme/", status:"live", opensource:true,privacy:"https://teamexykings.in/Telegram-Android-Win-Pitch-Black-Theme/privacy-policy.html" },
-  { id:42, name:"HR Floor Planning", handle:"HR Floor Plan", desc:"Offline, single-file HTML tool for Sterling's HR team to plan and manage seating/floor layouts.", cat:"Internal Tool", icon:"🏢", github:"#", store:null, firefoxStore:null, status:"live", opensource:false },
-  { id:43, name:"HR Salary Application", handle:"HR Salary App", desc:"Single-file HTML salary calculator tool built for Sterling's HR/BI team.", cat:"Internal Tool", icon:"💵", github:"#", store:null, firefoxStore:null, status:"live", opensource:false }
+  { id:1, name:"King Calc", handle:"King Calc", desc:"A clean, fast, free calculator for Android — calculator, currency and unit converters, percentage tools and a loan/EMI calculator. No ads, no tracking, no account.", cat:"Android Apps", icon:"🧮", github:"#", store:null, firefoxStore:null, playStore:"https://play.google.com/store/apps/details?id=in.teamexykings.kingcalc", home:"https://teamexykings.in/King-Calc/", status:"live", opensource:false,privacy:"https://teamexykings.in/King-Calc/privacy-policy.html" },
+  { id:2, name:"RecruitLens", handle:"RecruitLens", desc:"Scan your resumes — an Android app that reads a resume, scores it with AI and keeps every candidate in one place. Includes a Resume Builder with 16 templates.", cat:"Android Apps", icon:"🔍", github:"#", store:null, firefoxStore:null, playStore:"https://play.google.com/store/apps/details?id=com.teamexykings.recruitlens", home:"https://teamexykings.in/Recruit-Lens/", status:"live", opensource:false,privacy:"https://teamexykings.in/Recruit-Lens/privacy-policy.html" },
+  { id:3, name:"KingEstate", handle:"KingEstate", desc:"Offline property document checklist for Indian property transactions. No account, no network, no analytics.", cat:"Android Apps", icon:"🏠", github:"#", store:null, firefoxStore:null, playStore:"https://play.google.com/store/apps/details?id=com.teamexykings.kingestate", status:"live", opensource:false,privacy:"https://teamexykings.in/King-Estate/privacy-policy.html" },
+  { id:4, name:"Bookmark Tab Manager", handle:"BTM", desc:"A beautiful, fast new-tab replacement for Chrome and Firefox — organize bookmarks into folders and spaces, with a clock, weather, themes and productivity tools built in.", cat:"Browser Extensions", icon:"🔖", github:"#", store:"https://chromewebstore.google.com/detail/bookmark-tab-manager/liamjkjiaklgnjeemocgmlmlgbgomloj", firefoxStore:"https://addons.mozilla.org/en-GB/firefox/addon/bookmark-tab-manager-fx/", home:"https://teamexykings.in/Bookmark-Tab-Manager/", status:"live", opensource:false,privacy:"https://teamexykings.in/Bookmark-Tab-Manager/privacy-policy.html" },
+  { id:5, name:"King Rate", handle:"King Rate", desc:"Today's gold and silver rate in your browser toolbar — 22K and 24K per gram or sovereign for Chennai, Delhi and Mumbai, with change since yesterday. Free, no ads, no tracking.", cat:"Browser Extensions", icon:"💰", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Rate/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Rate/privacy-policy.html" },
+  { id:6, name:"King Fill", handle:"King Fill", desc:"Fill any screen with no black bars — zoom, stretch, crop to aspect, picture tuning and screen glow for any video. Chrome, Edge and Firefox. Free, with no paid tier.", cat:"Browser Extensions", icon:"🔲", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Fill/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Fill/privacy-policy.html" },
+  { id:7, name:"King Calc Pop", handle:"King Calc Pop", desc:"A calculator and unit converter in your browser toolbar — scientific mode, history, Indian lakh/crore grouping and converters for length, weight, area, gold and land. Fully offline.", cat:"Browser Extensions", icon:"🧮", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Calc-Pop/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Calc-Pop/privacy-policy.html" },
+  { id:8, name:"King Timer", handle:"King Timer", desc:"Up to five named timers, a stopwatch with laps, clock alarms and a Pomodoro, right in your browser toolbar. Free, no ads, no tracking.", cat:"Browser Extensions", icon:"⏱️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Timer/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Timer/privacy-policy.html" },
+  { id:9, name:"King Break", handle:"King Break", desc:"Gentle eye (20-20-20), water and posture break reminders for Chrome and Firefox. Free, no ads, no tracking.", cat:"Browser Extensions", icon:"👁️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Break/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Break/privacy-policy.html" },
+  { id:10, name:"King Color", handle:"King Color", desc:"A web eyedropper and palette tool — pick any color on a page as HEX, RGB or HSL, save named palettes and check WCAG contrast. Chrome and Firefox desktop.", cat:"Browser Extensions", icon:"🎨", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Color/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Color/privacy-policy.html" },
+  { id:11, name:"King Dark", handle:"King Dark", desc:"Pitch-black dark mode for every site, with per-site exclusions that are remembered. Leaves video untouched.", cat:"Browser Extensions", icon:"🌑", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Dark/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Dark/privacy-policy.html" },
+  { id:12, name:"King Dev Kit", handle:"King Dev Kit", desc:"Twelve developer tools in one browser popup — JSON, Base64, timestamp, regex, diff, HTML, CSS, Python, URL, hash and ID, JWT and text. Free and fully offline.", cat:"Browser Extensions", icon:"🧰", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Dev-Kit/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Dev-Kit/privacy-policy.html" },
+  { id:13, name:"DreamLoop", handle:"DreamLoop", desc:"A private dream journal for Android. Your dreams live on your phone, with on-device pattern detection and gentle AI help only when you ask.", cat:"Android Apps", icon:"🌙", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/Dream-Loop/", status:"testing", opensource:false,privacy:"https://teamexykings.in/Dream-Loop/privacy-policy.html" },
+  { id:14, name:"KingLog", handle:"KingLog", desc:"Private, offline-first Android app that keeps your Vault (banking, cards, passwords, WiFi), Finance (salary, EMI plans) and Fuel Log in one place — encrypted on your phone.", cat:"Android Apps", icon:"🔐", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Log/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Log/privacy-policy.html" },
+  { id:15, name:"King Info", handle:"King Info", desc:"A free, offline, ad-free device information tool for Android — system details in one place, shareable as a single report.", cat:"Android Apps", icon:"📊", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Info/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Info/privacy-policy.html" },
+  { id:16, name:"King Color Picker", handle:"Color Picker", desc:"Free, offline live camera color picker — point at anything and read its color as HEX, RGB and HSL. No photo is ever stored.", cat:"Android Apps", icon:"🎨", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Color-Picker/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Color-Picker/privacy-policy.html" },
+  { id:17, name:"King Craft", handle:"King Craft", desc:"Free, offline PDF and image tools for Android — merge, split, compress, resize, OCR and image-to-PDF. No ads, no tracking.", cat:"Android Apps", icon:"🛠️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Craft/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Craft/privacy-policy.html" },
+  { id:18, name:"King Six", handle:"King Six", desc:"A ball-by-ball cricket scorer for backyard, club and street cricket. Google sign-in, all data on your phone, no ads, no tracking.", cat:"Android Apps", icon:"🏏", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Six/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Six/privacy-policy.html" },
+  { id:19, name:"King Browser", handle:"King Browser", desc:"A lightweight, private Android browser built on Mozilla's GeckoView. No ads, no analytics, no tracking; sign-in is optional.", cat:"Android Apps", icon:"🌐", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Browser/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Browser/privacy-policy.html" },
+  { id:20, name:"King Player", handle:"King Player", desc:"A free, offline music and video player for Android — equalizer, lyrics, A–B repeat, playlists and resume points. No ads, no login, no tracking.", cat:"Android Apps", icon:"🎵", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Player/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Player/privacy-policy.html" },
+  { id:21, name:"King Reel", handle:"King Reel", desc:"Free, ad-free photo collage and effects for Android, built for riding content — pick 1 to 6 photos, build a collage, add a Look, effects and text, then export and share.", cat:"Android Apps", icon:"🎞️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Reel/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Reel/privacy-policy.html" },
+  { id:22, name:"King Calc Watch", handle:"KC Watch", desc:"A calculator and currency converter for Wear OS, built for the Galaxy Watch 8 Classic's round display. Runs standalone on the watch.", cat:"Android Apps", icon:"⌚", github:"#", store:null, firefoxStore:null, status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Calc-Watch/privacy-policy.html" },
+  { id:23, name:"King Audio Trimmer", handle:"Audio Trimmer", desc:"Free, offline audio trimmer, cutter and merger for Android — waveform editor, effects, ringtone maker and video-to-audio.", cat:"Android Apps", icon:"✂️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Audio-Trimmer/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Audio-Trimmer/privacy-policy.html" },
+  { id:24, name:"King Kids Drawing", handle:"Kids Drawing", desc:"A free, offline drawing and coloring app for kids. No ads, no login, no analytics, no tracking.", cat:"Android Apps", icon:"🖍️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Kids-Drawing/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Kids-Drawing/privacy-policy.html" },
+  { id:25, name:"King Sudoku", handle:"King Sudoku", desc:"A free, offline, ad-free Sudoku app — four difficulty levels, daily puzzle, notes mode, stats and streaks.", cat:"Android Apps", icon:"🔢", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Sudoku/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Sudoku/privacy-policy.html" },
+  { id:26, name:"King App Backup", handle:"App Backup", desc:"Back up the apps on your Android phone as APK files into a folder you choose, and restore them later. Free, offline, no ads, no sign-in.", cat:"Android Apps", icon:"💾", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-App-Backup/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-App-Backup/privacy-policy.html" },
+  { id:27, name:"King Compass", handle:"King Compass", desc:"A compass, bubble level and inclinometer in one pitch-black Android app. Free, offline, no ads, no tracking.", cat:"Android Apps", icon:"🧭", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Compass/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Compass/privacy-policy.html" },
+  { id:28, name:"King GPS Camera", handle:"GPS Camera", desc:"An Android camera that burns location, coordinates, altitude and date/time into the photo itself — for site engineers, surveyors and field inspectors.", cat:"Android Apps", icon:"📷", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-GPS-Camera/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-GPS-Camera/privacy-policy.html" },
+  { id:29, name:"King Grid", handle:"King Grid", desc:"Split any photo into a perfect grid — 3×3, 2×2, 2×3 and more — numbered in posting order for Instagram multi-posts and profile grids.", cat:"Android Apps", icon:"🔲", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Grid/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Grid/privacy-policy.html" },
+  { id:30, name:"King PDF Reader", handle:"PDF Reader", desc:"A lightweight, pitch-black PDF reader for Android — continuous scroll, zoom, night mode, bookmarks and recent files. Fully offline.", cat:"Android Apps", icon:"📄", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-PDF-Reader/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-PDF-Reader/privacy-policy.html" },
+  { id:31, name:"King Parking", handle:"King Parking", desc:"Never lose your car again — save your parking spot with GPS, an optional photo and a note, then walk back to it. Free and offline.", cat:"Android Apps", icon:"🅿️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Parking/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Parking/privacy-policy.html" },
+  { id:32, name:"King QR", handle:"King QR", desc:"A fast, private QR code and barcode scanner and generator for Android. No ads, no sign-in, no internet permission.", cat:"Android Apps", icon:"🔳", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-QR/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-QR/privacy-policy.html" },
+  { id:33, name:"King Random", handle:"King Random", desc:"Random numbers, dice, coin flips, a decision spin wheel and a list shuffler in one small, offline Android app.", cat:"Android Apps", icon:"🎲", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Random/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Random/privacy-policy.html" },
+  { id:34, name:"King System App Remover", handle:"App Remover", desc:"A clean, ad-free Android app manager — batch-uninstall apps you installed and see sizes, install dates and last-used dates.", cat:"Android Apps", icon:"🗑️", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-System-App-Remover/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-System-App-Remover/privacy-policy.html" },
+  { id:35, name:"King Travel", handle:"King Travel", desc:"Packing checklists that reset and reuse — a free, offline Android app with trip templates and progress tracking.", cat:"Android Apps", icon:"🧳", github:"#", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Travel-Packing/", status:"testing", opensource:false,privacy:"https://teamexykings.in/King-Travel-Packing/privacy-policy.html" },
+  { id:36, name:"QuickOff", handle:"QuickOff", desc:"A compact power menu widget for Windows 10 and 11 — Hibernate, Sleep, Shut Down, Restart, Lock and Sign Out with a delay timer. No install required.", cat:"Windows Tools", icon:"⚡", github:"https://github.com/yashwanthramsomireddy/Quick-Off", store:null, firefoxStore:null, home:"https://teamexykings.in/Quick-Off/", status:"live", opensource:true,privacy:"https://teamexykings.in/Quick-Off/privacy-policy.html" },
+  { id:37, name:"PurgeKit", handle:"PurgeKit", desc:"A free Windows temp and cache cleaner with a modern dark interface — removes temp files, browser and app caches, logs and old installers in one click.", cat:"Windows Tools", icon:"🧹", github:"https://github.com/yashwanthramsomireddy/Purge-Kit", store:null, firefoxStore:null, home:"https://teamexykings.in/Purge-Kit/", status:"live", opensource:true,privacy:"https://teamexykings.in/Purge-Kit/privacy-policy.html" },
+  { id:38, name:"DebloatKit", handle:"DebloatKit", desc:"Safely disable and uninstall bloatware on Samsung Galaxy phones via ADB from Windows — no root required.", cat:"Windows Tools", icon:"📱", github:"https://github.com/yashwanthramsomireddy/Debloat-Kit", store:null, firefoxStore:null, home:"https://teamexykings.in/Debloat-Kit/", status:"live", opensource:true,privacy:"https://teamexykings.in/Debloat-Kit/privacy-policy.html" },
+  { id:39, name:"King Animated Desktop", handle:"King Desktop", desc:"Animated companions for your Windows desktop — a web-swinging hero, a Labrador, a neon TeamExyKings badge, 61 objects and your own custom text.", cat:"Windows Tools", icon:"🐾", github:"https://github.com/yashwanthramsomireddy/King-Animated-Desktop", store:null, firefoxStore:null, home:"https://teamexykings.in/King-Animated-Desktop/", status:"live", opensource:true,privacy:"https://teamexykings.in/King-Animated-Desktop/privacy-policy.html" },
+  { id:40, name:"Samsung TV Debloat Kit", handle:"TV Debloat", desc:"Debloat tool for Samsung TVs — remove pre-installed apps and tidy up your TV.", cat:"TV Tools", icon:"📺", github:"https://github.com/yashwanthramsomireddy/Samsung-TV-Debloat-Kit", store:null, firefoxStore:null, status:"live", opensource:true },
+  { id:41, name:"Pitch Black Theme", handle:"Telegram Theme", desc:"A true AMOLED pitch-black theme for Telegram Desktop and Telegram for Android. Unofficial and not affiliated with Telegram.", cat:"Telegram Themes", icon:"🌑", github:"https://github.com/yashwanthramsomireddy/Telegram-Android-Win-Pitch-Black-Theme", store:null, firefoxStore:null, home:"https://teamexykings.in/Telegram-Android-Win-Pitch-Black-Theme/", status:"live", opensource:true,privacy:"https://teamexykings.in/Telegram-Android-Win-Pitch-Black-Theme/privacy-policy.html" },
+  { id:42, name:"HR Floor Planning", handle:"HR Floor Plan", desc:"Offline, single-file HTML tool for Sterling's HR team to plan and manage seating/floor layouts.", cat:"Other Tools", icon:"🏢", github:"#", store:null, firefoxStore:null, status:"live", opensource:false },
+  { id:43, name:"HR Salary Application", handle:"HR Salary App", desc:"Single-file HTML salary calculator tool built for Sterling's HR/BI team.", cat:"Other Tools", icon:"💵", github:"#", store:null, firefoxStore:null, status:"live", opensource:false }
 ];
 
 const LEGACY_ICONS = { "Note Series":"📓", "S Series":"⭐", "A Series":"🅰️", "Tab Series":"📟", "Kernels":"⚙️" };
@@ -1200,8 +1214,8 @@ const TEAM = [
 
       this.s = new T.Scene();
       this.cam = new T.PerspectiveCamera(26, 1, 0.1, 300);
-      this.az = this.az0 = this.o.kind === 'crown' ? -0.35 : -0.38;
-      this.po = this.po0 = this.o.kind === 'crown' ? 1.12 : 0.95;
+      this.az = this.az0 = this.o.kind === 'crown' ? -0.35 : -0.3;
+      this.po = this.po0 = this.o.kind === 'crown' ? 1.12 : 1.16;
       this.tgt = new T.Vector3();
       this.goal = new T.Vector3();
       this.zoom = this.zoomGoal = 1;
@@ -1238,7 +1252,13 @@ const TEAM = [
       this.s.add(this.key, this.hemi, this.rim, this.fill);
 
       this.dot = dotTex();
-      this[this.o.kind === 'crown' ? 'crown' : 'tiles']();
+      if (this.o.kind === 'crown') this.crown();
+      else {
+        this.mode = 'bars';
+        this.bars();
+        this.tiles();
+        this.setMode('bars');
+      }
       this.theme(this.o.theme || 'black');
       this.events();
       this.ro = new ResizeObserver(() => this.size());
@@ -1376,15 +1396,70 @@ const TEAM = [
       }
     }
 
+    // ------------------------------------------------------------ projects: one bar per category
+    // Bar height is the number of projects in the category and every category
+    // has its own colour. The count and the name are DOM labels that follow the
+    // bar (see place()). Clicking a bar swaps the chart for that category's tiles.
+    bars() {
+      const items = this.o.items,
+        n = items.length,
+        step = 2.3,
+        bw = 1.5,
+        top = 6,
+        max = Math.max(1, ...items.map((it) => it.count));
+      this.barStep = step;
+      this.barN = n;
+      this.bar = items.map((it, i) => {
+        const h = Math.max(0.55, (top * it.count) / max),
+          g = new T.Group(),
+          col = new T.Color(it.color),
+          cap = col.clone().lerp(new T.Color(0xffffff), 0.22);
+        g.position.set((i - (n - 1) / 2) * step, 0, 0);
+        this.s.add(g);
+        const bm = this.std(col, { roughness: 0.42, metalness: 0, clearcoat: 0.25, envMapIntensity: 0.22, emissive: col, emissiveIntensity: 0.42 }),
+          cm = this.std(cap, { roughness: 0.34, metalness: 0, clearcoat: 0.25, envMapIntensity: 0.22, emissive: cap, emissiveIntensity: 0.5 });
+        const b = this.mesh(slab(bw, bw, h - 0.16, 0.22, 0.04), bm, 0, 0, 0, g),
+          c = this.mesh(slab(bw, bw, 0.16, 0.22, 0.045), cm, 0, h - 0.16, 0, g),
+          halo = this.disc(col, 0, 0.03, 0, 2.8, 0.4, g);
+        [b, c].forEach((m) => {
+          m.userData.i = i;
+        });
+        const val = document.createElement('div'),
+          nm = document.createElement('div');
+        val.className = 'barval';
+        val.textContent = it.count;
+        nm.className = 'barname';
+        nm.textContent = it.name;
+        val.style.setProperty('--c', it.css);
+        nm.style.setProperty('--c', it.css);
+        this.host.append(val, nm);
+        return { g, b, c, bm, cm, halo, h, bw, x: g.position.x, s: 0.001, val, nm };
+      });
+    }
+
+    // Switch between the category chart ('bars') and one category's project tiles ('tiles').
+    setMode(mode, idx) {
+      this.mode = mode;
+      this.sel = -1;
+      this.hover = -1;
+      if (mode === 'bars') {
+        this.fit = 22;
+        this.base = new T.Vector3(0, 2.7, 0);
+        this.platform(this.barN * this.barStep + 1.5, 6.4);
+        if (this.tile) this.tile.forEach((t) => (t.on = false));
+        this.size();
+      } else {
+        this.base = new T.Vector3(0, 0.9, 0);
+        this.show(idx);
+      }
+      this.home();
+    }
+
     // ------------------------------------------------------------ projects: the tiles
     tiles() {
-      this.fit = 17.5;
-      this.base = new T.Vector3(0, 0.9, 0);
-      this.platform(13, 9);
-      const n = this.o.items.length;
       const bodyG = slab(1.04, 1.04, 0.54, 0.2, 0.035),
         capG = slab(1.04, 1.04, 0.14, 0.2, 0.045);
-      this.tile = this.o.items.map((it, i) => {
+      this.tile = this.o.tiles.map((it, i) => {
         const g = new T.Group();
         this.s.add(g);
         const col = STATUS[it.status] || STATUS.soon;
@@ -1399,7 +1474,6 @@ const TEAM = [
         g.visible = false;
         return { g, b, c, bm, cm, halo, col, x: 0, z: 0, on: false, y: 0, s: 0.001 };
       });
-      this.show(this.o.items.map((_, i) => i));
     }
 
     // Lay the given tiles out in a centred grid and hide the rest.
@@ -1447,11 +1521,14 @@ const TEAM = [
       this.zoomGoal = Math.max(0.75, Math.min(2.2, this.zoomGoal * f));
     }
     home() {
-      this.az0 = this.o.kind === 'crown' ? -0.35 : -0.38;
-      this.po0 = this.o.kind === 'crown' ? 1.12 : 0.95;
+      const c = this.o.kind === 'crown',
+        tl = this.mode === 'tiles';
+      this.az0 = c ? -0.35 : tl ? -0.38 : -0.3;
+      this.po0 = c ? 1.12 : tl ? 0.95 : 1.16;
       this.zoomGoal = 1;
     }
     hits() {
+      if (this.mode === 'bars') return this.bar.flatMap((t) => [t.b, t.c]);
       return this.tile ? this.tile.filter((t) => t.on).flatMap((t) => [t.b, t.c]) : [];
     }
     pick(e) {
@@ -1527,7 +1604,7 @@ const TEAM = [
       L(el, 'pointerup', (e) => {
         if (d && !d[4]) {
           const i = this.pick(e);
-          if (i >= 0 && this.o.onPick) this.o.onPick(i);
+          if (i >= 0 && this.o.onPick) this.o.onPick(this.mode, i);
         }
         d = null;
         el.style.cursor = 'grab';
@@ -1552,9 +1629,10 @@ const TEAM = [
       // Desktop sits further back than it used to (the stage was overpowering the
       // page, especially on ultrawide); phones are unchanged. Capping the aspect
       // divisor at 1.5 is what keeps a 3440px monitor from zooming the stage in.
-      const fit = wide ? this.fit * (crown ? 1.16 : 0.88) : this.fit * (crown ? 0.92 : 0.86);
+      const fit = wide ? this.fit * (crown ? 1.16 : 0.88) : this.fit * (crown ? 0.92 : 0.78);
       this.dist = fit / (2 * Math.tan((13 * Math.PI) / 180)) / Math.min(wide ? 1.5 : 1.0, w / h);
-      if (this.o.kind === 'tiles' && wide) this.cam.setViewOffset(w, h, w * 0.03, h * 0.03, w, h);
+      if (this.mode === 'bars' && wide) this.cam.setViewOffset(w, h, w * 0.1, h * 0.02, w, h);
+      else if (this.mode === 'tiles' && wide) this.cam.setViewOffset(w, h, w * 0.03, h * 0.03, w, h);
       else if (this.o.kind === 'crown') this.cam.setViewOffset(w, h, wide ? -w * 0.19 : 0, h * (wide ? 0.04 : 0.33), w, h);
       else this.cam.clearViewOffset();
       this.cam.updateProjectionMatrix();
@@ -1588,6 +1666,19 @@ const TEAM = [
         });
       }
 
+      if (this.bar) {
+        const bm = this.mode === 'bars';
+        this.bar.forEach((q, i) => {
+          const hv = bm && i === this.hover,
+            d0 = still ? 0 : Math.min(1, 0.15 + i * 0.1);
+          q.s += (((bm && t > d0) ? 1 : 0.001) - q.s) * e * 0.7;
+          q.g.scale.set(1, Math.max(0.001, q.s), 1);
+          q.g.visible = q.s > 0.01;
+          q.bm.emissiveIntensity = 0.42 + (hv ? 0.2 : 0);
+          q.cm.emissiveIntensity = 0.5 + (hv ? 0.25 : 0);
+          q.halo.material.opacity = (hv ? 0.75 : 0.35) * this.th.glow;
+        });
+      }
       if (this.tile) {
         this.tile.forEach((q, i) => {
           const want = q.on ? 1 : 0.001,
@@ -1605,10 +1696,33 @@ const TEAM = [
         });
       }
       this.r.render(this.s, this.cam);
-      if (this.tile) this.place();
+      if (this.bar) {
+        if (this.mode === 'bars') this.place();
+        else this.placeTile();
+      }
+    }
+    // Keep each bar's count pill above it and its name on the platform in front.
+    place() {
+      if (this.o.labelEl) this.o.labelEl.style.visibility = 'hidden';
+      const v = new T.Vector3();
+      this.bar.forEach((q, i) => {
+        const vis = this.mode === 'bars' && q.s > 0.05;
+        q.val.style.visibility = q.nm.style.visibility = vis ? 'visible' : 'hidden';
+        if (!vis) return;
+        v.set(q.x, q.h * q.s + 0.45, 0).project(this.cam);
+        const vx = ((v.x + 1) / 2) * this.w,
+          vy = ((1 - v.y) / 2) * this.h;
+        q.val.style.transform = 'translate(' + (vx - q.val.offsetWidth / 2).toFixed(1) + 'px,' + (vy - q.val.offsetHeight).toFixed(1) + 'px)';
+        // on phones the names are staggered front/back so neighbours don't collide
+        v.set(q.x, 0, q.bw / 2 + 1.3 + (i % 2 ? (this.w < 600 ? 1.5 : 1.2) : 0)).project(this.cam);
+        const nx = ((v.x + 1) / 2) * this.w,
+          ny = ((1 - v.y) / 2) * this.h;
+        q.nm.style.transform = 'translate(' + (nx - q.nm.offsetWidth / 2).toFixed(1) + 'px,' + (ny - q.nm.offsetHeight / 2).toFixed(1) + 'px)';
+      });
     }
     // Put the floating name pill over whichever tile is hovered or selected.
-    place() {
+    placeTile() {
+      this.bar.forEach((q) => (q.val.style.visibility = q.nm.style.visibility = 'hidden'));
       const el = this.o.labelEl;
       if (!el) return;
       const i = this.hover >= 0 ? this.hover : this.sel;
@@ -1633,6 +1747,7 @@ const TEAM = [
       this.on.forEach(([t, n, f]) => t.removeEventListener(n, f));
       this.r.dispose();
       this.r.domElement.remove();
+      if (this.bar) this.bar.forEach((q) => { q.val.remove(); q.nm.remove(); });
     }
   }
 
@@ -1648,7 +1763,21 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const legacyGroups = Object.keys(LEGACY);
 const totalBuilds = legacyGroups.reduce((s, g) => s + LEGACY[g].reduce((n, d) => n + d.builds.length, 0), 0);
 const totalDevices = legacyGroups.reduce((s, g) => s + LEGACY[g].length, 0);
-const CATS = [...new Set(PROJECTS.map((p) => p.cat))];
+const CAT_ORDER = ['Android Apps', 'Browser Extensions', 'Windows Tools', 'TV Tools', 'Telegram Themes', 'Other Tools'];
+const CATS = [...CAT_ORDER.filter((c) => PROJECTS.some((p) => p.cat === c)), ...new Set(PROJECTS.map((p) => p.cat).filter((c) => !CAT_ORDER.includes(c)))];
+const CAT_COLOR = {
+  'Android Apps': '#1f6fff',
+  'Browser Extensions': '#b043ff',
+  'Windows Tools': '#00c8ff',
+  'TV Tools': '#ff2d8a',
+  'Telegram Themes': '#00dd9a',
+  'Other Tools': '#ff7a2b'
+};
+const catColor = (c) => CAT_COLOR[c] || '#7f8bad';
+const catStat = (c) => {
+  const l = PROJECTS.filter((p) => c === 'all' || p.cat === c);
+  return { n: l.length, live: l.filter((p) => p.status === 'live').length, test: l.filter((p) => p.status === 'testing').length, soon: l.filter((p) => p.status === 'soon').length };
+};
 
 /* ═══════════════════════════════ CARD TILT ═══════════════════════════════ */
 function flatten(e) {
@@ -1771,11 +1900,17 @@ const STATUS_CLASS = { live: 'status-live', testing: 'status-testing', soon: 'st
 // same colours the 3D tiles are capped in, so the key reads as the stage does
 const STATUS_COLOR = { live: '#22c55e', testing: '#f59e0b', soon: '#7f8bad' };
 
-// Only show a key for the statuses that actually exist in the data.
-document.getElementById('stageLegend').innerHTML = ['live', 'testing', 'soon']
-  .filter((k) => PROJECTS.some((p) => p.status === k))
-  .map((k) => `<span style="color:${STATUS_COLOR[k]}"><i style="background:${STATUS_COLOR[k]}"></i>${STATUS_TEXT[k]}</span>`)
-  .join('');
+const legendEl = document.getElementById('stageLegend');
+function setLegend(tab) {
+  if (tab === 'all') {
+    legendEl.innerHTML = CATS.map((c) => `<span style="color:${catColor(c)}"><i style="background:${catColor(c)}"></i>${c}</span>`).join('');
+  } else {
+    legendEl.innerHTML = ['live', 'testing', 'soon']
+      .filter((k) => PROJECTS.some((p) => p.cat === tab && p.status === k))
+      .map((k) => `<span style="color:${STATUS_COLOR[k]}"><i style="background:${STATUS_COLOR[k]}"></i>${STATUS_TEXT[k]}</span>`)
+      .join('');
+  }
+}
 
 // Every real link a project has. A public repo can exist before the project is
 // "live", so links are never gated on status.
@@ -1813,7 +1948,7 @@ function makeProjectCardHTML(p) {
 const tabsEl = document.getElementById('projectTabs');
 tabsEl.innerHTML =
   `<button class="tab-btn ghost active" data-tab="all">All<span class="n">${PROJECTS.length}</span></button>` +
-  CATS.map((c) => `<button class="tab-btn ghost" data-tab="${c}">${c}<span class="n">${PROJECTS.filter((p) => p.cat === c).length}</span></button>`).join('');
+  CATS.map((c) => `<button class="tab-btn ghost" data-tab="${c}"><i class="cdot" style="background:${catColor(c)}"></i>${c}<span class="n">${PROJECTS.filter((p) => p.cat === c).length}</span></button>`).join('');
 
 const listEl = document.getElementById('projectsList');
 function renderProjects(filter) {
@@ -1828,23 +1963,27 @@ function renderProjects(filter) {
     listEl.innerHTML = items.map(makeProjectCardHTML).join('');
   }
   if (scene3D) {
-    const idx = PROJECTS.map((p, i) => i).filter((i) => filter === 'all' || PROJECTS[i].cat === filter);
-    scene3D.show(idx);
-    // a project that has just been filtered out shouldn't stay open in the panel
-    if (idx.indexOf(scene3D.sel) < 0) {
-      scene3D.select(-1);
-      showPanel(-1);
-    }
+    if (filter === 'all') scene3D.setMode('bars');
+    else scene3D.setMode('tiles', PROJECTS.map((p, i) => i).filter((i) => PROJECTS[i].cat === filter));
   }
+  setLegend(filter);
+  showPanel(filter);
+}
+
+function setTab(tab) {
+  const btn = [...tabsEl.querySelectorAll('.tab-btn')].find((b) => b.dataset.tab === tab);
+  if (!btn) return;
+  tabsEl.querySelectorAll('.tab-btn').forEach((b) => {
+    b.classList.toggle('active', b === btn);
+    b.classList.toggle('key', b === btn);
+    b.classList.toggle('ghost', b !== btn);
+  });
+  renderProjects(tab);
 }
 
 tabsEl.addEventListener('click', (e) => {
   const btn = e.target.closest('.tab-btn');
-  if (!btn) return;
-  tabsEl.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-  tabsEl.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('key', b === btn));
-  tabsEl.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('ghost', b !== btn));
-  renderProjects(btn.dataset.tab);
+  if (btn) setTab(btn.dataset.tab);
 });
 
 /* ═══════════════════════════════ 3D STAGES ═══════════════════════════════ */
@@ -1853,19 +1992,48 @@ let scene3D = null,
 const panelEl = document.getElementById('tilePanel'),
   labelEl = document.getElementById('tileLabel');
 
-function showPanel(i) {
-  const p = PROJECTS[i];
-  if (!p) {
-    panelEl.innerHTML = `<div class="kind">Projects</div><div class="big">${PROJECTS.length} tools, one team</div><p class="pdesc">Drag to turn the stage. Tap any tile to open that project here.</p>`;
+function showPanel(tab) {
+  const all = tab === 'all' || !tab,
+    st = catStat(all ? 'all' : tab),
+    share = ((st.n / PROJECTS.length) * 100).toFixed(1);
+  const status = [st.live ? st.live + ' live' : '', st.test ? st.test + ' in closed testing' : '', st.soon ? st.soon + ' soon' : ''].filter(Boolean).join(' · ');
+  if (all) {
+    panelEl.innerHTML =
+      `<div class="kind">Overview</div><div class="big">${PROJECTS.length} projects, one team</div>` +
+      `<div class="stats2"><div><b>${CATS.length}</b><small>Categories</small></div><div><b>${st.live}</b><small>Live</small></div></div>` +
+      `<p class="pdesc">${status}. Tap a bar to see every project in that category. Drag to turn the chart.</p>`;
     return;
   }
+  panelEl.innerHTML =
+    `<div class="kind">Category</div><div class="big">${tab}</div>` +
+    `<div class="stats2"><div><b>${st.n}</b><small>Projects</small></div><div><b>${share}%</b><small>Share</small></div></div>` +
+    `<p class="pdesc">${status}. Tap a tile to open it here.</p>` +
+    `<div class="pnav"><button class="ghost" type="button" data-act="prev">Previous</button><button class="ghost" type="button" data-act="next">Next</button><button class="key" type="button" data-act="all">All categories</button></div>`;
+}
+function showProject(i) {
+  const p = PROJECTS[i];
+  if (!p) return;
   panelEl.innerHTML =
     `<div class="kind">${p.cat} · ${STATUS_TEXT[p.status] || 'Soon'}</div>` +
     `<div class="big">${p.icon} ${p.name}</div>` +
     `<p class="pdesc">${p.desc}</p>` +
-    `<div class="plinks">${linkHTML(p)}</div>`;
+    `<div class="plinks">${linkHTML(p)}</div>` +
+    `<div class="pnav" style="margin-top:10px"><button class="ghost" type="button" data-act="unpick">Back to ${p.cat}</button></div>`;
 }
-showPanel(-1);
+panelEl.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const cur = tabsEl.querySelector('.tab-btn.active').dataset.tab,
+    i = CATS.indexOf(cur);
+  if (b.dataset.act === 'prev') setTab(CATS[(i < 0 ? 0 : i - 1 + CATS.length) % CATS.length]);
+  else if (b.dataset.act === 'next') setTab(CATS[(i + 1) % CATS.length]);
+  else if (b.dataset.act === 'all') setTab('all');
+  else if (b.dataset.act === 'unpick') {
+    scene3D.select(-1);
+    showPanel(cur);
+  }
+});
+showPanel('all');
 
 try {
   heroScene = new TEKScene(document.getElementById('heroStage'), { kind: 'crown', theme: 'black' });
@@ -1874,18 +2042,22 @@ try {
 }
 try {
   scene3D = new TEKScene(document.getElementById('projectStage'), {
-    kind: 'tiles',
+    kind: 'bars',
     theme: 'black',
-    items: PROJECTS.map((p) => ({ status: p.status })),
+    items: CATS.map((c) => ({ name: c, count: catStat(c).n, color: catColor(c), css: catColor(c) })),
+    tiles: PROJECTS.map((p) => ({ status: p.status })),
     labelEl: labelEl,
     onLabel: (i) => {
       const p = PROJECTS[i];
       labelEl.querySelector('em').textContent = p.icon;
       labelEl.querySelector('span').textContent = p.name;
     },
-    onPick: (i) => {
-      scene3D.select(i);
-      showPanel(i);
+    onPick: (mode, i) => {
+      if (mode === 'bars') setTab(CATS[i]);
+      else {
+        scene3D.select(i);
+        showProject(i);
+      }
     }
   });
 } catch (err) {
@@ -1898,8 +2070,10 @@ const cam = (id, fn) => {
 };
 cam('camIn', (s) => s.zoomBy(1.2));
 cam('camOut', (s) => s.zoomBy(1 / 1.2));
-cam('camTurn', (s) => s.turn(0.6));
-cam('camHome', (s) => s.home());
+document.getElementById('camTurn').addEventListener('click', () => {
+  setTab('all');
+  if (scene3D) scene3D.home();
+});
 
 renderProjects('all');
 document.querySelector('.tab-btn.active').classList.replace('ghost', 'key');

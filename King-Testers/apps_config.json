@@ -1,6 +1,6 @@
 {
-  "configVersion": 2,
-  "updatedAt": "2026-12-19",
+  "configVersion": 3,
+  "updatedAt": "2026-12-27",
   "apps": [
     {
       "name": "King Calc - Calculator",
@@ -11,6 +11,7 @@
       "optInLink": "",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Open the app and run a few basic calculations",
@@ -30,6 +31,7 @@
       "optInLink": "",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": false,
       "enabled": true,
       "checklist": [
         "Sign in (email, Google or Microsoft) and reach the home screen",
@@ -49,6 +51,7 @@
       "optInLink": "",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Create a property and work through the document checklist",
@@ -67,6 +70,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingplayer",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Play a local audio file and a local video file",
@@ -85,6 +89,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinglog",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": false,
       "enabled": true,
       "checklist": [
         "Add a bank account, a card and a WiFi/password entry, then reopen them",
@@ -103,6 +108,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.dreamloop",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": false,
       "enabled": true,
       "checklist": [
         "Sign in with Google and reach the home screen",
@@ -121,6 +127,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingcraft",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Merge and split a PDF",
@@ -139,6 +146,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingpdfreader",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Open a PDF from files and from another app's share",
@@ -157,6 +165,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingaudiotrimmer",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Import an audio file and trim it",
@@ -175,6 +184,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsix",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": false,
       "enabled": true,
       "checklist": [
         "Sign in with Google",
@@ -193,6 +203,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinginfo",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Check every section reads correct values for your device",
@@ -211,6 +222,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingbrowser",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Open a few sites and check page rendering",
@@ -229,6 +241,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingqr",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Scan a QR code and a barcode",
@@ -247,6 +260,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingcolorpicker",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Grant camera permission and pick a colour under the crosshair",
@@ -265,6 +279,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinggpscamera",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Grant camera and location, then take a stamped photo",
@@ -283,6 +298,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsudoku",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Play one puzzle at each difficulty",
@@ -301,6 +317,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingkidsdrawing",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Draw with a few brushes and colours",
@@ -319,6 +336,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingrandom",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Roll dice, flip a coin and spin the wheel",
@@ -337,6 +355,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingcompass",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Calibrate and check the heading against a known direction",
@@ -355,6 +374,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingtravelcheck",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Create a trip and use a packing preset",
@@ -373,6 +393,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingparking",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Save a parking spot with location permission granted",
@@ -391,6 +412,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingappbackup",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": false,
       "enabled": true,
       "checklist": [
         "Back up one app's APK to storage",
@@ -409,6 +431,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsystemappremover",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": false,
       "enabled": true,
       "checklist": [
         "Browse the installed app list and search it",
@@ -427,6 +450,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinggrid",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Split a photo into a 3x3 grid",
@@ -445,6 +469,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingreel",
       "latestVersionCode": 0,
       "latestVersionName": "",
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Make a collage from several photos and save it",

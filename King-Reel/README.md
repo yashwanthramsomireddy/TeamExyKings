@@ -9,7 +9,7 @@ A TeamExyKings app by Yashwanth Ram Somireddy. **Private repository - not open s
 
 ## Status
 
-**Version 2.0.2 - the reel release.**
+**Version 2.1.0 - the reel release.**
 
 1.x was a photo collage app. 2.0 keeps all of that and adds the timeline, video import,
 music and MP4 export. A single-collage project still exports as a JPEG or PNG exactly as
@@ -17,7 +17,7 @@ before.
 
 ---
 
-## What's in 2.0.2
+## What's in 2.1.0
 
 | Area | What it does |
 | --- | --- |
@@ -25,7 +25,7 @@ before.
 | Photo scenes | 1-6 photos, 21 layouts, per-cell zoom and pan, swap, spacing, corners, borders, four backgrounds. Per-scene duration and a Ken Burns move. |
 | Video scenes | 4K H.264/HEVC import, trim, 0.25x-4x speed, mute or volume, audio extraction. |
 | Reframe | Keyframed crop from landscape to vertical, so the crop can follow the action. |
-| Video in collage | One cell of a collage can play a looping clip. |
+| Video in collage | One cell can hold a clip, exported as its first frame. |
 | Transitions | Cut, fade (through black), slide, zoom, with an adjustable length. |
 | Looks | Cinematic, Moody, Matte, Golden Hour, Mono, Vivid with a strength slider - on photos **and** video. |
 | Manual tools | Brightness, contrast, saturation, warmth, tint, sharpen, vignette, grain, fade. |
@@ -103,15 +103,19 @@ analytics, advertising or crash-reporting SDK. No font files and no audio are bu
 
 ## Permissions
 
-Three, all **install-time only**. None of them produces a runtime prompt.
+Two, both **install-time only**. Neither produces a runtime prompt.
 
 ```
 FOREGROUND_SERVICE
-FOREGROUND_SERVICE_DATA_SYNC
 FOREGROUND_SERVICE_MEDIA_PROCESSING
 ```
 
 They exist so a video export survives leaving the editor or locking the screen.
+`mediaProcessing` is the foreground service type Android 14 added for exactly this -
+time-consuming work on media assets, such as transcoding. Below API 34 there is no typed
+permission, so `ExportService` calls the untyped `startForeground()` there; that is why
+`FOREGROUND_SERVICE_DATA_SYNC` is **not** declared. One fewer permission is also one fewer
+Play Console declaration to justify.
 
 * Photos, clips and audio come from the system pickers - no media permission.
 * Exports are written through MediaStore - no storage permission on API 29+.
@@ -194,8 +198,7 @@ Nothing below is broken; these are the things not built yet, with the reason.
 | --- | --- |
 | Playback preview of the whole reel | Media3's `CompositionPlayer` is still experimental. The preview shows the current scene; video scenes scrub frame by frame. Export to watch it end to end. |
 | True cross dissolve between scenes | Needs two clips decoding and blending at once. FADE goes through black instead. |
-| More than one moving cell per collage | The multi-input compositor is the riskiest path in the export; capped at one until that one is proven on-device. |
-| Rounded or diagonal moving cells | The moving cell is composited as a rectangle, so it ignores corner radius and polygon clipping. Still photos in the same collage keep both. |
+| Moving video inside a collage cell | A cell can hold a clip, but it is rendered as the clip's first frame. Compositing live video into one cell needs Media3's multi-input `VideoCompositorSettings`, whose signature differs between 1.5 and 1.6; it was pulled rather than guessed at a third time. Add the clip as its own scene to get movement. |
 | Glow on video scenes | Glow is a bright-pass bloom built from an offscreen render of a still. Photo scenes only. |
 | Bundled royalty-free music pack | The picker, pack structure and `docs/music-licenses.md` are ready. No CC0 tracks have been sourced yet - most "free music" licences forbid redistributing the file, which bundling in an APK is. |
 | Bundled OFL fonts for text overlays | Text uses the fonts already on the device, so nothing is licensed or shipped. Drop-in fonts can be added later. |
@@ -215,7 +218,7 @@ child-data-notice.html, cookies-notice.html
 docs/play-assets/      512 icon + 1024x500 feature graphic
 docs/store-assets/     Play listing copy, screenshot and feature-graphic plans
 docs/music-licenses.md
-README.md, CHANGELOG.md, RELEASE_NOTES_2.0.2.md
+README.md, CHANGELOG.md, RELEASE_NOTES_2.1.0.md
 ```
 
 ---

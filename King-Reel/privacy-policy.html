@@ -26,7 +26,7 @@
 <div class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="meta">King Reel for Android &nbsp;·&nbsp; version 2.0.2 &nbsp;·&nbsp; last updated 24 December 2026</p>
+  <p class="meta">King Reel for Android &nbsp;·&nbsp; version 2.1.0 &nbsp;·&nbsp; last updated 24 December 2026</p>
 
   <div class="card">
     <p style="margin:0">
@@ -84,12 +84,12 @@
 
   <h2>Permissions</h2>
   <p>
-    King Reel declares three permissions, and <strong>none of them ever prompts you</strong>.
+    King Reel declares two permissions, and <strong>neither of them ever prompts you</strong>.
     They are install-time permissions, which Android grants automatically and which give the
     app no access to your data or your network:
   </p>
   <ul>
-    <li><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code> and <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code> - these let a video export keep running when you leave the editor or lock the screen. Without them Android would kill the encode partway through.</li>
+    <li><code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code> - these let a video export keep running when you leave the editor or lock the screen. Without them Android would kill the encode partway through. Media processing is the category Android provides for exactly this: time-consuming work on media files, such as converting video.</li>
   </ul>
   <p>And what it deliberately does <em>not</em> declare:</p>
   <ul>
@@ -140,8 +140,8 @@
   <p>
     If a future version of King Reel changes what it stores or what it can reach, this page
     will be updated along with that release, and the date at the top will change. Version
-    2.0.0 added video, music and the three foreground-service permissions described above;
-    it added no network access and no data collection.
+    2.0.0 added video and music, and 2.0.4 settled on the two foreground-service permissions
+    described above; no version has added network access or data collection.
   </p>
 
   <footer>

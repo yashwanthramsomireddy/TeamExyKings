@@ -2,16 +2,13 @@
 
 ---
 
-## v4.2.2 — 2026-12-26
+## v4.2.3 — 2026-12-29
 
 ### Changed
 
-- **Category names no longer overlap.** The names under the bars now alternate between a front and a back
-  row on every screen size, so neighbouring chips never sit on top of each other, and the platform is a
-  little deeper to hold them.
-- **The rotate button is now the reset button.** It sets the tab to All and resets the chart view, from any
-  category or project. The turn-the-view action and the separate reset button are gone, so the stage has
-  three buttons: zoom in, zoom out, reset to All.
+- **King Fill and King Break are live.** Both cards now show a green Live badge and a Chrome Store button
+  (Firefox Add-ons buttons will follow when those listings go up). The 3D chart's live count updates by
+  itself.
 
 ### Notes
 

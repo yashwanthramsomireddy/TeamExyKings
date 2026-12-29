@@ -13,6 +13,7 @@ Free, no ads, no login, no telemetry, no remote code.
 | Firefox minimums | 140 desktop, 142 Android |
 | Contact | Yashwanthramsomireddy@gmail.com |
 | Source | Private repository. This extension is **not** open source. |
+| Licence | Proprietary, All Rights Reserved — see `LICENSE` |
 
 ---
 
@@ -202,6 +203,7 @@ index.html                 Product page
 privacy-policy.html        Privacy policy
 terms-of-service.html      Terms
 README.md                  This file
+LICENSE                    Proprietary, All Rights Reserved
 CHANGELOG.md               Latest version only
 RELEASE_NOTES_1.0.0.md     Release notes and submission checklist
 docs/store_description.txt Store copy, single purpose, permission justifications

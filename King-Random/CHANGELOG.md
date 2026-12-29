@@ -5,17 +5,15 @@ All notable changes to King Random are recorded here.
 > The in-app changelog (About → Changelog) keeps every version ever released.
 > This file is trimmed to the latest version only.
 
-## [1.2.3] — 25 December 2026
+## [1.2.4] — 28 December 2026
 
-versionCode 6.
-
-### Added
-- **Double back to exit** — pressing back a second time while the "Exit King Random?" popup is
-  showing closes the app. "No, stay" and tapping outside still keep it open. The popup now carries
-  a small "press back again to exit" tip.
-- FAQ "Using the app" section: closing the app, the big dice view, contacting support.
+versionCode 7.
 
 ### Changed
-- Release build now sets `isDebuggable = false` explicitly (it was already the default).
-- Privacy policy (last updated 25 Dec 2026) spells out what the pre-filled support email contains.
-- Website lists the full-screen dice view, FAQ and Support button.
+- **All popups** (Changelog, Credits, Update available, Exit) share one look: pitch-black
+  background, 1 dp white outline, white text — in every theme, including Light.
+- **Exit popup** now reads "Exit App?" / "Are you sure you want to close the application?" with
+  **No, Stay** and **Yes, Exit** side by side. Pressing back while it is showing still closes the
+  app.
+- New `FitText` component: popup titles, popup/action button labels and the exit message stay on
+  one line and shrink (down to 10 sp) if the screen is narrow or the system font is large.

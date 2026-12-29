@@ -4,22 +4,22 @@ All notable changes to King App Backup are recorded here.
 Only the latest released version is kept in this file; the full history lives in the app's
 Changelog dialog (About → Changelog).
 
-## [2.2.0] — 25 December 2026
+## [2.2.1] — 28 December 2026
 
-**versionCode 8 · versionName 2.2.0**
-
-### Added
-- **Double back to exit:** on the "Exit app?" box, pressing back again closes the app. Tapping
-  outside the box no longer dismisses it, so only a deliberate second back press (or Yes, exit)
-  closes the app; No, stay keeps you in.
-- FAQ entry "How do I close the app?".
+**versionCode 9 · versionName 2.2.1**
 
 ### Changed
-- Privacy policy (dated 25 December 2026): documents the Support / Contact email (device details
-  go out only if you press send) and that `.apks` archives appear only when "Back up split APKs"
-  is on.
-- Website home page no longer says App Bundles are archived as `.apks` by default.
-- Release build sets `isDebuggable = false` explicitly.
+- **One dialog for every pop-up** (`KingDialog`): Exit, Update, Theme, Credits and Changelog all
+  use a pitch-black (theme background) fill with a 1 dp outline in the text colour — white on
+  Pitch Black and Dark, black on Light.
+- **Exit pop-up wording:** "Exit App?" / "Are you sure you want to close the application?" with
+  **No, Stay** and **Yes, Exit**. Pressing back while it is showing closes the app; tapping
+  outside it does nothing.
+- **Update pop-up** reads "Update Available" / "A new version is on Google Play." (Update / Later).
+- **No broken text:** titles, buttons, short messages, empty-state titles and Settings row titles
+  are single-line and shrink to fit (`FitText`) instead of wrapping on narrow screens or large
+  font sizes. Long explanatory paragraphs (FAQ, changelog notes, Settings descriptions) still wrap,
+  by necessity.
 
-### Also in this build (from 2.1.2)
-- Icon cache capped at about 6 MB and emptied when the UI is hidden; readable crash traces.
+### Also in this build (from 2.2.0 and 2.1.2)
+- Double-back exit, lower icon-cache memory, readable crash traces, updated privacy policy.

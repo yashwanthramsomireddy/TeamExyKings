@@ -10,8 +10,12 @@ Free · no ads · no login · no telemetry · no remote code · works fully offl
 - Firefox add-on ID: `kingdevkit@teamexykings.in`
 - Website: https://teamexykings.in
 - Support: Yashwanthramsomireddy@gmail.com
+- Privacy policy: https://teamexykings.in/King-Dev-Kit/privacy-policy.html
+- Terms of service: https://teamexykings.in/King-Dev-Kit/terms-of-service.html
 
-> This repository is **private and proprietary**. King Dev Kit is not open source.
+> This repository is **private and proprietary**. King Dev Kit is **not open source** —
+> see `LICENSE` (All Rights Reserved). On AMO, pick a custom/proprietary licence, not one of the
+> open-source presets.
 
 ---
 
@@ -204,6 +208,7 @@ docs/                      Store copy and store art
 index.html                 About page (also opened from the About tab)
 privacy-policy.html        Privacy policy
 terms-of-service.html      Terms
+LICENSE                    Proprietary, All Rights Reserved
 CHANGELOG.md               Latest version only
 RELEASE_NOTES_1.1.1.md     Store "what's new" text
 ```
@@ -245,7 +250,9 @@ zip -r ../upload.zip . -x "docs/*" "*.md" "*.git*"
 ```
 
 What must be in the uploaded zip: `manifest.json`, `background.js`, `popup.html`, `fulltab.html`,
-`index.html`, `privacy-policy.html`, `terms-of-service.html`, `css/`, `js/`, `icons/`.
+`index.html`, `privacy-policy.html`, `terms-of-service.html`, `css/`, `js/`, `icons/`. `LICENSE`
+has no extension, so that command keeps it in the upload — which is what you want; both stores are
+fine with it and it states the terms inside the package.
 
 ---
 

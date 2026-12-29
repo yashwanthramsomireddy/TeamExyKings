@@ -7,7 +7,7 @@ gallery, numbered in the order it should be posted. Built for Instagram multi-po
 grids. Free forever, no ads, no subscription, no login, fully offline.
 
 **Package:** `com.teamexykings.kinggrid`
-**Current version:** 1.1.1 (versionCode 3)
+**Current version:** 1.1.3 (versionCode 5)
 **Brand:** TeamExyKings
 
 ---
@@ -32,7 +32,7 @@ grids. Free forever, no ads, no subscription, no login, fully offline.
 - **Share all tiles** at once, or open the set in the gallery.
 - **Update notices** — About shows whether a newer version is live, and Home announces each new
   version once. Uses Google's Play In-App Updates library; King Grid makes no network calls itself.
-- **Exit confirmation** — a back press on Home asks before closing. Can be turned off in Settings.
+- **Exit confirmation** — a back press on Home asks before closing; a second back press exits, and an outside tap does nothing. Can be turned off in Settings.
 - **No runtime permissions on Android 10+** — the system photo picker and MediaStore do the work.
 
 ## Tech stack
@@ -78,7 +78,7 @@ privacy-policy.html
 terms-of-service.html
 README.md
 CHANGELOG.md
-RELEASE_NOTES_1.1.1.md
+RELEASE_NOTES_1.1.3.md
 STORE_LISTING.md
 LICENSE
 docs/store-assets/  play_icon_512.png · play_feature_graphic_1024x500.png

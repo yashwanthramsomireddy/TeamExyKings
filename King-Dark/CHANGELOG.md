@@ -3,10 +3,19 @@
 All notable changes to King Dark. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.1] - 2026-12-25
+## [1.1.2] - 2026-12-29
 
-Dark by default, and it stays that way. (Supersedes 1.1.0, which was never
-published to a store — everything below is new since 1.0.0.)
+Dark by default, and it stays that way. (Supersedes 1.1.0 and 1.1.1, neither of
+which was published to a store — everything below is new since 1.0.0.)
+
+### Housekeeping
+
+- Store name shortened to **King Dark - Dark Mode for Site**, used on both
+  stores and in both manifests.
+- Added `LICENSE` — All Rights Reserved. King Dark is proprietary and closed
+  source; the file spells out what use is permitted and what is not.
+- Privacy policy URL corrected to
+  `https://teamexykings.in/King-Dark/privacy-policy.html` in the store copy.
 
 ### Popup layout
 

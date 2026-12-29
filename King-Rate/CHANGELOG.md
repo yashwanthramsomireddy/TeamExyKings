@@ -2,15 +2,20 @@
 
 All notable changes to King Rate. This file keeps the latest version only.
 
-## [1.1.1] — 25 December 2026
+## [1.1.3] — 29 December 2026
+
+### Added
+- `LICENSE` — All Rights Reserved. Covers the source, design, icons and graphics; permits
+  installing and using the published extension but grants no rights in the source code; also
+  states the trademark position, the no-third-party-code fact, the rate-data disclaimer, no
+  warranty, and Indian governing law. It is packaged into the store zip (it has no `.md` or
+  `.txt` extension, so the build's documentation exclusions do not catch it), which is
+  deliberate — anyone who unzips the published extension sees the rights notice.
 
 ### Fixed
-- Scrollbars were drawn in the browser's light style, showing as white against the pitch-black
-  theme — in the popup, in the Settings panel and on the three web pages.
-- The "My price (₹ per gram)" number field's spin buttons were white for the same reason.
-- Root cause for both: the pages never declared `color-scheme: dark`, so the browser painted every
-  native control light. Declaring it fixes the spin buttons, the select dropdown lists and the
-  focus rings in one go, and the scrollbars are additionally styled for Chromium and Firefox.
+- Privacy policy URL in `docs/store_description.txt` corrected to
+  `https://teamexykings.in/King-Rate/privacy-policy.html` (the path is capitalised `King-Rate`,
+  and the previous lowercase form would have 404'd on GitHub Pages, which is case-sensitive).
 
-### Unchanged
-- No functional change. Rates, cities, refresh, badge and alerts all behave exactly as in 1.1.0.
+### Notes
+- No functional change. Rates, cities, refresh, badge and alerts behave exactly as in 1.1.2.

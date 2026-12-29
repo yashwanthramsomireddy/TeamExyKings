@@ -3,18 +3,18 @@
 All notable changes to this project are documented here.
 The full history, newest first, is also available in the app under About → Changelog.
 
-## [1.6.0] — 25 December 2026
+## [1.6.1] — 28 December 2026
 
-**versionCode 7 · versionName 1.6.0**
-
-### Added
-- **Double-back to exit.** On the "Exit app?" popup, Back no longer just dismisses it: the first
-  press shows "Press back again to exit", a second press within 2 seconds closes the app. **No, stay**
-  and tapping outside still dismiss it.
+**versionCode 8 · versionName 1.6.1**
 
 ### Changed
-- Release build sets `isDebuggable = false` explicitly (minify, shrinkResources and
-  `proguard-android-optimize.txt` already on). No debug logging exists in the app.
-- FAQ: updated exit-prompt answer, support-email answer, and a "debug or test build?" entry.
-- `index.html` (Safe exit card) and `privacy-policy.html` (support-email draft explained, date
-  updated) brought up to date.
+- **Popups:** every popup now uses `KingDialog` — explicit pitch-black fill (`#000000`) with a 1px
+  white outline. The uninstall confirmation and the reset-counter popup (previously Material
+  `AlertDialog`s) were moved onto it. Sort and app-detail bottom sheets got the same black fill and
+  white outline.
+- **Exit popup** text is now "Exit App?" / "Are you sure you want to close the application?" with
+  **No, Stay** and **Yes, Exit**. Double Back still closes the app.
+- **No wrapped text in popups:** new `FitText` composable keeps popup titles, messages, credits and
+  button labels on one line, shrinking the font slightly (down to 9sp) on narrow screens or large
+  system font sizes instead of wrapping.
+- Popup messages shortened so they fit on one line.

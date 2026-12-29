@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTM Marketing Toolkit</title>
+<style>
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#000000;font-family:'Segoe UI',system-ui,sans-serif;}
+#mainTabBar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:16px;
+  background:#000000;border-bottom:1px solid rgba(255,176,40,0.25);padding:0 12px;}
+#tabsScroll{display:flex;overflow-x:auto;gap:2px;flex:2 1 auto;min-width:0;}
+.mainTabBtn{padding:14px 18px;background:none;border:none;border-bottom:3px solid transparent;
+  color:rgba(255,255,255,0.45);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:all .15s;font-family:inherit;}
+.mainTabBtn:hover{color:rgba(255,176,40,0.85);}
+.mainTabBtn.active{color:#FFB028;border-bottom-color:#FFB028;}
+.brand{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.brand-icon{width:22px;height:22px;border-radius:6px;
+  background:linear-gradient(135deg,#FFB028,#E8790A);
+  display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.brand h1{font-size:12px;font-weight:800;margin:0;letter-spacing:.2px;white-space:nowrap;color:#e5e7eb;}
+.hint-toggle{font-size:10px;color:rgba(255,255,255,0.4);cursor:pointer;padding:4px 10px;
+  border-radius:6px;border:1px solid rgba(255,176,40,0.25);background:rgba(255,176,40,0.06);
+  user-select:none;flex-shrink:0;transition:color .15s,border-color .15s;}
+.hint-toggle:hover{color:#FFB028;border-color:#FFB028;}
+.hint-panel{display:none;padding:8px 16px;font-size:10.5px;color:rgba(255,255,255,0.55);
+  background:#0a0a0a;border-bottom:1px solid rgba(255,176,40,0.15);line-height:1.6;}
+.hint-panel.show{display:block;}
+.hint-panel b{color:#FFB028;}
+#tool-ic:not(.active){display:none!important;}
+#tool-mq:not(.active){display:none!important;}
+#tool-pt:not(.active){display:none!important;}
+#tool-ps:not(.active){display:none!important;}
+#tool-sc:not(.active){display:none!important;}
+#tool-sk:not(.active){display:none!important;}
+#tool-yt:not(.active){display:none!important;}
+
+#tool-ic {background:#1a1a1a;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px;gap:48px;font-family:'Segoe UI',sans-serif;}
+#tool-ic h1 {color:#e5e7eb;font-size:20px;margin:0;text-align:center;}
+#tool-ic p.intro {color:#666;font-size:12px;margin:-32px 0 0;text-align:center;max-width:520px;line-height:1.6;}
+
+#tool-ic .section {display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:760px;}
+#tool-ic .section-title {display:flex;align-items:center;gap:10px;}
+#tool-ic .section-title h2 {font-size:16px;margin:0;}
+#tool-ic .browser-icon {font-size:20px;}
+#tool-ic .firefox h2 {color:#ffaa66;}
+#tool-ic .chrome h2 {color:#82b4ff;}
+#tool-ic p.sub {color:#666;font-size:11px;margin:-10px 0 0;text-align:center;max-width:480px;line-height:1.6;}
+
+#tool-ic .divider {width:100%;max-width:760px;height:1px;background:#2a2a2a;}
+
+#tool-ic .row {display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap;justify-content:center;}
+#tool-ic .icon-wrap {display:flex;flex-direction:column;align-items:center;gap:8px;}
+#tool-ic canvas {border-radius:22%;border:1px solid #333;background:#000000;}
+
+/* Firefox row sizes (on-screen scale, real canvas size is set via width/height attrs) */
+#tool-ic .firefox #c16 {width:64px;height:64px;}
+#tool-ic .firefox #c48 {width:96px;height:96px;}
+#tool-ic .firefox #c128 {width:128px;height:128px;}
+
+/* Chrome/Google row sizes */
+#tool-ic .chrome #cg16 {width:64px;height:64px;}
+#tool-ic .chrome #cg48 {width:96px;height:96px;}
+#tool-ic .chrome #cg128 {width:128px;height:128px;}
+#tool-ic .chrome #cg512 {width:160px;height:160px;}
+
+#tool-ic .label {color:#666;font-size:11px;}
+#tool-ic .filename {color:#9ca3af;font-size:10px;font-family:monospace;}
+#tool-ic .firefox .filename {color:#ffaa66;}
+#tool-ic .chrome .filename {color:#82b4ff;}
+
+#tool-ic button {padding:7px 18px;color:#000;font-weight:700;font-size:12px;border:none;border-radius:8px;cursor:pointer;}
+#tool-ic .firefox button {background:linear-gradient(135deg,#ff9500,#e07d00);}
+#tool-ic .firefox button:hover {background:linear-gradient(135deg,#ffa733,#f28e00);}
+#tool-ic .chrome button {background:linear-gradient(135deg,#4285f4,#2a56c6);color:#fff;}
+#tool-ic .chrome button:hover {background:linear-gradient(135deg,#5a95f5,#3563d6);}
+
+#tool-ic .dl-all {margin-top:4px;padding:10px 28px;font-size:14px;}
+
+
+#tool-mq {background:#000000;display:flex;flex-direction:column;align-items:center;padding:32px 20px 60px;gap:20px;font-family:'Segoe UI',sans-serif;}
+#tool-mq h2 {color:#e5e7eb;font-size:15px;margin:0;}
+#tool-mq canvas {max-width:100%;border:1px solid #333;border-radius:4px;}
+
+#tool-mq #mqPanel {width:900px;max-width:100%;background:#000000;border:1px solid rgba(255,176,40,.15);border-radius:12px;overflow:hidden;}
+#tool-mq .panel-tab-row {display:flex;border-bottom:1px solid rgba(255,176,40,.12);}
+#tool-mq .ptab {flex:1;padding:10px;text-align:center;font-size:11px;font-weight:700;color:#5a4a1a;cursor:pointer;letter-spacing:.4px;border:none;background:none;transition:all .15s;}
+#tool-mq .ptab:hover {color:#FFB028;}
+#tool-mq .ptab.active {color:#FFB028;background:rgba(255,176,40,.08);border-bottom:2px solid #FFB028;}
+#tool-mq .panel-body {padding:14px 16px;display:none;}
+#tool-mq .panel-body.active {display:block;}
+
+#tool-mq .field-row {margin-bottom:10px;}
+#tool-mq .field-row:last-child {margin-bottom:0;}
+#tool-mq .field-label {font-size:9px;color:rgba(255,176,40,.55);font-weight:700;letter-spacing:.5px;margin-bottom:4px;text-transform:uppercase;}
+#tool-mq .field-row input[type=text] {
+  width:100%;padding:6px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,176,40,.15);
+  border-radius:6px;color:#e5e7eb;font-size:12px;outline:none;box-sizing:border-box;font-family:inherit;
+}
+#tool-mq .field-row input[type=text]:focus {border-color:#FFB028;background:rgba(255,176,40,.06);}
+
+#tool-mq .card-grid {display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+#tool-mq .card-fields {background:rgba(255,255,255,.02);border:1px solid rgba(255,176,40,.08);border-radius:8px;padding:8px;}
+#tool-mq .card-fields .field-row {margin-bottom:6px;}
+#tool-mq .card-fields input {font-size:11px!important;padding:5px 7px!important;}
+
+#tool-mq button.dl {padding:10px 24px;background:linear-gradient(135deg,#FFB028,#E8790A);color:#000;font-weight:700;font-size:14px;border:none;border-radius:8px;cursor:pointer;}
+#tool-mq button.dl:hover {background:#E8790A;}
+#tool-mq button.reset {padding:8px 16px;background:rgba(255,255,255,.06);color:#9ca3af;font-weight:600;font-size:11px;border:none;border-radius:7px;cursor:pointer;}
+#tool-mq button.reset:hover {color:#e5e7eb;background:rgba(255,255,255,.1);}
+#tool-mq .btn-row {display:flex;gap:10px;align-items:center;}
+
+
+#tool-pt {background:#000000;display:flex;flex-direction:column;align-items:center;padding:32px 20px 60px;gap:20px;font-family:'Segoe UI',sans-serif;}
+#tool-pt h2 {color:#e5e7eb;font-size:15px;margin:0;}
+#tool-pt canvas {border:1px solid #333;border-radius:4px;}
+
+#tool-pt #ptPanel {width:440px;max-width:100%;background:#000000;border:1px solid rgba(255,176,40,.15);border-radius:12px;overflow:hidden;}
+#tool-pt .field-row {padding:10px 14px;border-bottom:1px solid rgba(255,176,40,.08);}
+#tool-pt .field-row:last-child {border-bottom:none;}
+#tool-pt .field-label {font-size:9px;color:rgba(255,176,40,.55);font-weight:700;letter-spacing:.5px;margin-bottom:5px;text-transform:uppercase;}
+#tool-pt .field-row input[type=text] {
+  width:100%;padding:6px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,176,40,.15);
+  border-radius:6px;color:#e5e7eb;font-size:12px;outline:none;box-sizing:border-box;font-family:inherit;
+}
+#tool-pt .field-row input[type=text]:focus {border-color:#FFB028;background:rgba(255,176,40,.06);}
+#tool-pt .pill-row {display:flex;gap:6px;margin-bottom:6px;}
+#tool-pt .pill-row:last-child {margin-bottom:0;}
+#tool-pt .pill-row input {flex:1;}
+
+#tool-pt button.dl {padding:10px 24px;background:linear-gradient(135deg,#FFB028,#E8790A);color:#000;font-weight:700;font-size:14px;border:none;border-radius:8px;cursor:pointer;}
+#tool-pt button.dl:hover {background:#E8790A;}
+#tool-pt button.reset {padding:8px 16px;background:rgba(255,255,255,.06);color:#9ca3af;font-weight:600;font-size:11px;border:none;border-radius:7px;cursor:pointer;}
+#tool-pt button.reset:hover {color:#e5e7eb;background:rgba(255,255,255,.1);}
+#tool-pt .btn-row {display:flex;gap:10px;align-items:center;}
+
+
+#tool-ps * {margin:0;padding:0;box-sizing:border-box;}
+#tool-ps {background:#000000;display:flex;flex-direction:column;align-items:center;gap:0;font-family:'Segoe UI',system-ui,sans-serif;padding:20px 16px;}
+
+/* ── POSTER CARD ── */
+#tool-ps #poster {
+  width:960px;max-width:100%;height:540px;
+  background:#000000;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,176,40,0.15);
+  position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+#tool-ps .grid-bg {position:absolute;inset:0;background-image:linear-gradient(rgba(255,176,40,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,176,40,0.05) 1px,transparent 1px);background-size:50px 50px;animation:ps_gridPulse 4s ease-in-out infinite;}
+@keyframes ps_gridPulse{0%,100%{opacity:.5}50%{opacity:1}}
+#tool-ps .glow {position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,40,0.14)0%,transparent 70%);animation:ps_glowPulse 3s ease-in-out infinite;}
+@keyframes ps_glowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#tool-ps .scan {position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,176,40,0.5),transparent);}
+#tool-ps .scan-t {top:12px;animation:ps_scanA 2.5s ease-in-out infinite;}
+#tool-ps .scan-b {bottom:12px;animation:ps_scanA 2.5s 1.25s ease-in-out infinite;}
+@keyframes ps_scanA{0%,100%{opacity:.3}50%{opacity:1}}
+#tool-ps #psPtBox {position:absolute;inset:0;pointer-events:none;}
+#tool-ps .pt {position:absolute;border-radius:50%;background:rgba(255,176,40,.7);animation:ps_floatUp linear infinite;}
+@keyframes ps_floatUp{0%{transform:translateY(150px)scale(0);opacity:0}10%{opacity:1}90%{opacity:.5}100%{transform:translateY(-300px)scale(1.5);opacity:0}}
+
+#tool-ps .bk-icon {position:relative;z-index:2;margin-bottom:16px;animation:ps_iconFloat 3s ease-in-out infinite;}
+@keyframes ps_iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+#tool-ps #posterTitle {position:relative;z-index:2;font-size:52px;font-weight:800;color:#fff;letter-spacing:-2px;text-align:center;line-height:1.1;max-width:850px;outline:none;cursor:text;}
+#tool-ps #posterTitle .green {color:#FFB028;}
+#tool-ps #posterSub {position:relative;z-index:2;font-size:17px;color:rgba(255,176,40,.85);margin-top:10px;letter-spacing:.5px;text-align:center;max-width:700px;outline:none;cursor:text;}
+#tool-ps .cur {display:inline-block;width:2px;height:1em;background:#FFB028;vertical-align:text-bottom;animation:ps_blink 1s step-start infinite;margin-left:2px;}
+@keyframes ps_blink{50%{opacity:0}}
+
+#tool-ps #psBadgesRow {position:relative;z-index:2;display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;justify-content:center;max-width:880px;}
+#tool-ps .card-badge {padding:6px 16px;border-radius:100px;font-size:14px;font-weight:600;border:1px solid rgba(255,176,40,.3);background:rgba(255,176,40,.08);color:#e5e7eb;animation:ps_bdgP 2s ease-in-out infinite;white-space:nowrap;}
+@keyframes ps_bdgP{0%,100%{border-color:rgba(255,176,40,.3)}50%{border-color:rgba(255,176,40,.75)}}
+
+#tool-ps #footerTag {position:absolute;bottom:16px;left:0;right:0;text-align:center;z-index:2;font-size:11px;color:rgba(255,176,40,.3);letter-spacing:2px;font-weight:600;outline:none;cursor:text;}
+
+/* ── PANEL ── */
+#tool-ps #psPanel {width:960px;max-width:100%;margin-top:16px;background:#000000;border:1px solid rgba(255,176,40,.15);border-radius:14px;overflow:hidden;}
+#tool-ps .panel-tab-row {display:flex;border-bottom:1px solid rgba(255,176,40,.12);}
+#tool-ps .ps-ptab {flex:1;padding:12px;text-align:center;font-size:12px;font-weight:700;color:#5a4a1a;cursor:pointer;letter-spacing:.5px;border:none;background:none;transition:all .15s;}
+#tool-ps .ps-ptab:hover {color:#FFB028;}
+#tool-ps .ps-ptab.active {color:#FFB028;background:rgba(255,176,40,.08);border-bottom:2px solid #FFB028;}
+#tool-ps .ps-panel-body {padding:18px 20px;display:none;}
+#tool-ps .ps-panel-body.active {display:block;}
+
+/* TEXT EDIT TAB */
+#tool-ps .field-row {margin-bottom:12px;}
+#tool-ps .field-label {font-size:9px;color:rgba(255,176,40,.5);font-weight:700;letter-spacing:1px;margin-bottom:5px;}
+#tool-ps .field-hint {font-size:10px;color:#4a3a1a;margin-top:4px;}
+
+/* TILES EDITOR */
+#tool-ps #psTilesEditor {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;}
+#tool-ps .ps-edit-tile {display:inline-flex;align-items:center;border:1px solid rgba(255,176,40,.35);border-radius:100px;background:rgba(255,176,40,.08);overflow:hidden;}
+#tool-ps .ps-edit-tile input {padding:6px 12px;background:transparent;border:none;outline:none;color:#e5e7eb;font-size:13px;font-weight:600;min-width:60px;max-width:180px;font-family:'Segoe UI',sans-serif;}
+#tool-ps .tile-del {padding:4px 10px 4px 4px;background:none;border:none;color:rgba(239,68,68,.5);font-size:14px;cursor:pointer;}
+#tool-ps .tile-del:hover {color:#ef4444;}
+#tool-ps .add-tile-btn {padding:7px 14px;border-radius:100px;background:rgba(255,176,40,.1);border:1px dashed rgba(255,176,40,.4);color:#FFB028;font-size:12px;font-weight:700;cursor:pointer;}
+
+/* LAYOUT TAB */
+#tool-ps .layout-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+#tool-ps .layout-card {background:rgba(255,176,40,.04);border:2px solid rgba(255,176,40,.12);border-radius:12px;padding:14px;cursor:pointer;text-align:center;transition:border-color .15s;}
+#tool-ps .layout-card:hover {border-color:rgba(255,176,40,.35);}
+#tool-ps .layout-card.sel {border-color:#FFB028;background:rgba(255,176,40,.1);}
+#tool-ps .layout-icon {font-size:26px;margin-bottom:6px;}
+#tool-ps .layout-title {font-size:12px;font-weight:700;color:#e5e7eb;}
+#tool-ps .layout-desc {font-size:10px;color:#6b7280;margin-top:2px;}
+
+/* EXPORT TAB */
+#tool-ps .rec-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+#tool-ps .res-card {background:rgba(255,176,40,.04);border:1px solid rgba(255,176,40,.12);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
+#tool-ps .ratio-preview {background:rgba(255,176,40,.08);border:1px solid rgba(255,176,40,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+#tool-ps .rp-sq {width:52px;height:52px;}
+#tool-ps .rp-st {width:29px;height:52px;}
+#tool-ps .rp-bn {width:93px;height:52px;}
+#tool-ps .res-title {font-size:14px;font-weight:700;color:#e5e7eb;}
+#tool-ps .res-size {font-size:12px;color:#FFB028;font-weight:600;}
+#tool-ps .res-for {font-size:11px;color:#4a3a1a;line-height:1.6;}
+#tool-ps .act-btn {width:100%;padding:9px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:none;background:#FFB028;color:#000;}
+#tool-ps .act-btn:hover {background:#E8790A;}
+
+#tool-ps #psProgressWrap {display:none;margin-top:10px;}
+#tool-ps #psProgressBar {width:100%;height:6px;background:rgba(255,176,40,.1);border-radius:3px;overflow:hidden;}
+#tool-ps #psProgressFill {height:100%;width:0%;background:#FFB028;border-radius:3px;transition:width .1s;}
+#tool-ps #psProgressLabel {font-size:11px;color:#FFB028;margin-top:4px;text-align:center;}
+#tool-ps #psStatusMsg {font-size:12px;color:#FFB028;min-height:16px;margin-top:6px;}
+#tool-ps .info-box {margin-top:12px;background:#000000;border:1px solid rgba(255,176,40,.08);border-radius:8px;padding:10px 14px;font-size:11px;color:#4a3a1a;line-height:1.9;}
+
+
+#tool-sc * {margin:0;padding:0;box-sizing:border-box;}
+#tool-sc {background:#000000;display:flex;flex-direction:column;align-items:center;gap:0;font-family:'Segoe UI',system-ui,sans-serif;padding:20px 16px;}
+#tool-sc #card {width:960px;max-width:100%;background:#000000;border-radius:16px;overflow:hidden;border:1px solid rgba(255,176,40,0.15);}
+#tool-sc #scBanner {width:100%;height:320px;background:#000000;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+#tool-sc .grid-bg {position:absolute;inset:0;background-image:linear-gradient(rgba(255,176,40,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,176,40,0.05) 1px,transparent 1px);background-size:50px 50px;animation:sc_gridPulse 4s ease-in-out infinite;}
+@keyframes sc_gridPulse{0%,100%{opacity:.5}50%{opacity:1}}
+#tool-sc .glow {position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,40,0.14)0%,transparent 70%);animation:sc_glowPulse 3s ease-in-out infinite;}
+@keyframes sc_glowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#tool-sc .scan {position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,176,40,0.5),transparent);}
+#tool-sc .scan-t {top:12px;animation:sc_scanA 2.5s ease-in-out infinite;}
+#tool-sc .scan-b {bottom:12px;animation:sc_scanA 2.5s 1.25s ease-in-out infinite;}
+@keyframes sc_scanA{0%,100%{opacity:.3}50%{opacity:1}}
+#tool-sc #scPtBox {position:absolute;inset:0;pointer-events:none;}
+#tool-sc .pt {position:absolute;border-radius:50%;background:rgba(255,176,40,.7);animation:sc_floatUp linear infinite;}
+@keyframes sc_floatUp{0%{transform:translateY(150px)scale(0);opacity:0}10%{opacity:1}90%{opacity:.5}100%{transform:translateY(-300px)scale(1.5);opacity:0}}
+#tool-sc .bk-icon {position:relative;z-index:2;margin-bottom:16px;animation:sc_iconFloat 3s ease-in-out infinite;}
+@keyframes sc_iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#tool-sc .main-title {position:relative;z-index:2;font-size:52px;font-weight:800;color:#fff;letter-spacing:-2px;text-align:center;line-height:1.05;}
+#tool-sc .green {color:#FFB028;}
+#tool-sc .sub {position:relative;z-index:2;font-size:17px;color:rgba(255,176,40,.85);margin-top:8px;letter-spacing:.5px;text-align:center;}
+#tool-sc .cur {display:inline-block;width:2px;height:1em;background:#FFB028;vertical-align:text-bottom;animation:sc_blink 1s step-start infinite;margin-left:2px;}
+@keyframes sc_blink{50%{opacity:0}}
+#tool-sc #scBadgesRow {position:relative;z-index:2;display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;justify-content:center;max-width:860px;}
+#tool-sc .card-badge {padding:6px 16px;border-radius:100px;font-size:14px;font-weight:600;border:1px solid rgba(255,176,40,.3);background:rgba(255,176,40,.08);color:#e5e7eb;animation:sc_bdgP 2s ease-in-out infinite;white-space:nowrap;}
+@keyframes sc_bdgP{0%,100%{border-color:rgba(255,176,40,.3)}50%{border-color:rgba(255,176,40,.75)}}
+#tool-sc .browser-row {position:relative;z-index:2;display:flex;gap:10px;margin-top:14px;}
+#tool-sc .bpill {padding:7px 18px;border-radius:100px;font-size:14px;font-weight:700;}
+#tool-sc .cp {background:rgba(66,133,244,.12);border:1px solid rgba(66,133,244,.4);color:#82b4ff;}
+#tool-sc .fp {background:rgba(255,102,17,.12);border:1px solid rgba(255,102,17,.4);color:#ffaa66;}
+#tool-sc .divider {width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,176,40,0.4),transparent);}
+#tool-sc #laptopSection {width:100%;background:#000000;padding:20px 40px 24px;display:flex;flex-direction:column;align-items:center;}
+#tool-sc .laptop-wrap {position:relative;width:100%;max-width:820px;}
+#tool-sc .notch {position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:56px;height:5px;background:#000000;border-radius:0 0 5px 5px;z-index:3;}
+#tool-sc .cam-dot {width:5px;height:5px;border-radius:50%;background:#000000;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
+#tool-sc .laptop-screen {width:100%;background:#000;border:3px solid #000000;border-radius:12px 12px 0 0;overflow:hidden;position:relative;aspect-ratio:16/9;box-shadow:0 0 0 1px #000000,inset 0 0 40px rgba(0,0,0,.6);}
+#tool-sc .screen-chrome {height:28px;background:#000000;border-bottom:1px solid #000000;display:flex;align-items:center;padding:0 10px;gap:6px;position:relative;z-index:2;}
+#tool-sc .sc-dot {width:9px;height:9px;border-radius:50%;}
+#tool-sc .sc-r {background:#ff5f57;}#tool-sc .sc-y {background:#febc2e;}#tool-sc .sc-g {background:#28c840;}
+#tool-sc .sc-bar {flex:1;height:16px;background:#000000;border-radius:4px;margin:0 8px;display:flex;align-items:center;padding:0 10px;}
+#tool-sc .sc-url {font-size:10px;color:#4a3a1a;font-family:monospace;}
+#tool-sc .screen-content {position:absolute;top:28px;left:0;right:0;bottom:0;background:#000;display:flex;align-items:center;justify-content:center;}
+#tool-sc #appVideo {width:100%;height:100%;object-fit:cover;display:none;}
+#tool-sc #videoPH {display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;padding:20px;text-align:center;}
+#tool-sc #videoPH .ph-icon {font-size:48px;}
+#tool-sc #videoPH .ph-t {font-size:14px;color:#5a4a1a;font-weight:600;}
+#tool-sc #videoPH .ph-s {font-size:11px;color:#3a2a14;margin-top:4px;line-height:1.6;}
+#tool-sc #videoPH .ph-btn {margin-top:10px;padding:9px 22px;background:rgba(255,176,40,.1);border:1px dashed rgba(255,176,40,.4);border-radius:8px;color:#FFB028;font-size:13px;font-weight:700;cursor:pointer;}
+#tool-sc .laptop-hinge {width:100%;height:7px;background:linear-gradient(180deg,#000000,#000000);}
+#tool-sc .laptop-base {width:106%;margin-left:-3%;height:18px;background:linear-gradient(180deg,#000000,#000000);border-radius:0 0 14px 14px;position:relative;}
+#tool-sc .laptop-base::after {content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:rgba(255,176,40,.15);border-radius:2px;}
+#tool-sc .laptop-glow {width:70%;height:30px;background:radial-gradient(ellipse,rgba(255,176,40,.18),transparent 70%);margin:0 auto;}
+#tool-sc .comm-row {display:flex;gap:14px;margin-top:20px;justify-content:center;flex-wrap:wrap;}
+#tool-sc .cl {font-size:13px;font-weight:600;padding:6px 16px;border-radius:8px;}
+#tool-sc .wa {color:#25d366;border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.06);}
+#tool-sc .tg {color:#2aabee;border:1px solid rgba(42,171,238,.3);background:rgba(42,171,238,.06);}
+#tool-sc .foot-tag {font-size:11px;color:rgba(255,176,40,.3);letter-spacing:2px;font-weight:600;margin-top:12px;}
+#tool-sc #scPanel {width:960px;max-width:100%;margin-top:16px;background:#000000;border:1px solid rgba(255,176,40,.15);border-radius:14px;overflow:hidden;}
+#tool-sc .panel-tab-row {display:flex;border-bottom:1px solid rgba(255,176,40,.12);}
+#tool-sc .sc-ptab {flex:1;padding:12px;text-align:center;font-size:12px;font-weight:700;color:#5a4a1a;cursor:pointer;letter-spacing:.5px;border:none;background:none;transition:all .15s;}
+#tool-sc .sc-ptab:hover {color:#FFB028;}
+#tool-sc .sc-ptab.active {color:#FFB028;background:rgba(255,176,40,.08);border-bottom:2px solid #FFB028;}
+#tool-sc .sc-panel-body {padding:18px 20px;display:none;}
+#tool-sc .sc-panel-body.active {display:block;}
+#tool-sc #scTilesEditor {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+#tool-sc .sc-edit-tile {display:inline-flex;align-items:center;border:1px solid rgba(255,176,40,.35);border-radius:100px;background:rgba(255,176,40,.08);overflow:hidden;}
+#tool-sc .sc-edit-tile input {padding:6px 12px;background:transparent;border:none;outline:none;color:#e5e7eb;font-size:13px;font-weight:600;min-width:60px;max-width:180px;font-family:'Segoe UI',sans-serif;}
+#tool-sc .tile-del {padding:4px 10px 4px 4px;background:none;border:none;color:rgba(239,68,68,.5);font-size:14px;cursor:pointer;}
+#tool-sc .tile-del:hover {color:#ef4444;}
+#tool-sc .add-tile-btn {padding:7px 14px;border-radius:100px;background:rgba(255,176,40,.1);border:1px dashed rgba(255,176,40,.4);color:#FFB028;font-size:12px;font-weight:700;cursor:pointer;}
+#tool-sc #uploadZone {border:2px dashed rgba(255,176,40,.25);border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;background:rgba(255,176,40,.03);margin-bottom:10px;}
+#tool-sc #uploadZone:hover, #tool-sc #uploadZone.drag {border-color:rgba(255,176,40,.6);background:rgba(255,176,40,.07);}
+#tool-sc .uz-icon {font-size:24px;flex-shrink:0;}
+#tool-sc .uz-t {font-size:13px;color:rgba(255,176,40,.75);font-weight:600;}
+#tool-sc .uz-s {font-size:11px;color:#4a3a1a;margin-top:2px;}
+#tool-sc #fileIn {display:none;}
+#tool-sc .rec-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+#tool-sc .res-card {background:rgba(255,176,40,.04);border:1px solid rgba(255,176,40,.12);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:border-color .2s;}
+#tool-sc .res-card:hover {border-color:rgba(255,176,40,.3);}
+#tool-sc .res-card.active-rec {border-color:#ef4444;background:rgba(239,68,68,.04);}
+#tool-sc .ratio-preview {background:rgba(255,176,40,.08);border:1px solid rgba(255,176,40,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+#tool-sc .rp-sq {width:52px;height:52px;}#tool-sc .rp-st {width:29px;height:52px;}#tool-sc .rp-bn {width:93px;height:52px;}#tool-sc .rp-pt {width:42px;height:52px;}
+#tool-sc .res-title {font-size:14px;font-weight:700;color:#e5e7eb;}
+#tool-sc .res-size {font-size:12px;color:#FFB028;font-weight:600;}
+#tool-sc .res-for {font-size:11px;color:#4a3a1a;line-height:1.6;}
+#tool-sc .card-btns {width:100%;display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+#tool-sc .act-btn {width:100%;padding:9px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;}
+#tool-sc .btn-dl {background:#FFB028;color:#000;border:none;}
+#tool-sc .btn-dl:hover {background:#E8790A;}
+#tool-sc .btn-dl:disabled {background:#3a2a14;color:#5a4a1a;cursor:not-allowed;}
+#tool-sc .btn-rec {background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171;}
+#tool-sc .btn-rec:hover {background:rgba(239,68,68,.2);}
+#tool-sc .btn-rec.going {background:rgba(239,68,68,.2);border-color:#f44;color:#f44;animation:sc_rp .8s infinite;}
+@keyframes sc_rp{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 4px rgba(239,68,68,.15)}}
+#tool-sc .res-hint {font-size:10px;color:#3a2a14;}
+#tool-sc #scProgressWrap {display:none;margin-top:10px;}
+#tool-sc #scProgressBar {width:100%;height:6px;background:rgba(255,176,40,.1);border-radius:3px;overflow:hidden;}
+#tool-sc #scProgressFill {height:100%;width:0%;background:#FFB028;border-radius:3px;transition:width .15s;}
+#tool-sc #scProgressLabel {font-size:11px;color:#FFB028;margin-top:4px;text-align:center;}
+#tool-sc #scStatusMsg {font-size:12px;color:#FFB028;min-height:16px;margin-top:6px;}
+#tool-sc .info-box {margin-top:12px;background:#000000;border:1px solid rgba(255,176,40,.08);border-radius:8px;padding:10px 14px;font-size:11px;color:#4a3a1a;line-height:1.9;}
+
+
+#tool-sk * {margin:0;padding:0;box-sizing:border-box;}
+#tool-sk {background:#0a0a0a;font-family:'Segoe UI',sans-serif;color:#e5e7eb;min-height:100vh;}
+#tool-sk .tabs-wrap {background:#000000;border-bottom:1px solid #1f2937;position:sticky;top:0;z-index:100;display:flex;overflow-x:auto;gap:2px;padding:0 16px;}
+#tool-sk .tab-btn {padding:11px 16px;background:none;border:none;border-bottom:2px solid transparent;color:#6b7280;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;}
+#tool-sk .tab-btn.active {color:#FFB028;border-bottom-color:#FFB028;}
+#tool-sk .panel {display:none;padding:24px;max-width:900px;margin:0 auto;}
+#tool-sk .panel.active {display:block;}
+#tool-sk h2 {font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;}
+#tool-sk .sub {font-size:12px;color:#6b7280;margin-bottom:24px;}
+#tool-sk .dl-btn {display:inline-block;margin-top:10px;padding:9px 22px;background:linear-gradient(135deg,#FFB028,#E8790A);color:#000;font-weight:700;font-size:12px;border:none;border-radius:8px;cursor:pointer;}
+#tool-sk .post-card {background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px;}
+#tool-sk .plabel {font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+#tool-sk .post-text {background:#0d1117;border:1px solid #1f2937;border-radius:8px;padding:14px;font-size:12px;line-height:1.7;color:#d1d5db;white-space:pre-wrap;min-height:80px;max-height:300px;overflow-y:auto;}
+#tool-sk .copy-btn {margin-top:10px;padding:7px 18px;background:#1f2937;border:1px solid #374151;border-radius:7px;color:#9ca3af;font-size:11px;font-weight:600;cursor:pointer;}
+#tool-sk .copy-btn:hover {border-color:#FFB028;color:#FFB028;}
+#tool-sk .copy-btn.copied {background:rgba(255,176,40,0.1);border-color:#FFB028;color:#FFB028;}
+#tool-sk .tip-box {background:rgba(255,176,40,0.05);border:1px solid rgba(255,176,40,0.15);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:11px;color:#9ca3af;line-height:1.8;}
+#tool-sk .tip-box strong {color:#FFB028;}
+#tool-sk .sgrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px;}
+#tool-sk .sc {background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;}
+#tool-sk .sc h3 {font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;}
+#tool-sk .badge {display:inline-block;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:10px;}
+#tool-sk .free {background:rgba(255,176,40,0.1);color:#FFB028;border:1px solid rgba(255,176,40,0.3);}
+#tool-sk .paid {background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.3);}
+#tool-sk .sc ul {list-style:none;font-size:11px;color:#9ca3af;line-height:1.9;}
+#tool-sk .sc ul li::before {content:'→ ';}
+#tool-sk .price {font-size:11px;color:#FFB028;font-weight:700;margin-top:10px;}
+#tool-sk canvas {display:block;border-radius:10px;border:1px solid #1f2937;max-width:100%;}
+
+
+#tool-yt * {margin:0;padding:0;box-sizing:border-box;}
+#tool-yt {background:#0a0a0a;font-family:'Segoe UI',sans-serif;padding:32px;color:#fff;}
+#tool-yt h2 {color:#FFB028;font-size:14px;font-weight:600;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;}
+#tool-yt .section {margin-bottom:48px;}
+#tool-yt .size-label {font-size:11px;color:#555;margin-bottom:8px;}
+#tool-yt canvas {display:block;border:1px solid #1a1a1a;border-radius:8px;}
+#tool-yt .btn {display:inline-block;margin-top:12px;padding:9px 22px;background:linear-gradient(135deg,#FFB028,#E8790A);color:#000;font-weight:700;font-size:12px;border:none;border-radius:8px;cursor:pointer;}
+#tool-yt .btn:hover {opacity:0.9;}
+
+</style>
+</head>
+<body>
+<div id="mainTabBar">
+  <div id="tabsScroll">
+  <button class="mainTabBtn active" onclick="showMainTool('ic',this)">🎨 Icons</button>
+  <button class="mainTabBtn" onclick="showMainTool('mq',this)">🖼️ Marquee</button>
+  <button class="mainTabBtn" onclick="showMainTool('pt',this)">🏷️ Promo Tile</button>
+  <button class="mainTabBtn" onclick="showMainTool('ps',this)">📢 Poster</button>
+  <button class="mainTabBtn" onclick="showMainTool('sc',this)">🎬 Social Card</button>
+  <button class="mainTabBtn" onclick="showMainTool('sk',this)">📱 Social Kit</button>
+  <button class="mainTabBtn" onclick="showMainTool('yt',this)">📺 YouTube</button>
+  </div>
+  <div class="brand">
+    <div class="brand-icon">🔖</div>
+    <h1>BTM Social Media v1.0</h1>
+    <div class="hint-toggle" id="hintToggle" onclick="toggleHint()">ⓘ how this works</div>
+  </div>
+</div>
+<div class="hint-panel" id="hintPanel">
+  Each tab above is a separate tool bundled into this one file — <b>Icons</b>, <b>Marquee</b>,
+  <b>Promo Tile</b>, <b>Poster</b>, <b>Social Card</b>, <b>Social Kit</b>, and <b>YouTube Assets</b>.
+  Switching tabs never loses your work in the others — every text edit and download button works
+  independently per tool, and nothing needs to be saved.
+</div>
+<div id="tool-ic" class="tool-panel active">
+
+
+<h1>🔖 Bookmark Tab Manager — Icon Generator</h1>
+<p class="intro">One tool, both browsers. Firefox and Chrome use the same 16 / 48 / 128 manifest sizes — Chrome/Google also needs a 512 for the Web Store listing.</p>
+
+<!-- ══════════ FIREFOX SECTION ══════════ -->
+<div class="section firefox">
+  <div class="section-title">
+    <span class="browser-icon">🦊</span>
+    <h2>Firefox Add-on Icons</h2>
+  </div>
+  <p class="sub">16×16, 48×48, 128×128 — matches manifest.json icons for Firefox AMO</p>
+
+  <div class="row">
+    <div class="icon-wrap">
+      <canvas id="c16" width="16" height="16"></canvas>
+      <span class="label">16×16</span>
+      <span class="filename">icon16.png</span>
+      <button onclick="ic_dl('c16','firefox_icon16.png')">⬇ Download</button>
+    </div>
+    <div class="icon-wrap">
+      <canvas id="c48" width="48" height="48"></canvas>
+      <span class="label">48×48</span>
+      <span class="filename">icon48.png</span>
+      <button onclick="ic_dl('c48','firefox_icon48.png')">⬇ Download</button>
+    </div>
+    <div class="icon-wrap">
+      <canvas id="c128" width="128" height="128"></canvas>
+      <span class="label">128×128</span>
+      <span class="filename">icon128.png</span>
+      <button onclick="ic_dl('c128','firefox_icon128.png')">⬇ Download</button>
+    </div>
+  </div>
+  <button class="dl-all" onclick="ic_dlAllFirefox()">⬇ Download All 3 (Firefox)</button>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════ CHROME / GOOGLE SECTION ══════════ -->
+<div class="section chrome">
+  <div class="section-title">
+    <span class="browser-icon">🌐</span>
+    <h2>Chrome / Google Web Store Icons</h2>
+  </div>
+  <p class="sub">16×16, 48×48, 128×128 for manifest.json, plus 512×512 for the Chrome Web Store listing</p>
+
+  <div class="row">
+    <div class="icon-wrap">
+      <canvas id="cg16" width="16" height="16"></canvas>
+      <span class="label">16×16</span>
+      <span class="filename">icon16.png</span>
+      <button onclick="ic_dl('cg16','icon16.png')">⬇ Download</button>
+    </div>
+    <div class="icon-wrap">
+      <canvas id="cg48" width="48" height="48"></canvas>
+      <span class="label">48×48</span>
+      <span class="filename">icon48.png</span>
+      <button onclick="ic_dl('cg48','icon48.png')">⬇ Download</button>
+    </div>
+    <div class="icon-wrap">
+      <canvas id="cg128" width="128" height="128"></canvas>
+      <span class="label">128×128</span>
+      <span class="filename">icon128.png</span>
+      <button onclick="ic_dl('cg128','icon128.png')">⬇ Download</button>
+    </div>
+    <div class="icon-wrap">
+      <canvas id="cg512" width="512" height="512"></canvas>
+      <span class="label">512×512</span>
+      <span class="filename">icon512.png</span>
+      <button onclick="ic_dl('cg512','icon512.png')">⬇ Download</button>
+    </div>
+  </div>
+  <button class="dl-all" onclick="ic_dlAllChrome()">⬇ Download All 4 (Chrome)</button>
+</div>
+
+<button onclick="ic_dlEverything()" style="padding:12px 32px;font-size:14px;background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#000;font-weight:800;border:none;border-radius:10px;cursor:pointer;margin-top:8px;">⬇ Download Everything (7 files)</button>
+
+
+
+</div>
+<div id="tool-mq" class="tool-panel">
+
+
+<h2>📢 Marquee Generator — 1400×560</h2>
+
+<canvas id="mqCanvas" width="1400" height="560"></canvas>
+
+<div class="btn-row">
+  <button class="dl" onclick="mq_download()">⬇ Download PNG</button>
+  <button class="reset" onclick="mq_resetDefaults()">↺ Reset to default</button>
+</div>
+
+<div id="mqPanel">
+  <div class="panel-tab-row">
+    <button class="ptab active" onclick="mq_switchTab('text',this)">✏️ TEXT</button>
+    <button class="ptab" onclick="mq_switchTab('cards',this)">🗂️ FEATURE CARDS</button>
+  </div>
+
+  <div class="panel-body active" id="tab-text">
+    <div class="field-row">
+      <div class="field-label">Top badge text</div>
+      <input type="text" id="fBadgeTop" value="✦  NEW CHROME EXTENSION  ✦" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">Title line 1</div>
+      <input type="text" id="mqFTitle1" value="Bookmark Tab" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">Title line 2 (accent color)</div>
+      <input type="text" id="mqFTitle2" value="Manager" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">Tagline</div>
+      <input type="text" id="mqFTagline" value="Your Smart New Tab — Beautifully Organized" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">CTA button text</div>
+      <input type="text" id="fCta" value="🚀  Free on Chrome Store" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">Community line</div>
+      <input type="text" id="fCommunity" value="💬 t.me/BookmarkTabManager" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">Bottom bar — left</div>
+      <input type="text" id="fBottomLeft" value="🔒 Privacy first — all data stored locally in Chrome, never on servers" oninput="mq_draw()">
+    </div>
+    <div class="field-row">
+      <div class="field-label">Bottom bar — right</div>
+      <input type="text" id="fBottomRight" value="TeamExyKings · Chennai, India" oninput="mq_draw()">
+    </div>
+  </div>
+
+  <div class="panel-body" id="tab-cards">
+    <div class="card-grid" id="cardGrid"></div>
+  </div>
+</div>
+
+
+
+</div>
+<div id="tool-pt" class="tool-panel">
+
+
+<h2>🏷️ Promo Tile Generator — 440×280</h2>
+
+<canvas id="ptCanvas" width="440" height="280"></canvas>
+
+<div class="btn-row">
+  <button class="dl" onclick="pt_download()">⬇ Download PNG</button>
+  <button class="reset" onclick="pt_resetDefaults()">↺ Reset to default</button>
+</div>
+
+<div id="ptPanel">
+  <div class="field-row">
+    <div class="field-label">Title line 1</div>
+    <input type="text" id="ptFTitle1" value="Bookmark" oninput="pt_draw()">
+  </div>
+  <div class="field-row">
+    <div class="field-label">Title line 2 (accent color)</div>
+    <input type="text" id="ptFTitle2" value="Tab Manager" oninput="pt_draw()">
+  </div>
+  <div class="field-row">
+    <div class="field-label">Tagline</div>
+    <input type="text" id="ptFTagline" value="Your Smart New Tab — Beautifully Organized" oninput="pt_draw()">
+  </div>
+  <div class="field-row">
+    <div class="field-label">Feature pills — row 1</div>
+    <div class="pill-row">
+      <input type="text" id="fPill1" value="📁 Smart Folders" oninput="pt_draw()">
+      <input type="text" id="fPill2" value="🌈 50 Themes" oninput="pt_draw()">
+      <input type="text" id="fPill3" value="🕐 Live Clock" oninput="pt_draw()">
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-label">Feature pills — row 2</div>
+    <div class="pill-row">
+      <input type="text" id="fPill4" value="🔒 Child Lock" oninput="pt_draw()">
+      <input type="text" id="fPill5" value="🤖 AI Sort" oninput="pt_draw()">
+      <input type="text" id="fPill6" value="🎬 Video BG" oninput="pt_draw()">
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field-label">Bottom left badge</div>
+    <input type="text" id="fBadge" value="🚀 Free on Chrome Web Store" oninput="pt_draw()">
+  </div>
+  <div class="field-row">
+    <div class="field-label">Bottom right brand</div>
+    <input type="text" id="fBrand" value="TeamExyKings" oninput="pt_draw()">
+  </div>
+</div>
+
+
+
+</div>
+<div id="tool-ps" class="tool-panel">
+
+
+<div id="poster">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <div class="scan scan-t"></div><div class="scan scan-b"></div>
+  <div id="psPtBox"></div>
+
+  <div class="bk-icon">
+    <svg width="72" height="96" viewBox="0 0 72 96" style="filter:drop-shadow(0 0 18px rgba(255,176,40,.65))">
+      <defs><linearGradient id="psG1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFB028"/><stop offset="100%" stop-color="#E8790A"/></linearGradient></defs>
+      <path d="M8 0 L64 0 L64 88 L36 68 L8 88 Z" fill="url(#psG1)"/>
+      <polygon points="36,22 40,34 52,34 42,41 46,53 36,46 26,53 30,41 20,34 32,34" fill="rgba(255,255,255,.92)"/>
+    </svg>
+  </div>
+
+  <div id="posterTitle" contenteditable="true" spellcheck="false">Bookmark <span class="green">Tab</span> Manager</div>
+  <div id="posterSub" contenteditable="true" spellcheck="false">Your new tab. Beautifully organized.<span class="cur"></span></div>
+
+  <div id="psBadgesRow"></div>
+
+  <div id="footerTag" contenteditable="true" spellcheck="false">TEAMEXYKINGS &nbsp;·&nbsp; CHENNAI</div>
+</div>
+
+<div id="psPanel">
+  <div class="panel-tab-row">
+    <button class="ps-ptab active" onclick="ps_switchTab('text',this)">✏️ TEXT</button>
+    <button class="ps-ptab" onclick="ps_switchTab('tiles',this)">🏷️ TILES</button>
+    <button class="ps-ptab" onclick="ps_switchTab('layout',this)">📐 LAYOUT</button>
+    <button class="ps-ptab" onclick="ps_switchTab('export',this)">🎞️ EXPORT</button>
+  </div>
+
+  <!-- TEXT -->
+  <div class="ps-panel-body active" id="ps-tab-text">
+    <div class="field-hint" style="margin-bottom:10px;">Click directly on the title, subtitle, or footer text on the poster above to edit them in place.</div>
+    <div class="field-row">
+      <div class="field-label">QUICK PRESETS</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="add-tile-btn" onclick="ps_applyPreset('launch')">🚀 Launch announcement</button>
+        <button class="add-tile-btn" onclick="ps_applyPreset('sale')">🎉 Sale / Discount</button>
+        <button class="add-tile-btn" onclick="ps_applyPreset('feature')">✨ New feature</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TILES -->
+  <div class="ps-panel-body" id="ps-tab-tiles">
+    <div style="font-size:11px;color:#4a3a1a;margin-bottom:10px;">Click any tile to edit · ✕ to remove · Card updates live</div>
+    <div id="psTilesEditor"></div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="ps-panel-body" id="ps-tab-layout">
+    <div class="field-label" style="margin-bottom:10px;">CHOOSE POSTER SHAPE</div>
+    <div class="layout-grid">
+      <div class="layout-card sel" id="layout-wide" onclick="ps_setLayout('wide')">
+        <div class="layout-icon">🖥️</div>
+        <div class="layout-title">Wide Card</div>
+        <div class="layout-desc">960×540 · social posts</div>
+      </div>
+      <div class="layout-card" id="layout-fullscreen" onclick="ps_setLayout('fullscreen')">
+        <div class="layout-icon">🖤</div>
+        <div class="layout-title">Fullscreen Laptop</div>
+        <div class="layout-desc">1920×1080 · black bg fill wallpaper</div>
+      </div>
+    </div>
+    <div class="info-box">Fullscreen Laptop mode fills the entire poster edge-to-edge with black, sized for a laptop desktop wallpaper (16:9). Wide Card keeps the rounded card look for social posts.</div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="ps-panel-body" id="ps-tab-export">
+    <div style="font-size:11px;color:rgba(255,176,40,.5);font-weight:700;letter-spacing:1px;margin-bottom:8px;">DOWNLOAD AS VIDEO — 2K QUALITY</div>
+    <div style="font-size:12px;color:#5a4a1a;line-height:1.8;background:rgba(255,176,40,.04);border:1px solid rgba(255,176,40,.1);border-radius:8px;padding:10px 14px;margin-bottom:14px;">
+      Captures the poster's animations (glowing background, floating particles, blinking cursor) as a 3-second looping video in full 2K resolution — no screen recording needed.
+    </div>
+    <div class="rec-grid">
+      <div class="res-card">
+        <div class="ratio-preview rp-sq">⬜</div>
+        <div class="res-title">1:1 Square</div>
+        <div class="res-size">1440 × 1440</div>
+        <div class="res-for">Instagram · Facebook</div>
+        <button class="act-btn" onclick="ps_downloadVideo('sq')">🎬 Download Video</button>
+      </div>
+      <div class="res-card">
+        <div class="ratio-preview rp-st">📱</div>
+        <div class="res-title">9:16 Story</div>
+        <div class="res-size">1440 × 2560</div>
+        <div class="res-for">WhatsApp · IG Story</div>
+        <button class="act-btn" onclick="ps_downloadVideo('st')">🎬 Download Video</button>
+      </div>
+      <div class="res-card">
+        <div class="ratio-preview rp-bn">🖥️</div>
+        <div class="res-title">16:9 Banner</div>
+        <div class="res-size">2560 × 1440</div>
+        <div class="res-for">LinkedIn · Twitter · Wallpaper</div>
+        <button class="act-btn" onclick="ps_downloadVideo('bn')">🎬 Download Video</button>
+      </div>
+    </div>
+    <div id="psProgressWrap">
+      <div id="psProgressBar"><div id="psProgressFill"></div></div>
+      <div id="psProgressLabel"></div>
+    </div>
+    <div id="psStatusMsg">Ready — edit your text and tiles first, then export</div>
+    <div class="info-box">
+      <strong style="color:rgba(255,176,40,.4);">TIPS</strong><br>
+      • Video captures whichever layout is currently selected (Wide Card or Fullscreen Laptop)<br>
+      • Works entirely on laptop/desktop — no screen record needed<br>
+      • WebM format — plays directly in WhatsApp, Instagram, most social apps. Convert to MP4 at CloudConvert if a platform needs it.
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<div id="tool-sc" class="tool-panel">
+
+
+<div id="card">
+  <div id="scBanner">
+    <div class="grid-bg"></div><div class="glow"></div>
+    <div class="scan scan-t"></div><div class="scan scan-b"></div>
+    <div id="scPtBox"></div>
+    <div class="bk-icon">
+      <svg width="68" height="90" viewBox="0 0 68 90" style="filter:drop-shadow(0 0 16px rgba(255,176,40,.65))">
+        <defs><linearGradient id="scG1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFB028"/><stop offset="100%" stop-color="#E8790A"/></linearGradient></defs>
+        <path d="M6 0 L62 0 L62 84 L34 65 L6 84 Z" fill="url(#scG1)"/>
+        <polygon points="34,20 38,32 50,32 40,39 44,51 34,44 24,51 28,39 18,32 30,32" fill="rgba(255,255,255,.92)"/>
+      </svg>
+    </div>
+    <div class="main-title">Bookmark <span class="green">Tab</span> Manager</div>
+    <div class="sub">Your new tab. <span class="green">Beautifully organized.</span><span class="cur"></span></div>
+    <div id="scBadgesRow"></div>
+    <div class="browser-row"><div class="bpill cp">🌐 Chrome</div><div class="bpill fp">🦊 Firefox</div></div>
+  </div>
+  <div class="divider"></div>
+  <div id="laptopSection">
+    <div class="laptop-wrap">
+      <div class="notch"><div class="cam-dot"></div></div>
+      <div class="laptop-screen">
+        <div class="screen-chrome">
+          <div class="sc-dot sc-r"></div><div class="sc-dot sc-y"></div><div class="sc-dot sc-g"></div>
+          <div class="sc-bar"><span class="sc-url">New Tab — Bookmark Tab Manager</span></div>
+        </div>
+        <div class="screen-content">
+          <video id="appVideo" autoplay loop muted playsinline></video>
+          <div id="videoPH" onclick="document.getElementById('fileIn').click()">
+            <div class="ph-icon">🖥️</div>
+            <div class="ph-t">Upload your BTM screen recording</div>
+            <div class="ph-s">Plays inside this laptop frame<br>Then export the combined video below</div>
+            <div class="ph-btn">📹 Upload video</div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-hinge"></div><div class="laptop-base"></div>
+    </div>
+    <div class="laptop-glow"></div>
+    <div class="comm-row">
+      <div class="cl wa">💬 WhatsApp Community</div>
+      <div class="cl tg">✈️ Telegram Community</div>
+    </div>
+    <div class="foot-tag">TEAMEXYKINGS &nbsp;·&nbsp; CHENNAI</div>
+  </div>
+</div>
+
+<div id="scPanel">
+  <div class="panel-tab-row">
+    <button class="sc-ptab active" onclick="sc_switchTab('tiles',this)">🏷️ EDIT TILES</button>
+    <button class="sc-ptab" onclick="sc_switchTab('video',this)">📹 UPLOAD VIDEO</button>
+    <button class="sc-ptab" onclick="sc_switchTab('export',this)">🎬 EXPORT</button>
+  </div>
+
+  <div class="sc-panel-body active" id="sc-tab-tiles">
+    <div style="font-size:11px;color:#4a3a1a;margin-bottom:10px;">Click any tile to edit · ✕ to remove · Card updates live</div>
+    <div id="scTilesEditor"></div>
+  </div>
+
+  <div class="sc-panel-body" id="sc-tab-video">
+    <div id="uploadZone" onclick="document.getElementById('fileIn').click()">
+      <div class="uz-icon">📹</div>
+      <div>
+        <div class="uz-t" id="uzText">Click or drag & drop your BTM screen recording</div>
+        <div class="uz-s">MP4 · MOV · WebM · Any length · Plays inside the laptop frame above</div>
+      </div>
+    </div>
+    <input type="file" id="fileIn" accept="video/*">
+    <div class="info-box">
+      <strong style="color:rgba(255,176,40,.5);">HOW TO RECORD YOUR BTM SCREEN</strong><br>
+      <strong style="color:#6a5a2a;">Windows:</strong> <kbd style="background:#000000;padding:1px 5px;border-radius:3px;color:#FFB028;">Win + G</kbd> → Record · or use OBS Studio (free)<br>
+      <strong style="color:#6a5a2a;">Mac:</strong> <kbd style="background:#000000;padding:1px 5px;border-radius:3px;color:#FFB028;">Cmd + Shift + 5</kbd> → Record selected area<br>
+      Record 15–60s of BTM in action, then upload it here
+    </div>
+  </div>
+
+  <div class="sc-panel-body" id="sc-tab-export">
+    <div style="font-size:11px;color:rgba(255,176,40,.5);font-weight:700;letter-spacing:1px;margin-bottom:6px;">HOW IT WORKS</div>
+    <div style="font-size:12px;color:#5a4a1a;line-height:1.8;background:rgba(255,176,40,.04);border:1px solid rgba(255,176,40,.1);border-radius:8px;padding:10px 14px;margin-bottom:14px;">
+      Upload your BTM video (Video tab) →<br>
+      <strong style="color:#7a6a2a;">⬇ Download video</strong> = browser captures banner + your video into one file (no screen record needed, laptop only)<br>
+      <strong style="color:#7a6a2a;">🔴 Record screen</strong> = use this on any device or if Download doesn't work — select this tab in the picker
+    </div>
+
+    <div style="font-size:11px;color:rgba(255,176,40,.5);font-weight:700;letter-spacing:1px;margin-bottom:10px;">RESOLUTION</div>
+    <div class="rec-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+      <div class="res-card" id="rc-2k">
+        <div class="ratio-preview rp-pt">▭</div>
+        <div class="res-title">2K</div>
+        <div class="res-size">1440 × 1437</div>
+        <div class="res-for">Instagram post<br>Facebook post</div>
+        <div class="card-btns">
+          <button class="act-btn btn-dl" id="db-2k" onclick="sc_directExport('2k')" disabled>⬇ Download</button>
+          <button class="act-btn btn-rec" id="rb-2k" onclick="sc_screenRec('2k')">🔴 Record</button>
+        </div>
+        <div class="res-hint" id="hint-2k">Upload video to enable Download</div>
+      </div>
+      <div class="res-card" id="rc-4k">
+        <div class="ratio-preview rp-pt">▭</div>
+        <div class="res-title">4K</div>
+        <div class="res-size">2880 × 2875</div>
+        <div class="res-for">Max quality<br>Slower export</div>
+        <div class="card-btns">
+          <button class="act-btn btn-dl" id="db-4k" onclick="sc_directExport('4k')" disabled>⬇ Download</button>
+          <button class="act-btn btn-rec" id="rb-4k" onclick="sc_screenRec('4k')">🔴 Record</button>
+        </div>
+        <div class="res-hint" id="hint-4k">Upload video to enable Download</div>
+      </div>
+    </div>
+
+    <div id="scProgressWrap">
+      <div id="scProgressBar"><div id="scProgressFill"></div></div>
+      <div id="scProgressLabel"></div>
+    </div>
+    <div id="scStatusMsg">Upload your video first, then choose a format above</div>
+    <div class="info-box">
+      <strong style="color:rgba(255,176,40,.4);">AFTER DOWNLOAD</strong><br>
+      File saves as <code style="background:#000000;padding:1px 5px;border-radius:3px;color:#FFB028;">.webm</code> →
+      open in <strong style="color:#6a5a2a;">CapCut</strong> (free · capcut.com) →
+      set ratio → export 1080p MP4 → post 🚀
+    </div>
+  </div>
+</div>
+
+<canvas id="offscreen" style="display:none;"></canvas>
+
+
+
+</div>
+<div id="tool-sk" class="tool-panel">
+
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="sk_showTab('poster',this)">🖼️ Poster</button>
+  <button class="tab-btn" onclick="sk_showTab('posts',this)">📝 Posts</button>
+  <button class="tab-btn" onclick="sk_showTab('strategy',this)">📊 Strategy</button>
+  <button class="tab-btn" onclick="sk_showTab('producthunt',this)">🦁 Product Hunt</button>
+  <button class="tab-btn" onclick="sk_showTab('reddit',this)">🟠 Reddit</button>
+  <button class="tab-btn" onclick="sk_showTab('shorts',this)">🎬 Shorts/Reels</button>
+  <button class="tab-btn" onclick="sk_showTab('ads',this)">💰 Paid Ads</button>
+  <button class="tab-btn" onclick="sk_showTab('qr',this)">📱 QR & Links</button>
+</div>
+
+<!-- POSTER -->
+<div id="tab-poster" class="panel active">
+  <h2>🖼️ Promotional Poster</h2><p class="sub">Download and post on any platform</p>
+  <canvas id="posterCanvas" width="1080" height="1080" style="width:480px;height:480px;"></canvas>
+  <br><button class="dl-btn" onclick="sk_dlCanvas('posterCanvas','BTM_Poster_1080x1080.png')">⬇ Download 1080×1080</button>
+  <br><br>
+  <canvas id="bannerCanvas" width="1200" height="630" style="width:480px;height:252px;margin-top:8px;"></canvas>
+  <br><button class="dl-btn" onclick="sk_dlCanvas('bannerCanvas','BTM_Banner_1200x630.png')">⬇ Download 1200×630 (FB/LinkedIn)</button>
+</div>
+
+<!-- POSTS -->
+<div id="tab-posts" class="panel">
+  <h2>📝 Ready-to-Post Copy</h2><p class="sub">Click Copy → paste directly into each platform</p>
+
+  <div class="post-card"><div class="plabel" style="color:#fff;">𝕏 X (Twitter)</div>
+  <div class="post-text" id="txt-x">🔖 Just launched Bookmark Tab Manager on Chrome & Firefox!
+
+Your new tab → beautiful bookmark workspace ✨
+
+✅ Smart folders + drag & drop
+✅ Live clock + weather  
+✅ 50 themes + video backgrounds
+✅ AI auto-sort bookmarks
+✅ Privacy mode for screen sharing
+
+100% Free 🚀
+
+🌐 Chrome: chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+🦊 Firefox: addons.mozilla.org/addon/bookmark-tab-manager-fx/
+💬 WhatsApp: chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram: t.me/BookmarkTabManager
+
+#ChromeExtension #FirefoxAddon #Productivity #NewTab #MadeInIndia #BuildInPublic</div>
+  <button class="copy-btn" onclick="sk_cp('txt-x',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#1877f2;">📘 Facebook</div>
+  <div class="post-text" id="txt-fb">🎉 Bookmark Tab Manager is now live on Chrome AND Firefox!
+
+Every time you open a new tab, instead of a blank page you get a beautifully organised bookmark manager.
+
+🆓 Completely free to use
+📁 Organise into Work, Personal, Shopping spaces
+🔒 Child lock + privacy mode
+🎬 Video & Unsplash photo backgrounds
+🤖 AI auto-sort your bookmarks
+
+Pro plans from ₹299/month for power users.
+
+🌐 Chrome: https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+🦊 Firefox: https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+💬 WhatsApp Community: https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram: https://t.me/BookmarkTabManager
+
+Built with ❤️ in Chennai — TeamExyKings</div>
+  <button class="copy-btn" onclick="sk_cp('txt-fb',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#e1306c;">📸 Instagram</div>
+  <div class="post-text" id="txt-ig">🔖 Your new tab just got a serious upgrade — Chrome AND Firefox! ✨
+
+Meet Bookmark Tab Manager
+
+📁 Smart folders — Work, Personal, Shopping
+🌈 50 gradient themes + video backgrounds
+🕐 Live clock + real-time weather
+🔒 Privacy mode + child lock PIN
+🤖 AI auto-sorts your bookmarks
+
+Completely FREE 🚀
+
+🌐 Chrome & 🦊 Firefox — link in bio
+💬 WhatsApp: chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram: t.me/BookmarkTabManager
+.
+.
+#ChromeExtension #FirefoxAddon #NewTab #BookmarkManager #ProductivityApp #WorkFromHome #TechTools #IndieHacker #MadeInIndia #BuildInPublic #TeamExyKings</div>
+  <button class="copy-btn" onclick="sk_cp('txt-ig',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#0a66c2;">💼 LinkedIn</div>
+  <div class="post-text" id="txt-li">🚀 Bookmark Tab Manager is live on Chrome Web Store AND Firefox Add-ons!
+
+It started as a weekend project — a browser extension that replaces your default new tab with a beautifully organised bookmark manager.
+
+What I built:
+✅ Smart spaces & folders with drag & drop
+✅ Live clock, weather, 50+ themes
+✅ AI-powered auto-categorise (Claude API)
+✅ Privacy mode for screen sharing
+✅ Works on Chrome, Edge, Brave AND Firefox
+✅ One Pro license covers both browsers
+
+Tech: Vanilla JS · Supabase · Razorpay · Brevo · Web Audio API · MV3
+
+Free to install. Pro from ₹299/month.
+
+🌐 Chrome: https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+🦊 Firefox: https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+💬 WhatsApp: https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram: https://t.me/BookmarkTabManager
+
+#ChromeExtension #IndieHacker #BuildInPublic #MadeInIndia #Productivity</div>
+  <button class="copy-btn" onclick="sk_cp('txt-li',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#2aabee;">✈️ Telegram</div>
+  <div class="post-text" id="txt-tg">👋 Welcome to the Bookmark Tab Manager community!
+
+🔖 What is BTM?
+Replaces your Chrome/Firefox new tab with a beautiful bookmark workspace.
+
+✅ FREE:
+• Smart folders + drag & drop
+• Live clock + weather
+• Import bookmarks in 1 click
+• Privacy mode, session history
+• 7 & 8 column layout
+
+⭐ PRO from ₹299/month:
+• 50 gradient themes + video backgrounds
+• AI auto-categorise (Claude AI)
+• Child lock, ambient sounds
+• Heatmap, streak tracker
+• One license — Chrome AND Firefox!
+
+🌐 Chrome: https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+🦊 Firefox: https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+💬 WhatsApp: https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+
+Built with ❤️ in Chennai — TeamExyKings</div>
+  <button class="copy-btn" onclick="sk_cp('txt-tg',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#25d366;">💬 WhatsApp Community Invite</div>
+  <div class="post-text" id="txt-wa">Hey! 👋 I've been using this free Chrome & Firefox extension called Bookmark Tab Manager — it turns your new tab into a beautiful bookmark workspace with folders, themes, live clock and weather.
+
+Install free:
+🌐 Chrome: https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+🦊 Firefox: https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+
+Join our WhatsApp community for updates & support:
+https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX</div>
+  <button class="copy-btn" onclick="sk_cp('txt-wa',this)">📋 Copy</button></div>
+</div>
+
+<!-- STRATEGY -->
+<div id="tab-strategy" class="panel">
+  <h2>📊 Promotion Strategy</h2><p class="sub">Ranked by ROI — start free, scale with paid</p>
+  <div class="tip-box">💡 <strong>Rule:</strong> Get 100 organic users first → understand what they love → then spend money amplifying. Don't pay for ads before you know your user.</div>
+  <div class="sgrid">
+    <div class="sc"><h3>🦁 Product Hunt</h3><span class="badge free">FREE</span><ul><li>Launch Tuesday 12:01 AM PT</li><li>Get 50+ upvotes in first 2 hours</li><li>Reply to every comment</li><li>500+ installs in one day possible</li><li>#1 Product of Day = huge exposure</li></ul><div class="price">Cost: ₹0</div></div>
+    <div class="sc"><h3>🟠 Reddit</h3><span class="badge free">FREE</span><ul><li>r/chrome, r/productivity ★ Best</li><li>r/webdev, r/firefox, r/InternetIsBeautiful</li><li>Post as "I built this" story</li><li>Reply to every comment</li><li>Space posts 1–2 weeks apart</li></ul><div class="price">Cost: ₹0</div></div>
+    <div class="sc"><h3>🎬 YouTube Shorts</h3><span class="badge free">FREE</span><ul><li>60s screen recording demos</li><li>Hook: "Your new tab is wasting time"</li><li>Show before vs after</li><li>Post 2–3x per week</li><li>Link in description to both stores</li></ul><div class="price">Cost: ₹0</div></div>
+    <div class="sc"><h3>𝕏 #BuildInPublic</h3><span class="badge free">FREE</span><ul><li>Share weekly journey updates</li><li>Post revenue milestones</li><li>Tag @ChromeDevs @firefox</li><li>Dev community loves BTM story</li><li>Thread about what you learned</li></ul><div class="price">Cost: ₹0</div></div>
+    <div class="sc"><h3>📸 Instagram Reels</h3><span class="badge free">FREE → PAID</span><ul><li>30–60s screen recording demos</li><li>"New tab transformation" format</li><li>Productivity niche = viral potential</li><li>Paid: ₹1,500/month India</li><li>~3,000–8,000 reach/day</li></ul><div class="price">Paid: ₹1,500–₹3,000/mo</div></div>
+    <div class="sc"><h3>📘 Facebook Ads</h3><span class="badge paid">PAID</span><ul><li>Cheapest CPC in India (₹0.50–₹1.50)</li><li>Target: Chrome users, productivity fans</li><li>Same campaign as Instagram</li><li>Start with ₹500 test</li><li>Best for general Indian audience</li></ul><div class="price">Budget: ₹1,000–₹2,000/mo</div></div>
+    <div class="sc"><h3>📺 YouTube Ads</h3><span class="badge paid">PAID</span><ul><li>Skip ads on productivity videos</li><li>India: ₹0.25–₹0.50 per view</li><li>Use your existing demo video</li><li>₹1,000 = ~3,000–4,000 views</li></ul><div class="price">Budget: ₹1,000–₹2,000/mo</div></div>
+    <div class="sc"><h3>💼 LinkedIn Ads</h3><span class="badge paid">PAID</span><ul><li>Most expensive (₹5–₹15/click)</li><li>Best for Pro plan conversion</li><li>Target: devs, product managers</li><li>Only when Pro revenue is stable</li></ul><div class="price">Budget: ₹5,000+/mo</div></div>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-top:24px;">
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px;">📅 Launch Timeline</div>
+    <div style="font-size:11px;color:#9ca3af;line-height:2.2;">
+      <strong style="color:#FFB028;">Week 1–2:</strong> Product Hunt + Reddit + WhatsApp/Telegram groups<br>
+      <strong style="color:#FFB028;">Week 3–4:</strong> YouTube Shorts (3 videos) + X #BuildInPublic thread<br>
+      <strong style="color:#FFB028;">Month 2:</strong> Instagram Reels organic + Facebook Ads ₹500 test<br>
+      <strong style="color:#FFB028;">Month 3+:</strong> Scale what's working, add YouTube ads<br>
+      <strong style="color:#f59e0b;">International:</strong> Only after Pro converting well in India
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT HUNT -->
+<div id="tab-producthunt" class="panel">
+  <h2>🦁 Product Hunt Launch Kit</h2><p class="sub">Biggest free launch — can get 500+ installs in one day</p>
+  <div class="tip-box">💡 <strong>Launch day:</strong> Tuesday 12:01 AM Pacific Time<br>💡 <strong>Key:</strong> 50+ upvotes in first 2 hours — reply to every comment immediately</div>
+
+  <div class="post-card"><div class="plabel" style="color:#da552f;">🦁 Tagline (60 chars)</div>
+  <div class="post-text" id="txt-ph-tag">Turn every new tab into a beautiful bookmark manager</div>
+  <button class="copy-btn" onclick="sk_cp('txt-ph-tag',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#da552f;">🦁 Description</div>
+  <div class="post-text" id="txt-ph-desc">Bookmark Tab Manager replaces your new tab with a beautiful, organised workspace for your bookmarks. Works on Chrome, Edge, Brave AND Firefox.
+
+The problem: Most people have 100+ bookmarks scattered everywhere — impossible to find anything. BTM fixes this with smart spaces, folders, and drag & drop.
+
+Key features:
+→ Unlimited spaces & folders (Work, Personal, Shopping etc.)
+→ One-click import from Chrome/Firefox with AI auto-categorise
+→ Live clock + weather on every new tab
+→ 50 gradient themes, video backgrounds, Unsplash photos
+→ Privacy mode — blurs bookmarks during screen sharing
+→ Child lock with PIN for shared computers
+→ Session history — all URLs you've visited
+→ Ambient sounds while you work
+→ Works on Chrome AND Firefox with one Pro license
+
+Free forever. Pro from ₹299/month.
+Built solo in Chennai 🇮🇳 — Vanilla JS + Supabase + Razorpay.
+
+Community:
+💬 WhatsApp: https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram: https://t.me/BookmarkTabManager</div>
+  <button class="copy-btn" onclick="sk_cp('txt-ph-desc',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#da552f;">🦁 First Comment (post immediately after launch)</div>
+  <div class="post-text" id="txt-ph-comment">Hey Product Hunt! 👋
+
+I'm Yash from Chennai, India — I built Bookmark Tab Manager over the past 2 months.
+
+It started because I had 200+ bookmarks across random folders and could never find anything. I built a weekend prototype, then kept going.
+
+Things I'm proud of:
+• Zero external JS libraries — 100% vanilla JS (passed Chrome's strict MV3 review)
+• Works on Chrome AND Firefox with one codebase
+• AI auto-categorise using Claude API on import
+• Privacy mode that blurs bookmarks during screen sharing
+• Session history tracks all URLs you visit
+• Web Audio API ambient sounds — no CORS issues in extensions
+
+Completely free. Pro plan for themes, AI, analytics.
+
+Would love your honest feedback — what would make this a daily driver for you?
+
+Chrome: https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+Firefox: https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+WhatsApp: https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX</div>
+  <button class="copy-btn" onclick="sk_cp('txt-ph-comment',this)">📋 Copy</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#da552f;">🦁 Topics/Tags</div>
+  <div class="post-text" id="txt-ph-topics">Chrome Extensions
+Productivity
+Browser
+Firefox
+Bookmarks
+Developer Tools
+Open Source</div>
+  <button class="copy-btn" onclick="sk_cp('txt-ph-topics',this)">📋 Copy</button></div>
+
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-top:8px;">
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px;">✅ Launch Day Checklist</div>
+    <div style="font-size:11px;color:#9ca3af;line-height:2.2;">
+      ☐ Submit at 12:01 AM Pacific Time (Tuesday)<br>
+      ☐ Add 3–5 screenshots (Chrome + Firefox shown)<br>
+      ☐ Add demo video (YouTube link)<br>
+      ☐ Post maker comment immediately<br>
+      ☐ Share in WhatsApp + Telegram communities<br>
+      ☐ Post on X/Twitter with #ProductHunt<br>
+      ☐ Message dev friends to upvote<br>
+      ☐ Reply to EVERY comment within 1 hour<br>
+      ☐ Post on LinkedIn about launch<br>
+      ☐ Add "Featured on Product Hunt" badge to landing page
+    </div>
+  </div>
+</div>
+
+<!-- REDDIT -->
+<div id="tab-reddit" class="panel">
+  <h2>🟠 Reddit Launch Kit</h2><p class="sub">Free, highly targeted — dev community loves indie projects</p>
+  <div class="tip-box">💡 Read each sub's rules before posting. Space posts 1–2 weeks apart. Reply to every comment.</div>
+
+  <div class="post-card"><div class="plabel" style="color:#ff4500;">🟠 r/chrome — Title</div>
+  <div class="post-text" id="txt-rd-ch-t">I built a free extension that turns your new tab into an organised bookmark workspace (Chrome + Firefox)</div>
+  <button class="copy-btn" onclick="sk_cp('txt-rd-ch-t',this)">📋 Copy Title</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#ff4500;">🟠 r/chrome — Body</div>
+  <div class="post-text" id="txt-rd-ch-b">Hey r/chrome!
+
+Been building Bookmark Tab Manager for 2 months — replaces your new tab with an organised bookmark manager.
+
+What it does:
+- Smart spaces & folders (Work, Personal, Shopping etc.)
+- One-click import of Chrome/Firefox bookmarks with AI auto-categorise
+- Live clock + weather
+- Drag & drop reorder, tags, bulk select
+- Privacy mode — blurs bookmarks during screen sharing
+- Works on Chrome, Edge, Brave AND Firefox
+- Undo delete, session history, stale bookmark detection
+
+Completely free. Pro plan adds themes, video backgrounds, AI and analytics.
+
+Feedback welcome — what would make it a must-have?
+
+Chrome: https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+Firefox: https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+
+Community:
+💬 https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ https://t.me/BookmarkTabManager</div>
+  <button class="copy-btn" onclick="sk_cp('txt-rd-ch-b',this)">📋 Copy Body</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#ff4500;">🟠 r/productivity — Title</div>
+  <div class="post-text" id="txt-rd-pr-t">I had 200+ unorganised bookmarks — so I built a free Chrome/Firefox extension to fix that</div>
+  <button class="copy-btn" onclick="sk_cp('txt-rd-pr-t',this)">📋 Copy Title</button></div>
+
+  <div class="post-card"><div class="plabel" style="color:#ff4500;">🟠 r/productivity — Body</div>
+  <div class="post-text" id="txt-rd-pr-b">Context: I had bookmarks in random folders — couldn't find anything. Built this to fix my own problem.
+
+Bookmark Tab Manager replaces your new tab with a proper workspace:
+
+- Spaces: Work / Personal / Shopping / Travel etc.
+- Import all existing bookmarks in one click — AI auto-sorts them
+- Live clock, weather, ambient sounds (rain, ocean, fireplace...)
+- Privacy mode when screen sharing
+- Session history shows everything you've visited
+- Works on Chrome AND Firefox
+
+2 months to build solo. Free — Pro plan has extra themes and analytics.
+
+Anyone else struggle with bookmark organisation? What's your current system?
+
+Links in comments (spam filter)
+
+Community:
+💬 WhatsApp: https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram: https://t.me/BookmarkTabManager</div>
+  <button class="copy-btn" onclick="sk_cp('txt-rd-pr-b',this)">📋 Copy Body</button></div>
+
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-top:8px;">
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px;">📋 Target Subreddits (in order)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#9ca3af;">
+      <div>🟠 r/chrome <span style="color:#FFB028;">★</span></div><div>🟠 r/productivity <span style="color:#FFB028;">★</span></div>
+      <div>🟠 r/firefox</div><div>🟠 r/InternetIsBeautiful</div>
+      <div>🟠 r/webdev</div><div>🟠 r/sideprojects</div>
+      <div>🟠 r/india</div><div>🟠 r/entrepreneur</div>
+      <div>🟠 r/startups</div><div>🟠 r/programming</div>
+    </div>
+  </div>
+</div>
+
+<!-- SHORTS -->
+<div id="tab-shorts" class="panel">
+  <h2>🎬 YouTube Shorts & Instagram Reels</h2><p class="sub">60s videos — highest organic reach for free</p>
+  <div class="tip-box">💡 <strong>Tools:</strong> OBS Studio (free record) · CapCut (free edit)<br>💡 <strong>Hook:</strong> First 3 seconds must grab — start with the problem</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="post-card"><div class="plabel" style="color:#ff0000;">🎬 Short #1 — The Hook</div>
+    <div class="post-text" style="font-size:11px;line-height:1.8;">
+<strong style="color:#FFB028;">Hook 0–3s:</strong> "Your Chrome new tab is wasting your time"
+<strong style="color:#FFB028;">Problem 3–10s:</strong> Show messy bookmarks toolbar
+<strong style="color:#FFB028;">Solution 10–45s:</strong> Open BTM — spaces, folders, theme
+<strong style="color:#FFB028;">Features 45–55s:</strong> Clock, weather, privacy mode
+<strong style="color:#FFB028;">CTA 55–60s:</strong> "Free on Chrome & Firefox — link in bio"
+<strong style="color:#f59e0b;">Caption:</strong> "I replaced my boring new tab 🔥 #chrome #firefox #productivity"
+    </div></div>
+    <div class="post-card"><div class="plabel" style="color:#e1306c;">🎬 Short #2 — Import Demo</div>
+    <div class="post-text" style="font-size:11px;line-height:1.8;">
+<strong style="color:#FFB028;">Hook 0–3s:</strong> "Import 200 bookmarks in 10 seconds"
+<strong style="color:#FFB028;">Demo 3–50s:</strong> Click Import → AI auto-categorises
+Show Work / Tech / Shopping spaces created
+<strong style="color:#FFB028;">CTA 50–60s:</strong> "Free on Chrome & Firefox"
+<strong style="color:#f59e0b;">Caption:</strong> "AI sorted all my bookmarks 🤖 #AI #chrome #firefox"
+    </div></div>
+    <div class="post-card"><div class="plabel" style="color:#ff0000;">🎬 Short #3 — Privacy Mode</div>
+    <div class="post-text" style="font-size:11px;line-height:1.8;">
+<strong style="color:#FFB028;">Hook 0–3s:</strong> "This browser extension has a privacy mode 👀"
+<strong style="color:#FFB028;">Demo 3–50s:</strong> Show blur on screen share
+Show child lock PIN
+<strong style="color:#FFB028;">CTA 50–60s:</strong> "Free — Bookmark Tab Manager"
+<strong style="color:#f59e0b;">Caption:</strong> "Did you know this? 😮 #privacy #chrome #firefox"
+    </div></div>
+    <div class="post-card"><div class="plabel" style="color:#e1306c;">🎬 Short #4 — Theme Showcase</div>
+    <div class="post-text" style="font-size:11px;line-height:1.8;">
+<strong style="color:#FFB028;">Hook 0–3s:</strong> "50 themes for your new tab 🎨"
+<strong style="color:#FFB028;">Demo 3–50s:</strong> Montage of gradient themes, video bg, Unsplash
+<strong style="color:#FFB028;">CTA 50–60s:</strong> "Free — Bookmark Tab Manager"
+<strong style="color:#f59e0b;">Caption:</strong> "Aesthetic new tab ✨ #aesthetic #chrome #newTab"
+    </div></div>
+  </div>
+  <div class="post-card" style="margin-top:16px;"><div class="plabel" style="color:#ff0000;">📝 YouTube/Reels Description Template</div>
+  <div class="post-text" id="txt-yt">Turn your boring Chrome/Firefox new tab into a beautiful bookmark manager!
+
+✅ Free extension
+✅ Smart folders + drag & drop
+✅ 50 themes + video backgrounds
+✅ AI auto-sort bookmarks
+
+🔗 Install Free:
+Chrome → https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj
+Firefox → https://addons.mozilla.org/addon/bookmark-tab-manager-fx/
+
+Community:
+💬 WhatsApp → https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+✈️ Telegram → https://t.me/BookmarkTabManager
+
+#ChromeExtension #Firefox #NewTab #Productivity #BookmarkManager #MadeInIndia</div>
+  <button class="copy-btn" onclick="sk_cp('txt-yt',this)">📋 Copy</button></div>
+</div>
+
+<!-- ADS -->
+<div id="tab-ads" class="panel">
+  <h2>💰 Paid Ads Playbook</h2><p class="sub">Start small in India — scale internationally when Pro converts</p>
+  <div class="tip-box">💡 <strong>Don't start paid until:</strong> 100+ organic users and you know why they love BTM.<br>💡 <strong>Minimum test:</strong> ₹500–₹1,000 per platform</div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px;">
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:14px;">📊 Monthly Budget (India)</div>
+    <table style="width:100%;font-size:11px;border-collapse:collapse;">
+      <tr style="background:#0f172a;"><th style="padding:8px;text-align:left;color:#6b7280;">Platform</th><th style="padding:8px;color:#6b7280;">Budget</th><th style="padding:8px;color:#6b7280;">CPC</th><th style="padding:8px;color:#6b7280;">Clicks/Views</th></tr>
+      <tr style="border-top:1px solid #1f2937;"><td style="padding:8px;color:#e5e7eb;">Instagram + Facebook</td><td style="padding:8px;color:#FFB028;text-align:center;">₹1,500</td><td style="padding:8px;color:#9ca3af;text-align:center;">₹0.50–₹1.50</td><td style="padding:8px;color:#9ca3af;text-align:center;">1,000–3,000</td></tr>
+      <tr style="border-top:1px solid #1f2937;background:#111827;"><td style="padding:8px;color:#e5e7eb;">YouTube Shorts Ads</td><td style="padding:8px;color:#FFB028;text-align:center;">₹1,000</td><td style="padding:8px;color:#9ca3af;text-align:center;">₹0.25–₹0.50</td><td style="padding:8px;color:#9ca3af;text-align:center;">2,000–4,000</td></tr>
+      <tr style="border-top:1px solid #1f2937;"><td style="padding:8px;color:#FFB028;font-weight:700;">Total</td><td style="padding:8px;color:#FFB028;font-weight:700;text-align:center;">₹2,500</td><td style="padding:8px;text-align:center;">—</td><td style="padding:8px;text-align:center;">—</td></tr>
+    </table>
+  </div>
+  <div class="post-card"><div class="plabel" style="color:#1877f2;">📘 FB/Instagram Ad Primary Text</div>
+  <div class="post-text" id="txt-fb-ad">😩 Tired of a blank new tab every time you open Chrome or Firefox?
+
+Bookmark Tab Manager turns every new tab into your personal command centre 🔖
+
+✅ Organise into Work, Personal, Shopping spaces
+✅ Find any bookmark in 2 seconds
+✅ Beautiful themes + live clock + weather
+✅ Works on Chrome AND Firefox
+
+Join our community:
+💬 https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX
+
+100% Free to install 👇</div>
+  <button class="copy-btn" onclick="sk_cp('txt-fb-ad',this)">📋 Copy</button></div>
+  <div class="post-card"><div class="plabel" style="color:#1877f2;">📘 Ad Headline</div>
+  <div class="post-text" id="txt-fb-hl">Your new tab. Reimagined. Free.</div>
+  <button class="copy-btn" onclick="sk_cp('txt-fb-hl',this)">📋 Copy</button></div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-top:8px;">
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px;">🎯 FB Ads Manager Targeting</div>
+    <div style="font-size:11px;color:#9ca3af;line-height:2;">
+      <strong style="color:#e5e7eb;">Location:</strong> India — Mumbai, Bangalore, Delhi, Chennai, Hyderabad<br>
+      <strong style="color:#e5e7eb;">Age:</strong> 18–45<br>
+      <strong style="color:#e5e7eb;">Interests:</strong> Google Chrome, Firefox, Productivity, Technology<br>
+      <strong style="color:#e5e7eb;">Behaviours:</strong> Frequent internet users, Early adopters<br>
+      <strong style="color:#e5e7eb;">Objective:</strong> Traffic → Chrome Store + Firefox AMO<br>
+      <strong style="color:#e5e7eb;">Daily budget:</strong> ₹50–₹100/day to start
+    </div>
+  </div>
+</div>
+
+<!-- QR & LINKS -->
+<div id="tab-qr" class="panel">
+  <h2>📱 QR Codes & Links</h2><p class="sub">Download for presentations, posters, cards</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;">
+    <div style="text-align:center;"><div style="font-size:12px;color:#6b7280;margin-bottom:12px;font-weight:600;">🌐 Chrome Web Store</div>
+    <canvas id="qrChrome" width="220" height="220"></canvas>
+    <br><button class="dl-btn" style="margin-top:10px;" onclick="sk_dlCanvas('qrChrome','BTM_QR_Chrome.png')">⬇ Download</button></div>
+    <div style="text-align:center;"><div style="font-size:12px;color:#6b7280;margin-bottom:12px;font-weight:600;">🦊 Firefox Add-ons</div>
+    <canvas id="qrFirefox" width="220" height="220"></canvas>
+    <br><button class="dl-btn" style="margin-top:10px;" onclick="sk_dlCanvas('qrFirefox','BTM_QR_Firefox.png')">⬇ Download</button></div>
+    <div style="text-align:center;"><div style="font-size:12px;color:#6b7280;margin-bottom:12px;font-weight:600;">💬 WhatsApp Community</div>
+    <canvas id="qrWA" width="220" height="220"></canvas>
+    <br><button class="dl-btn" style="margin-top:10px;" onclick="sk_dlCanvas('qrWA','BTM_QR_WhatsApp.png')">⬇ Download</button></div>
+    <div style="text-align:center;"><div style="font-size:12px;color:#6b7280;margin-bottom:12px;font-weight:600;">✈️ Telegram Community</div>
+    <canvas id="qrTG" width="220" height="220"></canvas>
+    <br><button class="dl-btn" style="margin-top:10px;" onclick="sk_dlCanvas('qrTG','BTM_QR_Telegram.png')">⬇ Download</button></div>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-top:24px;">
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px;">🔗 All Links</div>
+    <div style="font-size:11px;line-height:2.4;color:#9ca3af;">
+      <strong style="color:#e5e7eb;">Chrome Store:</strong> <span style="color:#FFB028;">https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj</span><br>
+      <strong style="color:#e5e7eb;">Firefox AMO:</strong> <span style="color:#FFB028;">https://addons.mozilla.org/addon/bookmark-tab-manager-fx/</span><br>
+      <strong style="color:#e5e7eb;">Landing Page:</strong> <span style="color:#FFB028;">https://yashwanthramsomireddy.github.io/bookmark-tab-manager/</span><br>
+      <strong style="color:#e5e7eb;">Privacy Policy:</strong> <span style="color:#FFB028;">https://yashwanthramsomireddy.github.io/bookmark-tab-manager/privacy-policy.html</span><br>
+      <strong style="color:#e5e7eb;">WhatsApp Community:</strong> <span style="color:#FFB028;">https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX</span><br>
+      <strong style="color:#e5e7eb;">Telegram Community:</strong> <span style="color:#FFB028;">https://t.me/BookmarkTabManager</span><br>
+      <strong style="color:#e5e7eb;">YouTube Demo:</strong> <span style="color:#FFB028;">https://www.youtube.com/watch?v=aDdHX8eYmkU</span><br>
+      <strong style="color:#e5e7eb;">Donate (PayPal):</strong> <span style="color:#FFB028;">https://paypal.me/yash92duster</span>
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<div id="tool-yt" class="tool-panel">
+
+
+<div class="section">
+  <h2>📺 YouTube Banner — 2048 × 1152px</h2>
+  <div class="size-label">Display at 50% scale below | Downloads at full 2048×1152</div>
+  <canvas id="ytBanner" width="2048" height="1152" style="width:100%;max-width:900px;"></canvas>
+  <br><button class="btn" onclick="yt_downloadCanvas('ytBanner','TeamExyKings_YT_Banner_2048x1152.png')">⬇ Download Banner (2048×1152)</button>
+</div>
+
+<div class="section">
+  <h2>💧 Video Watermark — 150 × 150px</h2>
+  <div class="size-label">Actual size</div>
+  <canvas id="watermark" width="150" height="150"></canvas>
+  <br><button class="btn" onclick="yt_downloadCanvas('watermark','TeamExyKings_Watermark_150x150.png')">⬇ Download Watermark (150×150)</button>
+</div>
+
+
+
+</div>
+<script>
+
+function showMainTool(prefix, btn){
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.mainTabBtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tool-'+prefix).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleHint(){
+  document.getElementById('hintPanel').classList.toggle('show');
+}
+(function(){
+
+function drawIcon(canvas){
+  // Ribbon+star+dot BTM mark — the original shape, recolored green → amber with a pitch-black
+  // background (was a dark-green gradient). Restored per Yash's request after a brief detour
+  // through a different "real shipped icon" shape in v1.22.0.
+  const s = canvas.width;
+  const ctx = canvas.getContext('2d');
+  const r = s * 0.18; // corner radius
+
+  // Background — pitch black
+  ctx.fillStyle = '#000000';
+  roundRect(ctx, 0, 0, s, s, r);
+  ctx.fill();
+
+  // Subtle amber glow (was green)
+  const glow = ctx.createRadialGradient(s*0.5, s*0.4, 0, s*0.5, s*0.4, s*0.55);
+  glow.addColorStop(0, 'rgba(255,176,40,0.18)');
+  glow.addColorStop(1, 'rgba(255,176,40,0)');
+  ctx.fillStyle = glow;
+  roundRect(ctx, 0, 0, s, s, r);
+  ctx.fill();
+
+  // Bookmark ribbon shape
+  const bx = s * 0.26;
+  const bw = s * 0.48;
+  const by = s * 0.14;
+  const bh = s * 0.62;
+  const notch = s * 0.13;
+
+  ctx.beginPath();
+  ctx.moveTo(bx, by);
+  ctx.lineTo(bx + bw, by);
+  ctx.lineTo(bx + bw, by + bh);
+  ctx.lineTo(bx + bw/2, by + bh - notch);
+  ctx.lineTo(bx, by + bh);
+  ctx.closePath();
+
+  // Amber gradient fill for bookmark (was green)
+  const bmGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+  bmGrad.addColorStop(0, '#FFB028');
+  bmGrad.addColorStop(1, '#E8790A');
+  ctx.fillStyle = bmGrad;
+  ctx.fill();
+
+  // Star on bookmark — skip at very small sizes, it just turns into a smudge
+  if(s >= 40){
+    const cx = bx + bw/2;
+    const cy = by + bh * 0.42;
+    const sr = s * 0.1;
+    drawStar(ctx, cx, cy, 5, sr, sr * 0.42);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.fill();
+  }
+
+  // Small pin/dot at top right of bookmark (was light green)
+  const pr = s * 0.045;
+  ctx.beginPath();
+  ctx.arc(bx + bw - pr*0.5, by + pr, pr, 0, Math.PI*2);
+  ctx.fillStyle = '#FFCB6B';
+  ctx.fill();
+}
+
+function drawStar(ctx, cx, cy, points, outer, inner){
+  ctx.beginPath();
+  for(let i=0;i<points*2;i++){
+    const rad = i%2===0 ? outer : inner;
+    const a = (i * Math.PI/points) - Math.PI/2;
+    i===0 ? ctx.moveTo(cx+Math.cos(a)*rad, cy+Math.sin(a)*rad)
+           : ctx.lineTo(cx+Math.cos(a)*rad, cy+Math.sin(a)*rad);
+  }
+  ctx.closePath();
+}
+
+// Shared rounded-rect path builder.
+function roundRectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+const roundRect = roundRectPath;
+
+function dl(id, filename){
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = document.getElementById(id).toDataURL('image/png');
+  a.click();
+}
+
+function dlAllFirefox(){
+  setTimeout(()=>dl('c16','firefox_icon16.png'), 0);
+  setTimeout(()=>dl('c48','firefox_icon48.png'), 200);
+  setTimeout(()=>dl('c128','firefox_icon128.png'), 400);
+}
+
+function dlAllChrome(){
+  setTimeout(()=>dl('cg16','icon16.png'), 0);
+  setTimeout(()=>dl('cg48','icon48.png'), 200);
+  setTimeout(()=>dl('cg128','icon128.png'), 400);
+  setTimeout(()=>dl('cg512','icon512.png'), 600);
+}
+
+function dlEverything(){
+  dlAllFirefox();
+  setTimeout(()=>dlAllChrome(), 700);
+}
+
+// Draw all 7 canvases (3 Firefox + 4 Chrome/Google) — same design, different sizes
+['c16','c48','c128','cg16','cg48','cg128','cg512'].forEach(id => drawIcon(document.getElementById(id)));
+
+window.ic_dl = dl;
+window.ic_dlAllFirefox = dlAllFirefox;
+window.ic_dlAllChrome = dlAllChrome;
+window.ic_dlEverything = dlEverything;
+})();
+(function(){
+
+const c = document.getElementById('mqCanvas');
+const ctx = c.getContext('2d');
+const W = 1400, H = 560;
+
+const DEFAULT_CARDS = [
+  {icon:'📁', title:'Smart Folders', desc:'Work, Personal, Shopping — drag & drop'},
+  {icon:'🌈', title:'50 Themes', desc:'Gradients, video, Unsplash & custom colors'},
+  {icon:'🕐', title:'Live Clock', desc:'25+ languages + real-time weather'},
+  {icon:'🔒', title:'Child Lock', desc:'PIN-protect all bookmarks + auto-lock'},
+  {icon:'🤖', title:'AI Sort', desc:'Claude AI suggests the best folder'},
+  {icon:'🎵', title:'Ambient Sounds', desc:'Rain, Coffee, Ocean, Fireplace, LoFi'},
+  {icon:'📊', title:'Heatmap & Streak', desc:'Track your browsing patterns'},
+  {icon:'🏷️', title:'Tags & Filter', desc:'Tag bookmarks, filter across folders'},
+  {icon:'🎬', title:'Video Backgrounds', desc:'Local MP4 or Unsplash photos'},
+];
+
+const DEFAULTS = {
+  fBadgeTop: '✦  NEW CHROME EXTENSION  ✦',
+  mqFTitle1: 'Bookmark Tab',
+  mqFTitle2: 'Manager',
+  mqFTagline: 'Your Smart New Tab — Beautifully Organized',
+  fCta: '🚀  Free on Chrome Store',
+  fCommunity: '💬 t.me/BookmarkTabManager',
+  fBottomLeft: '🔒 Privacy first — all data stored locally in Chrome, never on servers',
+  fBottomRight: 'TeamExyKings · Chennai, India',
+};
+
+let cards = DEFAULT_CARDS.map(c=>({...c}));
+
+function val(id){ return document.getElementById(id).value || DEFAULTS[id]; }
+
+function switchTab(id,btn){
+  document.querySelectorAll('.panel-body').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderCardFields(){
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  cards.forEach((card, i)=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'card-fields';
+    wrap.innerHTML = `
+      <div class="field-row">
+        <div class="field-label">Card ${i+1} — icon</div>
+        <input type="text" value="${card.icon}" data-idx="${i}" data-field="icon">
+      </div>
+      <div class="field-row">
+        <div class="field-label">Title</div>
+        <input type="text" value="${card.title}" data-idx="${i}" data-field="title">
+      </div>
+      <div class="field-row">
+        <div class="field-label">Description</div>
+        <input type="text" value="${card.desc}" data-idx="${i}" data-field="desc">
+      </div>
+    `;
+    grid.appendChild(wrap);
+  });
+  grid.querySelectorAll('input').forEach(inp=>{
+    inp.oninput = ()=>{
+      const idx = parseInt(inp.dataset.idx);
+      const field = inp.dataset.field;
+      cards[idx][field] = inp.value;
+      draw();
+    };
+  });
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function draw(){
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0,0,W,H);
+
+  const glow1 = ctx.createRadialGradient(W*0.28, H*0.5, 0, W*0.28, H*0.5, W*0.35);
+  glow1.addColorStop(0,'rgba(255,176,40,0.15)');
+  glow1.addColorStop(1,'rgba(255,176,40,0)');
+  ctx.fillStyle = glow1;
+  ctx.fillRect(0,0,W,H);
+
+  const glow2 = ctx.createRadialGradient(W*0.78, H*0.5, 0, W*0.78, H*0.5, W*0.28);
+  glow2.addColorStop(0,'rgba(255,176,40,0.08)');
+  glow2.addColorStop(1,'rgba(255,176,40,0)');
+  ctx.fillStyle = glow2;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.fillStyle = 'rgba(255,176,40,0.06)';
+  for(let x=0;x<W;x+=40){
+    for(let y=0;y<H;y+=40){
+      ctx.beginPath();
+      ctx.arc(x,y,1.2,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // Badge
+  ctx.save();
+  roundRect(ctx, 60, 52, 280, 38, 19);
+  ctx.fillStyle='rgba(255,176,40,0.12)';
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,176,40,0.35)';
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle='#FFB028';
+  ctx.font='bold 13px "Segoe UI",Arial';
+  ctx.textAlign='center';
+  ctx.fillText(val('fBadgeTop'), 200, 76);
+
+  // Icon
+  ctx.font='72px serif';
+  ctx.textAlign='left';
+  ctx.fillText('🔖', 56, 160);
+
+  // Title
+  ctx.font='bold 52px "Segoe UI",Arial';
+  ctx.fillStyle='#ffffff';
+  ctx.textAlign='left';
+  ctx.fillText(val('mqFTitle1'), 56, 236);
+  ctx.fillStyle='#FFCB6B';
+  ctx.fillText(val('mqFTitle2'), 56, 298);
+
+  // Tagline
+  ctx.font='18px "Segoe UI",Arial';
+  ctx.fillStyle='rgba(255,255,255,0.45)';
+  ctx.fillText(val('mqFTagline'), 56, 332);
+
+  // CTA button
+  ctx.save();
+  roundRect(ctx, 56, 362, 260, 50, 12);
+  const btnGrad = ctx.createLinearGradient(56,408,316,408);
+  btnGrad.addColorStop(0,'#FFB028');btnGrad.addColorStop(1,'#E8790A');
+  ctx.fillStyle=btnGrad;
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='#000';
+  ctx.font='bold 18px "Segoe UI",Arial';
+  ctx.textAlign='center';
+  ctx.fillText(val('fCta'), 186, 393);
+
+  // Community
+  ctx.font='13px "Segoe UI",Arial';
+  ctx.fillStyle='rgba(255,255,255,0.35)';
+  ctx.textAlign='left';
+  ctx.fillText(val('fCommunity'), 56, 440);
+
+  // Divider
+  ctx.strokeStyle='rgba(255,176,40,0.12)';
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(490,40);ctx.lineTo(490,H-40);ctx.stroke();
+
+  // Feature cards
+  const cols = 3;
+  const cardW = 256, cardH = 110, gap = 14;
+  const startX = 510, startY = 44;
+
+  cards.forEach((card,i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = startX + col*(cardW+gap);
+    const y = startY + row*(cardH+gap);
+
+    ctx.save();
+    roundRect(ctx, x, y, cardW, cardH, 12);
+    ctx.fillStyle='rgba(255,255,255,0.04)';
+    ctx.fill();
+    ctx.strokeStyle='rgba(255,176,40,0.12)';
+    ctx.lineWidth=1;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font='26px serif';
+    ctx.textAlign='left';
+    ctx.fillText(card.icon, x+16, y+38);
+
+    ctx.font='bold 14px "Segoe UI",Arial';
+    ctx.fillStyle='#ffffff';
+    ctx.fillText(card.title, x+16, y+62);
+
+    ctx.font='11px "Segoe UI",Arial';
+    ctx.fillStyle='rgba(255,255,255,0.45)';
+    ctx.fillText(card.desc, x+16, y+82);
+  });
+
+  // Bottom bar
+  ctx.fillStyle='rgba(255,176,40,0.05)';
+  ctx.fillRect(0, H-56, W, 56);
+  ctx.strokeStyle='rgba(255,176,40,0.12)';
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,H-56);ctx.lineTo(W,H-56);ctx.stroke();
+
+  ctx.font='bold 13px "Segoe UI",Arial';
+  ctx.fillStyle='rgba(255,255,255,0.5)';
+  ctx.textAlign='left';
+  ctx.fillText(val('fBottomLeft'), 60, H-25);
+
+  ctx.font='13px "Segoe UI",Arial';
+  ctx.fillStyle='rgba(255,255,255,0.3)';
+  ctx.textAlign='right';
+  ctx.fillText(val('fBottomRight'), W-60, H-25);
+}
+
+function download(){
+  const a = document.createElement('a');
+  a.download = 'BTM_Marquee_1400x560.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+function resetDefaults(){
+  Object.entries(DEFAULTS).forEach(([id, v])=>{
+    document.getElementById(id).value = v;
+  });
+  cards = DEFAULT_CARDS.map(c=>({...c}));
+  renderCardFields();
+  draw();
+}
+
+renderCardFields();
+draw();
+
+window.mq_download = download;
+window.mq_resetDefaults = resetDefaults;
+window.mq_switchTab = switchTab;
+window.mq_draw = draw;
+})();
+(function(){
+
+const c = document.getElementById('ptCanvas');
+const ctx = c.getContext('2d');
+const W = 440, H = 280;
+
+const DEFAULTS = {
+  ptFTitle1: 'Bookmark',
+  ptFTitle2: 'Tab Manager',
+  ptFTagline: 'Your Smart New Tab — Beautifully Organized',
+  fPill1: '📁 Smart Folders', fPill2: '🌈 50 Themes', fPill3: '🕐 Live Clock',
+  fPill4: '🔒 Child Lock', fPill5: '🤖 AI Sort', fPill6: '🎬 Video BG',
+  fBadge: '🚀 Free on Chrome Web Store',
+  fBrand: 'TeamExyKings',
+};
+
+function val(id){ return document.getElementById(id).value || DEFAULTS[id]; }
+
+function draw(){
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0,0,W,H);
+
+  const glow = ctx.createRadialGradient(W*0.5, H*0.4, 0, W*0.5, H*0.5, W*0.6);
+  glow.addColorStop(0,'rgba(255,176,40,0.18)');
+  glow.addColorStop(1,'rgba(255,176,40,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle = 'rgba(255,176,40,0.04)';
+  ctx.lineWidth = 1;
+  for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  ctx.font = '44px serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('🔖', 28, 76);
+
+  ctx.font = 'bold 32px "Segoe UI", Arial';
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'left';
+  ctx.fillText(val('ptFTitle1'), 82, 52);
+  ctx.fillStyle = '#FFCB6B';
+  ctx.fillText(val('ptFTitle2'), 82, 88);
+
+  ctx.font = '13px "Segoe UI", Arial';
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillText(val('ptFTagline'), 28, 116);
+
+  ctx.strokeStyle = 'rgba(255,176,40,0.2)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(28, 130); ctx.lineTo(W-28, 130); ctx.stroke();
+
+  const row1 = [val('fPill1'), val('fPill2'), val('fPill3')];
+  const row2 = [val('fPill4'), val('fPill5'), val('fPill6')];
+
+  function drawPills(items, y){
+    ctx.font = '11px "Segoe UI", Arial';
+    let x = 28;
+    items.forEach(f => {
+      if(!f) return;
+      const w = ctx.measureText(f).width + 20;
+      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      roundRect(ctx, x, y-14, w, 26, 13);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = '#d1d5db';
+      ctx.textAlign = 'left';
+      ctx.fillText(f, x+10, y+4);
+      x += w + 8;
+    });
+  }
+  drawPills(row1, 160);
+  drawPills(row2, 194);
+
+  const barGrad = ctx.createLinearGradient(0, H-52, W, H-52);
+  barGrad.addColorStop(0,'rgba(255,176,40,0.12)');
+  barGrad.addColorStop(1,'rgba(255,176,40,0.04)');
+  ctx.fillStyle = barGrad;
+  ctx.fillRect(0, H-52, W, 52);
+  ctx.strokeStyle = 'rgba(255,176,40,0.2)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0,H-52); ctx.lineTo(W,H-52); ctx.stroke();
+
+  ctx.font = 'bold 12px "Segoe UI", Arial';
+  ctx.fillStyle = '#FFB028';
+  ctx.textAlign = 'left';
+  ctx.fillText(val('fBadge'), 28, H-24);
+
+  ctx.font = '11px "Segoe UI", Arial';
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.textAlign = 'right';
+  ctx.fillText(val('fBrand'), W-28, H-24);
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function download(){
+  const a = document.createElement('a');
+  a.download = 'BTM_PromoTile_440x280.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+function resetDefaults(){
+  Object.entries(DEFAULTS).forEach(([id, v])=>{
+    document.getElementById(id).value = v;
+  });
+  draw();
+}
+
+draw();
+
+window.pt_download = download;
+window.pt_resetDefaults = resetDefaults;
+window.pt_draw = draw;
+})();
+(function(){
+
+/* PARTICLES */
+(function(){
+  const pb=document.getElementById('psPtBox');
+  for(let i=0;i<24;i++){
+    const p=document.createElement('div'),s=2+Math.random()*4;
+    p.className='pt';
+    p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${5+Math.random()*8}s;animation-delay:${-Math.random()*9}s;opacity:${.3+Math.random()*.7}`;
+    pb.appendChild(p);
+  }
+})();
+
+/* TILES */
+let tiles=['✅ Free forever','📁 Smart folders','🤖 AI sort','🔒 Privacy mode','🎨 50 themes','🌐 Chrome & Firefox'];
+function renderBadges(){
+  const r=document.getElementById('psBadgesRow');r.innerHTML='';
+  tiles.forEach((t,i)=>{const b=document.createElement('div');b.className='card-badge';b.textContent=t;b.style.animationDelay=(i*.2)+'s';r.appendChild(b);});
+}
+function renderEditor(){
+  const ed=document.getElementById('psTilesEditor');ed.innerHTML='';
+  tiles.forEach((t,i)=>{
+    const w=document.createElement('div');w.className='edit-tile';
+    const inp=document.createElement('input');inp.type='text';inp.value=t;inp.style.width=Math.max(80,t.length*9)+'px';
+    inp.oninput=function(){tiles[i]=this.value;this.style.width=Math.max(80,this.value.length*9)+'px';renderBadges();};
+    const del=document.createElement('button');del.className='tile-del';del.textContent='✕';
+    del.onclick=()=>{tiles.splice(i,1);renderEditor();renderBadges();};
+    w.appendChild(inp);w.appendChild(del);ed.appendChild(w);
+  });
+  const add=document.createElement('button');add.className='add-tile-btn';add.textContent='+ Add tile';
+  add.onclick=()=>{tiles.push('✨ New feature');renderEditor();renderBadges();
+    setTimeout(()=>{const ins=document.querySelectorAll('.ps-edit-tile input');const l=ins[ins.length-1];if(l){l.focus();l.select();}},50);};
+  ed.appendChild(add);
+}
+
+/* TABS */
+function switchTab(id,btn){
+  document.querySelectorAll('.ps-panel-body').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ps-ptab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ps-tab-'+id).classList.add('active');btn.classList.add('active');
+}
+
+/* PRESETS */
+function applyPreset(kind){
+  const t=document.getElementById('posterTitle');
+  const s=document.getElementById('posterSub');
+  if(kind==='launch'){
+    t.innerHTML='Bookmark <span class="green">Tab</span> Manager <span class="green">is Live!</span>';
+    s.innerHTML='Your new tab. Beautifully organized.<span class="cur"></span>';
+  } else if(kind==='sale'){
+    t.innerHTML='<span class="green">50% OFF</span> All Pro Plans';
+    s.innerHTML='Limited time offer — upgrade Bookmark Tab Manager today<span class="cur"></span>';
+  } else if(kind==='feature'){
+    t.innerHTML='New: <span class="green">Privacy Blur</span> Mode';
+    s.innerHTML='Two ways to keep your bookmarks private<span class="cur"></span>';
+  }
+}
+
+/* LAYOUT */
+let currentLayout='wide';
+function setLayout(mode){
+  currentLayout=mode;
+  document.getElementById('layout-wide').classList.toggle('sel',mode==='wide');
+  document.getElementById('layout-fullscreen').classList.toggle('sel',mode==='fullscreen');
+  const poster=document.getElementById('poster');
+  if(mode==='fullscreen'){
+    poster.style.width='960px';
+    poster.style.height='540px';
+    poster.style.borderRadius='0';
+    poster.style.background='#000';
+    poster.style.border='none';
+  } else {
+    poster.style.width='960px';
+    poster.style.height='540px';
+    poster.style.borderRadius='16px';
+    poster.style.background='#000000';
+    poster.style.border='1px solid rgba(255,176,40,0.15)';
+  }
+}
+
+/* STATUS */
+function setMsg(t,c='#FFB028'){const m=document.getElementById('psStatusMsg');if(m){m.style.color=c;m.textContent=t;}}
+function showProgress(pct,label){
+  const pw=document.getElementById('psProgressWrap');
+  document.getElementById('psProgressFill').style.width=(pct<0?0:pct)+'%';
+  document.getElementById('psProgressLabel').textContent=label||'';
+  pw.style.display=pct<0?'none':'block';
+}
+
+/* VIDEO EXPORT — 2K quality */
+const VIDEO_SIZES = {
+  sq: {w:1440,h:1440,file:'BTM_Poster_Square.webm'},
+  st: {w:1440,h:2560,file:'BTM_Poster_Story.webm'},
+  bn: {w:2560,h:1440,file:'BTM_Poster_Banner.webm'},
+};
+
+async function downloadVideo(res){
+  const {w,h,file}=VIDEO_SIZES[res];
+  const poster=document.getElementById('poster');
+
+  setMsg('⏳ Loading capture engine...','#f59e0b');
+  showProgress(0,'Loading...');
+
+  if(!window.html2canvas){
+    try{
+      await new Promise((ok,fail)=>{
+        const s=document.createElement('script');
+        s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        s.onload=ok;s.onerror=fail;document.head.appendChild(s);
+      });
+    }catch(e){
+      setMsg('⚠️ Could not load capture engine — check your connection','#f87171');
+      showProgress(-1);
+      return;
+    }
+  }
+
+  setMsg('🎬 Capturing poster frames (3 seconds)...','#f59e0b');
+
+  // The poster element is a fixed 960x540 (16:9-ish) box. Square (1:1) and
+  // Story (9:16) targets have a different aspect ratio, so capturing at
+  // width-only scale leaves empty space at the bottom — the canvas gets
+  // filled at the top but never reaches full height. Fix: temporarily
+  // resize the actual poster element to the target's exact aspect ratio
+  // before capturing, then restore its normal size afterward.
+  const origWidth = poster.style.width;
+  const origHeight = poster.style.height;
+  const targetRatio = w / h;
+  const captureWidth = 960; // keep a consistent base width for crisp text
+  const captureHeight = Math.round(captureWidth / targetRatio);
+  poster.style.width = captureWidth + 'px';
+  poster.style.height = captureHeight + 'px';
+  // Let layout settle before the first capture
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+
+  const bgColor = currentLayout==='fullscreen' ? '#000000' : '#000000';
+
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = w; outCanvas.height = h;
+  const octx = outCanvas.getContext('2d');
+  octx.fillStyle = bgColor; octx.fillRect(0,0,w,h);
+
+  const stream = outCanvas.captureStream(25);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  // High bitrate for genuinely crisp 2K output — this is where the actual
+  // quality lives for video, unlike GIF which was always capped by its
+  // 256-color palette no matter how carefully it was encoded.
+  const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12_000_000 });
+  const chunks = [];
+  mr.ondataavailable = e => { if(e.data.size>0) chunks.push(e.data); };
+
+  const fps=25, dur=3;
+  const totalFrames=fps*dur;
+  let frame=0;
+
+  mr.start(100);
+
+  for(let i=0;i<totalFrames;i++){
+    const t0=performance.now();
+    try{
+      const fc=await html2canvas(poster,{
+        scale:w/poster.offsetWidth,
+        backgroundColor:bgColor,
+        useCORS:true,allowTaint:true,logging:false,
+        width:poster.offsetWidth,height:poster.offsetHeight
+      });
+      // html2canvas's scaled output can land a fraction of a pixel off the
+      // exact target w×h due to rounding when resizing the poster to a
+      // non-16:9 aspect ratio. Draw it centered onto the exact-size output
+      // canvas with a black fill first, so nothing gets cropped or
+      // stretched and any leftover sliver is a clean black fill.
+      octx.fillStyle = bgColor;
+      octx.fillRect(0,0,w,h);
+      const dx = Math.round((w - fc.width)/2);
+      const dy = Math.round((h - fc.height)/2);
+      octx.drawImage(fc, dx, dy);
+    }catch(e){/* skip frame on error */}
+    frame++;
+    showProgress(Math.round(frame/totalFrames*90),`Frame ${frame}/${totalFrames}`);
+    const wait=(1000/fps)-(performance.now()-t0);
+    if(wait>0) await new Promise(r=>setTimeout(r,wait));
+  }
+
+  // Restore the poster to its normal on-screen size
+  poster.style.width = origWidth;
+  poster.style.height = origHeight;
+
+  showProgress(95,'Saving...');
+  setMsg('⏳ Finishing up...','#f59e0b');
+
+  mr.onstop = ()=>{
+    const blob = new Blob(chunks, { type: mime });
+    const a=document.createElement('a');a.download=file;
+    a.href=URL.createObjectURL(blob);a.click();
+    showProgress(100,'Done!');
+    setMsg('✅ '+file+' saved in 2K! Plays directly in WhatsApp/Instagram, or convert to MP4 at CloudConvert if needed.');
+    setTimeout(()=>showProgress(-1),2500);
+  };
+  mr.stop();
+}
+
+/* INIT */
+renderBadges();
+renderEditor();
+
+window.ps_applyPreset = applyPreset;
+window.ps_downloadVideo = downloadVideo;
+window.ps_setLayout = setLayout;
+window.ps_switchTab = switchTab;
+})();
+(function(){
+
+/* PARTICLES */
+(function(){
+  const pb=document.getElementById('scPtBox');
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div'),s=2+Math.random()*4;
+    p.className='pt';
+    p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${5+Math.random()*8}s;animation-delay:${-Math.random()*9}s;opacity:${.3+Math.random()*.7}`;
+    pb.appendChild(p);
+  }
+})();
+
+/* TILES */
+let tiles=['✅ Free forever','📁 Smart folders','🤖 AI sort','🔒 Privacy mode','🎨 50 themes','🌐 Chrome & Firefox'];
+function renderBadges(){
+  const r=document.getElementById('scBadgesRow');r.innerHTML='';
+  tiles.forEach((t,i)=>{const b=document.createElement('div');b.className='card-badge';b.textContent=t;b.style.animationDelay=(i*.2)+'s';r.appendChild(b);});
+}
+function renderEditor(){
+  const ed=document.getElementById('scTilesEditor');ed.innerHTML='';
+  tiles.forEach((t,i)=>{
+    const w=document.createElement('div');w.className='edit-tile';
+    const inp=document.createElement('input');inp.type='text';inp.value=t;inp.style.width=Math.max(80,t.length*9)+'px';
+    inp.oninput=function(){tiles[i]=this.value;this.style.width=Math.max(80,this.value.length*9)+'px';renderBadges();};
+    const del=document.createElement('button');del.className='tile-del';del.textContent='✕';
+    del.onclick=()=>{tiles.splice(i,1);renderEditor();renderBadges();};
+    w.appendChild(inp);w.appendChild(del);ed.appendChild(w);
+  });
+  const add=document.createElement('button');add.className='add-tile-btn';add.textContent='+ Add tile';
+  add.onclick=()=>{tiles.push('✨ New feature');renderEditor();renderBadges();
+    setTimeout(()=>{const ins=document.querySelectorAll('.sc-edit-tile input');const l=ins[ins.length-1];if(l){l.focus();l.select();}},50);};
+  ed.appendChild(add);
+}
+
+/* TABS */
+function switchTab(id,btn){
+  document.querySelectorAll('.sc-panel-body').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sc-ptab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sc-tab-'+id).classList.add('active');btn.classList.add('active');
+}
+
+/* VIDEO UPLOAD */
+const vid=document.getElementById('appVideo');
+const ph=document.getElementById('videoPH');
+const uz=document.getElementById('uploadZone');
+let videoLoaded=false;
+function loadVideo(file){
+  if(!file||!file.type.startsWith('video/')){setMsg('⚠️ Select a video file (MP4/MOV/WebM)','#f87171');return;}
+  vid.src=URL.createObjectURL(file);vid.style.display='block';ph.style.display='none';
+  vid.play().catch(()=>{});
+  document.getElementById('uzText').textContent='✅ '+file.name+' — click to replace';
+  uz.style.borderColor='rgba(255,176,40,.6)';videoLoaded=true;
+  ['2k','4k'].forEach(r=>{
+    const b=document.getElementById('db-'+r);if(b)b.disabled=false;
+    const h=document.getElementById('hint-'+r);if(h)h.textContent='→ CapCut → export MP4';
+  });
+  setMsg('✅ '+file.name+' loaded — go to Export tab');
+}
+document.getElementById('fileIn').onchange=e=>loadVideo(e.target.files[0]);
+uz.ondragover=e=>{e.preventDefault();uz.classList.add('drag');};
+uz.ondragleave=()=>uz.classList.remove('drag');
+uz.ondrop=e=>{e.preventDefault();uz.classList.remove('drag');loadVideo(e.dataTransfer.files[0]);};
+
+/* STATUS + PROGRESS */
+function setMsg(t,c='#FFB028'){const m=document.getElementById('scStatusMsg');m.style.color=c;m.textContent=t;}
+function setProg(pct,label){
+  const pw=document.getElementById('scProgressWrap');
+  document.getElementById('scProgressFill').style.width=(pct<0?0:pct)+'%';
+  document.getElementById('scProgressLabel').textContent=label||'';
+  pw.style.display=pct<0?'none':'block';
+}
+
+/* DIRECT EXPORT (canvas capture — no screen record needed) */
+const DIMS={
+  '2k':{w:1440,h:1437,f:'BTM_Card_1440x1437.webm'},
+  '4k':{w:2880,h:2875,f:'BTM_Card_2880x2875.webm'},
+};
+
+async function directExport(res){
+  if(!videoLoaded){setMsg('⚠️ Upload a video first','#f87171');return;}
+  const {w,h,f}=DIMS[res];
+  const card=document.getElementById('card');
+  const btn=document.getElementById('db-'+res);
+  const rc=document.getElementById('rc-'+res);
+  btn.disabled=true;btn.textContent='⏳ Working...';rc.classList.add('active-rec');
+  // Higher resolutions render each frame at a proportionally higher scale
+  // factor, which takes html2canvas noticeably longer per frame — set
+  // expectations so 4K doesn't look stuck.
+  const timeHint = (res==='4k') ? ' (4K takes longer — allow 30-60s)' : (res==='2k') ? ' (~15-20s)' : '';
+  setProg(0,'Loading export engine...');setMsg('⏳ Preparing '+f+timeHint+'...','#f59e0b');
+  await tick();
+
+  // Load html2canvas
+  if(!window.html2canvas){
+    try{
+      await new Promise((ok,fail)=>{
+        const s=document.createElement('script');
+        s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        s.onload=ok;s.onerror=fail;document.head.appendChild(s);
+      });
+    }catch(e){
+      setMsg('⚠️ Could not load export engine — use Screen Record instead','#f87171');
+      reset(res);return;
+    }
+  }
+
+  const canvas=document.getElementById('offscreen');
+  canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext('2d');
+  const stream=canvas.captureStream(25);
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000});
+  const chunks=[];
+  mr.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+
+  const dur=Math.min(isNaN(vid.duration)?20:vid.duration,30);
+  const fps=20, frameDur=1000/fps, total=Math.ceil(dur*fps);
+  let frame=0;
+
+  // html2canvas CANNOT capture live <video> content — it's a documented
+  // library limitation, the video area renders as a blank square. That's
+  // why only the static banner/title ever showed up before. Fix: hide the
+  // video element and its placeholder before the html2canvas pass (so we
+  // get a clean static background of just the banner + laptop chrome),
+  // then draw the LIVE video frame on top ourselves every frame via
+  // ctx.drawImage(videoElement,...) — canvas drawImage does support video
+  // elements directly, unlike html2canvas.
+  const scale = w/card.offsetWidth;
+  const screenEl = document.querySelector('.screen-content');
+  const screenRect = screenEl.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const videoDrawX = Math.round((screenRect.left - cardRect.left) * scale);
+  const videoDrawY = Math.round((screenRect.top - cardRect.top) * scale);
+  const videoDrawW = Math.round(screenRect.width * scale);
+  const videoDrawH = Math.round(screenRect.height * scale);
+
+  vid.style.visibility='hidden'; // hide only for the static-background captures below
+  async function captureStaticBg(){
+    try{
+      const bg = await html2canvas(card,{scale,backgroundColor:'#000000',useCORS:true,allowTaint:true,logging:false});
+      return bg;
+    }catch(e){
+      return null;
+    }
+  }
+  let staticBg = await captureStaticBg();
+  vid.style.visibility='visible';
+
+  setProg(5,'Starting...');mr.start(100);
+
+  // Re-capture the static background periodically so the banner's CSS
+  // animations (glow pulse, grid pulse, scan lines, floating particles,
+  // blinking cursor) actually show motion in the export instead of being
+  // frozen at a single instant. Re-capturing every frame would be too slow
+  // (html2canvas is expensive), so this refreshes every 10 frames (~0.5s
+  // at 20fps) — frequent enough for smooth-looking animation, cheap enough
+  // to not stall the recording.
+  const BG_REFRESH_EVERY = 10;
+
+  while(frame<total){
+    const t0=performance.now();
+    try{
+      if(frame>0 && frame % BG_REFRESH_EVERY === 0){
+        vid.style.visibility='hidden';
+        const fresh = await captureStaticBg();
+        vid.style.visibility='visible';
+        if(fresh) staticBg = fresh;
+      }
+      ctx.fillStyle='#000000'; ctx.fillRect(0,0,w,h);
+      let fitDx=0, fitDy=0, fitScale=1;
+      if(staticBg){
+        // Force-stretching staticBg to exactly w×h (the old code) distorted
+        // the card whenever its captured proportions didn't exactly match
+        // the output frame. Fix: scale to FIT within w×h preserving the
+        // card's real proportions, center it, black-fill any leftover
+        // space — same approach already proven correct in the GIF export.
+        fitScale = Math.min(w/staticBg.width, h/staticBg.height);
+        const drawW = Math.round(staticBg.width*fitScale);
+        const drawH = Math.round(staticBg.height*fitScale);
+        fitDx = Math.round((w-drawW)/2);
+        fitDy = Math.round((h-drawH)/2);
+        ctx.drawImage(staticBg, fitDx, fitDy, drawW, drawH);
+      }
+      // Composite the live video frame on top at the laptop screen's position —
+      // this is what actually makes the exported video show your uploaded
+      // recording playing inside the frame, animating, not just a static shot.
+      // Position must be scaled+offset the same way the background was just
+      // fitted, so it lands correctly instead of at its pre-fit coordinates.
+      if(vid.readyState >= 2){
+        const vx = fitDx + Math.round(videoDrawX*fitScale);
+        const vy = fitDy + Math.round(videoDrawY*fitScale);
+        const vw = Math.round(videoDrawW*fitScale);
+        const vh = Math.round(videoDrawH*fitScale);
+        ctx.drawImage(vid, vx, vy, vw, vh);
+      }
+    }catch(e){/* skip frame */}
+    frame++;
+    setProg(5+Math.round(frame/total*88),`Frame ${frame}/${total} · ${Math.round(frame/fps)}s of ${Math.round(dur)}s`);
+    const wait=frameDur-(performance.now()-t0);
+    if(wait>0)await new Promise(r=>setTimeout(r,wait));
+  }
+
+  mr.stop();setProg(97,'Saving...');
+  await tick(400);
+
+  const blob=new Blob(chunks,{type:'video/webm'});
+  const a=document.createElement('a');a.download=f;a.href=URL.createObjectURL(blob);a.click();
+  setProg(100,'Done!');
+  setMsg('✅ '+f+' saved! Open in CapCut → export as MP4 → post 🚀');
+  reset(res);setTimeout(()=>setProg(-1),2500);
+}
+
+function reset(res){
+  const b=document.getElementById('db-'+res);if(b){b.disabled=false;b.textContent='⬇ Download video';}
+  document.getElementById('rc-'+res).classList.remove('active-rec');
+}
+function tick(ms=50){return new Promise(r=>setTimeout(r,ms));}
+
+/* SCREEN RECORD FALLBACK */
+const SC={
+  '2k':{w:'960px',bh:'320px',f:'BTM_Card.webm',l:'2K'},
+  '4k':{w:'960px',bh:'320px',f:'BTM_Card.webm',l:'4K'},
+};
+let cMR=null,cChunks=[];
+// Detect whether this tool is running inside another page's iframe.
+// When embedded, getDisplayMedia() isn't available directly (see notes
+// below) — but the TOP-LEVEL page usually is, since it's the actual
+// file:// document with the secure-context allowance. Route the recording
+// request up to the parent via postMessage; it performs the actual screen
+// capture and hands the finished video back down once recording stops.
+const _isEmbedded = (()=>{ try{ return window.top !== window.self; }catch(e){ return true; } })();
+
+let _bridgeResolveStart = null;
+let _bridgeResolveDone = null;
+if(_isEmbedded){
+  window.addEventListener('message', (event)=>{
+    const data = event.data;
+    if(!data || typeof data !== 'object') return;
+    if(data.type === 'btm-screen-record-started' && _bridgeResolveStart){
+      _bridgeResolveStart(); _bridgeResolveStart = null;
+    }
+    if(data.type === 'btm-screen-record-error' && _bridgeResolveStart){
+      _bridgeResolveStart(new Error(data.message||'Recording failed')); _bridgeResolveStart = null;
+    }
+    if(data.type === 'btm-screen-record-done' && _bridgeResolveDone){
+      _bridgeResolveDone({ buffer: data.buffer, mime: data.mime }); _bridgeResolveDone = null;
+    }
+  });
+}
+
+async function screenRec(res){
+  if(cMR&&cMR.state==='recording'){cMR.stop();return;}
+  if(_isEmbedded && _bridgeResolveDone){ // a bridged recording is already in progress — treat this click as Stop
+    window.top.postMessage({ type:'btm-stop-screen-record' }, '*');
+    return;
+  }
+
+  const cfg=SC[res],card=document.getElementById('card'),banner=document.getElementById('scBanner');
+  const sw=card.style.width,sbh=banner.style.height;
+  card.style.width=cfg.w;card.style.maxWidth='100%';banner.style.height=cfg.bh;
+  setMsg('⏳ Resized to '+cfg.l+' — select this tab in the screen picker...','#f59e0b');
+  await tick(150);
+
+  const rb=document.getElementById('rb-'+res);
+  const rc=document.getElementById('rc-'+res);
+
+  if(_isEmbedded){
+    // Bridged path: ask the parent page to do the actual capture.
+    try{
+      const startErr = await new Promise((resolve)=>{
+        _bridgeResolveStart = resolve;
+        window.top.postMessage({ type:'btm-start-screen-record' }, '*');
+      });
+      if(startErr instanceof Error) throw startErr;
+
+      if(rb){rb.textContent='⏹ Stop';rb.classList.add('going');}
+      if(rc) rc.classList.add('active-rec');
+      setMsg('🔴 Recording '+cfg.l+' · Let it play 15–30s then click Stop','#f87171');
+
+      const result = await new Promise((resolve)=>{ _bridgeResolveDone = resolve; });
+
+      const blob = new Blob([result.buffer], { type: result.mime||'video/webm' });
+      const a=document.createElement('a');a.download=cfg.f;a.href=URL.createObjectURL(blob);a.click();
+      if(rb){rb.textContent='🔴 Record screen';rb.classList.remove('going');}
+      if(rc) rc.classList.remove('active-rec');
+      card.style.width=sw||'960px';banner.style.height=sbh||'320px';
+      setMsg('✅ '+cfg.f+' saved! CapCut → export MP4 → post 🚀');
+    }catch(e){
+      card.style.width=sw||'960px';banner.style.height=sbh||'320px';
+      if(rb){rb.textContent='🔴 Record screen';rb.classList.remove('going');}
+      if(rc) rc.classList.remove('active-rec');
+      _bridgeResolveDone = null;
+      if(e.message && e.message.includes('cancel')){
+        setMsg('Recording cancelled','#f87171');
+      } else {
+        setMsg('⚠️ Recording failed: '+(e.message||'unknown error')+'. Try the ⬇ Download video button instead.','#f87171');
+      }
+    }
+    return;
+  }
+
+  // Standalone path (not embedded) — call getDisplayMedia directly, exactly
+  // as this tool has always worked when opened as its own file.
+  try{
+    const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false});
+    cChunks=[];
+    const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+    cMR=new MediaRecorder(stream,{mimeType:mime});
+    cMR.ondataavailable=e=>{if(e.data.size>0)cChunks.push(e.data);};
+    cMR.onstop=()=>{
+      const blob=new Blob(cChunks,{type:'video/webm'});
+      const a=document.createElement('a');a.download=cfg.f;a.href=URL.createObjectURL(blob);a.click();
+      if(rb){rb.textContent='🔴 Record screen';rb.classList.remove('going');}
+      if(rc) rc.classList.remove('active-rec');
+      card.style.width=sw||'960px';banner.style.height=sbh||'320px';
+      stream.getTracks().forEach(t=>t.stop());cMR=null;
+      setMsg('✅ '+cfg.f+' saved! CapCut → export MP4 → post 🚀');
+    };
+    stream.getVideoTracks()[0].onended=()=>{if(cMR&&cMR.state==='recording')cMR.stop();};
+    cMR.start(100);
+    if(rb){rb.textContent='⏹ Stop';rb.classList.add('going');}
+    if(rc) rc.classList.add('active-rec');
+    setMsg('🔴 Recording '+cfg.l+' · Let it play 15–30s then click Stop','#f87171');
+  }catch(e){
+    card.style.width=sw||'960px';banner.style.height=sbh||'320px';
+    if(e.name==='NotAllowedError'){
+      setMsg('Recording cancelled','#f87171');
+    } else {
+      setMsg('⚠️ Recording failed: '+(e.message||e.name||'unknown error'),'#f87171');
+    }
+  }
+}
+
+renderBadges();renderEditor();
+
+
+window.sc_directExport = directExport;
+window.sc_screenRec = screenRec;
+window.sc_switchTab = switchTab;
+})();
+(function(){
+
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function cp(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{
+    btn.textContent='✅ Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},2000);
+  });
+}
+function dlCanvas(id,fn){const a=document.createElement('a');a.download=fn;a.href=document.getElementById(id).toDataURL('image/png');a.click();}
+
+// Shared BTM bookmark-icon glyph (matches the real shipped app icon) — used by every
+// promo canvas below instead of a bespoke star/ribbon shape.
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function drawBTMIcon(ctx,x0,y0,s){
+  // Ribbon+star+dot BTM mark — matches Icons Generator's drawIcon(), parameterized here for
+  // placement at (x0,y0) with size s. Replaces the black-square/tab-notch/BTM-text shape used
+  // through v1.22.0, which was never updated when the rest of the toolkit reverted to the
+  // original ribbon+star logo (recolored amber, on a pitch-black background).
+  const r=s*0.18;
+  ctx.fillStyle='#000000';
+  roundRectPath(ctx,x0,y0,s,s,r);
+  ctx.fill();
+
+  const glow=ctx.createRadialGradient(x0+s*0.5,y0+s*0.4,0,x0+s*0.5,y0+s*0.4,s*0.55);
+  glow.addColorStop(0,'rgba(255,176,40,0.18)');
+  glow.addColorStop(1,'rgba(255,176,40,0)');
+  ctx.fillStyle=glow;
+  roundRectPath(ctx,x0,y0,s,s,r);
+  ctx.fill();
+
+  const bx=x0+s*0.26,bw=s*0.48,by=y0+s*0.14,bh=s*0.62,notch=s*0.13;
+  ctx.beginPath();
+  ctx.moveTo(bx,by);ctx.lineTo(bx+bw,by);ctx.lineTo(bx+bw,by+bh);
+  ctx.lineTo(bx+bw/2,by+bh-notch);ctx.lineTo(bx,by+bh);ctx.closePath();
+  const bmGrad=ctx.createLinearGradient(bx,by,bx+bw,by+bh);
+  bmGrad.addColorStop(0,'#FFB028');
+  bmGrad.addColorStop(1,'#E8790A');
+  ctx.fillStyle=bmGrad;
+  ctx.fill();
+
+  if(s>=40){
+    const scx=bx+bw/2,scy=by+bh*0.42,sr=s*0.1;
+    ctx.beginPath();
+    for(let i=0;i<10;i++){
+      const rad=i%2===0?sr:sr*0.42;
+      const a=(i*Math.PI/5)-Math.PI/2;
+      i===0?ctx.moveTo(scx+Math.cos(a)*rad,scy+Math.sin(a)*rad):ctx.lineTo(scx+Math.cos(a)*rad,scy+Math.sin(a)*rad);
+    }
+    ctx.closePath();
+    ctx.fillStyle='rgba(255,255,255,0.92)';
+    ctx.fill();
+  }
+
+  const pr=s*0.045;
+  ctx.beginPath();
+  ctx.arc(bx+bw-pr*0.5,by+pr,pr,0,Math.PI*2);
+  ctx.fillStyle='#FFCB6B';
+  ctx.fill();
+}
+
+// ── POSTER 1080×1080 ──
+(function(){
+  const c=document.getElementById('posterCanvas'),ctx=c.getContext('2d'),W=1080,H=1080;
+  ctx.fillStyle='#000000';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,176,40,0.04)';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // (ambient amber background glow removed — pure pitch black background)
+  ctx.strokeStyle='rgba(255,176,40,0.25)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(W,6);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,H-6);ctx.lineTo(W,H-6);ctx.stroke();
+  drawBTMIcon(ctx,80,400,140);
+  ctx.textAlign='center';
+  ctx.fillStyle='#fff';ctx.font='bold 90px "Segoe UI",Arial';
+  ctx.fillText('Bookmark Tab',W/2+40,H/2-50);ctx.fillText('Manager',W/2+40,H/2+58);
+  ctx.font='400 38px "Segoe UI",Arial';ctx.fillStyle='#FFB028';
+  ctx.fillText('Customizations · Extensions · Tools',W/2+40,H/2+118);
+  ctx.strokeStyle='rgba(255,176,40,0.3)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(W/2-360,H/2-95);ctx.lineTo(W/2+480,H/2-95);ctx.stroke();
+  // Community pills
+  ['💬 WhatsApp','✈️ Telegram','🌐 Website'].forEach((t,i)=>{
+    const px=W/2-260+i*260,py=H/2+175;
+    ctx.beginPath();ctx.roundRect(px-105,py-20,210,40,20);
+    ctx.fillStyle='rgba(255,176,40,0.1)';ctx.fill();
+    ctx.strokeStyle='rgba(255,176,40,0.25)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#e5e7eb';ctx.font='500 22px "Segoe UI",Arial';ctx.textAlign='center';
+    ctx.fillText(t,px,py+8);
+  });
+  ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font='600 22px "Segoe UI",Arial';ctx.textAlign='left';
+  ctx.fillText('Chrome & Firefox — Free',140,H-38);
+  ctx.fillStyle='rgba(255,176,40,0.5)';ctx.textAlign='right';
+  ctx.fillText('teamexykings.com',W-50,H-38);
+})();
+
+// ── BANNER 1200×630 ──
+(function(){
+  const c=document.getElementById('bannerCanvas'),ctx=c.getContext('2d'),W=1200,H=630;
+  ctx.fillStyle='#000000';ctx.fillRect(0,0,W,H);
+  // (ambient amber background glow removed — pure pitch black background)
+  ctx.strokeStyle='rgba(255,176,40,0.2)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,4);ctx.lineTo(W,4);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,H-4);ctx.lineTo(W,H-4);ctx.stroke();
+  drawBTMIcon(ctx,70,250,80);
+  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='bold 68px "Segoe UI",Arial';
+  ctx.fillText('Bookmark Tab Manager',170,H/2-10);
+  ctx.font='400 28px "Segoe UI",Arial';ctx.fillStyle='#FFB028';
+  ctx.fillText('Turn every new tab into a beautiful bookmark workspace',170,H/2+46);
+  ['✅ Free','🌐 Chrome','🦊 Firefox','💬 WhatsApp','✈️ Telegram'].forEach((p,i)=>{
+    const px=170+i*188,py=H/2+90;
+    ctx.beginPath();ctx.roundRect(px,py,175,38,19);
+    ctx.fillStyle='rgba(255,176,40,0.08)';ctx.fill();
+    ctx.strokeStyle='rgba(255,176,40,0.2)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#e5e7eb';ctx.font='500 16px "Segoe UI",Arial';ctx.textAlign='left';
+    ctx.fillText(p,px+12,py+24);
+  });
+  ctx.textAlign='right';ctx.fillStyle='rgba(255,176,40,0.5)';ctx.font='600 18px "Segoe UI",Arial';
+  ctx.fillText('teamexykings.com',W-40,H-28);
+})();
+
+// ── QR CODES ──
+function drawQR(id,url){
+  const c=document.getElementById(id),ctx=c.getContext('2d'),W=220;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,W);
+  const img=new Image();img.crossOrigin='anonymous';
+  img.onload=()=>ctx.drawImage(img,10,10,200,200);
+  img.onerror=()=>{ctx.fillStyle='#FFB028';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('Scan to visit',W/2,W/2);};
+  img.src=`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=000000`;
+}
+drawQR('qrChrome','https://chromewebstore.google.com/detail/liamjkjiaklgnjeemocgmlmlgbgomloj');
+drawQR('qrFirefox','https://addons.mozilla.org/addon/bookmark-tab-manager-fx/');
+drawQR('qrWA','https://chat.whatsapp.com/BpZgK3DRcIqA2R9RDn7qBX');
+drawQR('qrTG','https://t.me/BookmarkTabManager');
+
+function star(ctx,cx,cy,pts,outer,inner,color){
+  ctx.beginPath();
+  for(let i=0;i<pts*2;i++){const r=i%2===0?outer:inner,a=(i*Math.PI/pts)-Math.PI/2;i===0?ctx.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r):ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+}
+
+window.sk_cp = cp;
+window.sk_dlCanvas = dlCanvas;
+window.sk_showTab = showTab;
+})();
+(function(){
+
+// ── BANNER 2048×1152 ──
+(function(){
+  const c = document.getElementById('ytBanner');
+  const ctx = c.getContext('2d');
+  const W = 2048, H = 1152;
+
+  // Background — pitch black
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle grid lines
+  ctx.strokeStyle = 'rgba(255,176,40,0.04)';
+  ctx.lineWidth = 1;
+  for(let x=0; x<W; x+=80){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0; y<H; y+=80){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  // (ambient amber background glow removed — pure pitch black background)
+
+  // Decorative green dots — top left
+  for(let i=0;i<8;i++){
+    for(let j=0;j<4;j++){
+      ctx.beginPath();
+      ctx.arc(80+i*55, 80+j*55, 3, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,176,40,${0.08+(i+j)*0.02})`;
+      ctx.fill();
+    }
+  }
+  // Decorative dots — bottom right
+  for(let i=0;i<8;i++){
+    for(let j=0;j<4;j++){
+      ctx.beginPath();
+      ctx.arc(W-80-i*55, H-80-j*55, 3, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,176,40,${0.08+(i+j)*0.02})`;
+      ctx.fill();
+    }
+  }
+
+  // Thin accent line top
+  ctx.strokeStyle = 'rgba(255,176,40,0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(W, 6); ctx.stroke();
+  // Thin accent line bottom
+  ctx.beginPath(); ctx.moveTo(0, H-6); ctx.lineTo(W, H-6); ctx.stroke();
+
+  // Bookmark icon — left side (real BTM app icon glyph)
+  drawBTMIcon(ctx, W/2 - 520, H/2 - 130, 140);
+
+  // MAIN TEXT — TeamExyKings
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 120px "Segoe UI", Arial';
+  ctx.letterSpacing = '2px';
+  ctx.fillText('TeamExyKings', W/2 + 60, H/2 - 30);
+
+  // Subtitle
+  ctx.font = '400 48px "Segoe UI", Arial';
+  ctx.fillStyle = '#FFB028';
+  ctx.fillText('Customizations · Extensions · Tools', W/2 + 60, H/2 + 50);
+
+
+
+  // Divider line
+  ctx.strokeStyle = 'rgba(255,176,40,0.3)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(W/2-360, H/2-80);
+  ctx.lineTo(W/2+480, H/2-80);
+  ctx.stroke();
+
+
+
+  // Corner brand
+  ctx.font = '600 26px "Segoe UI", Arial';
+  ctx.fillStyle = 'rgba(255,176,40,0.5)';
+  ctx.textAlign = 'right';
+  ctx.fillText('teamexykings.com', W-60, H-40);
+
+  ctx.textAlign = 'left';
+  ctx.font = '600 26px "Segoe UI", Arial';
+  ctx.fillStyle = 'rgba(255,255,255,0.2)';
+  ctx.fillText('@TeamExyKings', 60, H-40);
+})();
+
+// ── WATERMARK 150×150 ──
+(function(){
+  const c = document.getElementById('watermark');
+  const ctx = c.getContext('2d');
+  const W=150, H=150;
+
+  // Dark bg circle
+  ctx.beginPath(); ctx.arc(W/2, H/2, W/2, 0, Math.PI*2);
+  ctx.fillStyle = '#000000';
+  ctx.fill();
+
+  // Thin green ring
+  ctx.beginPath(); ctx.arc(W/2, H/2, W/2-3, 0, Math.PI*2);
+  ctx.strokeStyle = 'rgba(255,176,40,0.6)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Bookmark shape (real BTM app icon glyph)
+  drawBTMIcon(ctx, 52, 39, 46);
+
+  // TEK text below
+  ctx.textAlign='center';
+  ctx.font='bold 16px "Segoe UI",Arial';
+  ctx.fillStyle='#FFB028';
+  ctx.fillText('TEK', W/2, 116);
+
+  ctx.font='400 9px "Segoe UI",Arial';
+  ctx.fillStyle='rgba(255,255,255,0.4)';
+  ctx.fillText('TeamExyKings', W/2, 132);
+})();
+
+// ── HELPERS ──
+// Shared BTM bookmark-icon glyph (matches the real shipped app icon).
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function drawBTMIcon(ctx,x0,y0,s){
+  // Ribbon+star+dot BTM mark — matches Icons Generator's drawIcon(), parameterized here for
+  // placement at (x0,y0) with size s. Replaces the black-square/tab-notch/BTM-text shape used
+  // through v1.22.0, which was never updated when the rest of the toolkit reverted to the
+  // original ribbon+star logo (recolored amber, on a pitch-black background).
+  const r=s*0.18;
+  ctx.fillStyle='#000000';
+  roundRectPath(ctx,x0,y0,s,s,r);
+  ctx.fill();
+
+  const glow=ctx.createRadialGradient(x0+s*0.5,y0+s*0.4,0,x0+s*0.5,y0+s*0.4,s*0.55);
+  glow.addColorStop(0,'rgba(255,176,40,0.18)');
+  glow.addColorStop(1,'rgba(255,176,40,0)');
+  ctx.fillStyle=glow;
+  roundRectPath(ctx,x0,y0,s,s,r);
+  ctx.fill();
+
+  const bx=x0+s*0.26,bw=s*0.48,by=y0+s*0.14,bh=s*0.62,notch=s*0.13;
+  ctx.beginPath();
+  ctx.moveTo(bx,by);ctx.lineTo(bx+bw,by);ctx.lineTo(bx+bw,by+bh);
+  ctx.lineTo(bx+bw/2,by+bh-notch);ctx.lineTo(bx,by+bh);ctx.closePath();
+  const bmGrad=ctx.createLinearGradient(bx,by,bx+bw,by+bh);
+  bmGrad.addColorStop(0,'#FFB028');
+  bmGrad.addColorStop(1,'#E8790A');
+  ctx.fillStyle=bmGrad;
+  ctx.fill();
+
+  if(s>=40){
+    drawStar(ctx,bx+bw/2,by+bh*0.42,5,s*0.1,s*0.1*0.42,'rgba(255,255,255,0.92)');
+  }
+
+  const pr=s*0.045;
+  ctx.beginPath();
+  ctx.arc(bx+bw-pr*0.5,by+pr,pr,0,Math.PI*2);
+  ctx.fillStyle='#FFCB6B';
+  ctx.fill();
+}
+
+function drawStar(ctx, cx, cy, pts, outer, inner, color){
+  ctx.beginPath();
+  for(let i=0;i<pts*2;i++){
+    const r = i%2===0?outer:inner;
+    const a = (i*Math.PI/pts)-Math.PI/2;
+    i===0?ctx.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r):ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+  }
+  ctx.closePath();
+  ctx.fillStyle=color; ctx.fill();
+}
+
+function downloadCanvas(id, filename){
+  const a=document.createElement('a');
+  a.download=filename;
+  a.href=document.getElementById(id).toDataURL('image/png');
+  a.click();
+}
+
+window.yt_downloadCanvas = downloadCanvas;
+})();
+</script>
+</body>
+</html>

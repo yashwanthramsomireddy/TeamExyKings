@@ -95,7 +95,7 @@ The usual trap: the key you sideload (upload key or debug key) and the key Play 
 3. *Build ▸ Generate Signed App Bundle / APK…* still works, or run `./gradlew bundleRelease` / `assembleRelease`: the build picks the values up by itself. Release has R8 minify and resource shrink on.
 4. First time only: create the keystore (`keytool -genkeypair -v -keystore kinglog-upload.jks -alias kinglog -keyalg RSA -keysize 2048 -validity 10000`) and **back up the `.jks` and its passwords offline**. Lose the upload key and you must ask Google to reset it.
 
-The current build code is **20** (`versionName 2.8.0`). Raise `versionCode` for every upload; Play rejects a number it has already seen.
+The current build code is **22** (`versionName 2.8.1`). Raise `versionCode` for every upload; Play rejects a number it has already seen.
 
 Before a release build, both test switches in `Config.kt` must be `false`: `ALLOW_SCREENSHOTS_FOR_TESTING` (otherwise the Vault can be screenshotted) and `SIMULATE_UPDATE_FOR_TESTING` (otherwise everybody is told about an update that does not exist). `ChangelogTest` fails if the top entry in `core/Changelog.kt` does not match `versionName` / `versionCode` in `app/build.gradle.kts`: add a new entry there with every release.
 
@@ -167,7 +167,7 @@ Before a release build, both test switches in `Config.kt` must be `false`: `ALLO
 - [ ] About ▸ **Credits** opens a pop-up on top of About (not a screen). Its 1 px edge is **white in the pitch-black / dark themes and black in the light theme**; the content scrolls, the **Close** button and a tap outside both close it, and the Apache licence button still works.
 - [ ] About ▸ **Rate us** and the update card's button open King Log in the Play Store app (on a phone without it, the same page in the browser). **More apps by TeamExyKings** opens `https://play.google.com/store/apps/dev?id=7185590779622470067`. Both only show something useful once the listing is public or in testing for that account.
 - [ ] **Update notice** (Google Play In-App Updates; needs a Gradle sync for `com.google.android.play:app-update`). It only works on a build installed from Google Play, closed testing included. Test with two builds: install the lower versionCode from the testing track, upload the higher one, wait until Play offers it, open King Log. Expect the *Update available* pop-up on Home once (**Update** opens Play, **Later** or tapping outside closes it) and the card at the end of About. Reopen the app: no pop-up again for that build, but the About card stays until the phone is updated. Upload an even higher build: the pop-up shows once more. For a quick look at the screens on a sideloaded build, set `Config.SIMULATE_UPDATE_FOR_TESTING = true`, run, then set it back to `false`.
-- [ ] **Exit dialog:** on Home press Back (or swipe back): *Exit King Log?* with **No, Stay** and **Yes, Exit**. Stay closes the dialog; Exit closes the app; **pressing Back again while the dialog is showing also closes the app** (2.7); a tap outside the dialog keeps the app open. Back inside any other screen goes back as before. King Log never closes itself: when the phone drops it from memory, the app lock asks again after the auto-lock time.
+- [ ] **Exit dialog:** on Home press Back (or swipe back): *Exit App?* / *Are you sure you want to close the application?* with **No, Stay** and **Yes, Exit**, pitch black with a white outline. Stay closes the dialog; Exit closes the app; **pressing Back again while the dialog is showing also closes the app** (2.7); a tap outside the dialog keeps the app open. Back inside any other screen goes back as before. King Log never closes itself: when the phone drops it from memory, the app lock asks again after the auto-lock time.
 
 **Header icons and black-and-white Home (2.4.1)**
 - [ ] Home header: the **i**, **?** and Settings gear are plain icons with no circle or border, 34 dp wide (38 in Roomy) with no gaps. On a small phone (Galaxy S9, or Display size set large) the title and date line shrink and nothing overlaps; each icon still opens About / FAQ / Settings.
@@ -186,6 +186,10 @@ Before a release build, both test switches in `Config.kt` must be `false`: `ALLO
 
 **Vehicle Make / Model / Year lists (2.7.0)**
 - [ ] Fuel Log ▸ Vehicles ▸ add: with Type **Bike**, Make lists bike brands (Triumph, Royal Enfield, Yamaha…); Model is greyed until a Make is chosen, then lists that make's models (Triumph ▸ Speed 400). Year lists next year down to 1990. Change Make: Model empties. Switch Type to Car: a listed bike make is cleared, car brands appear. **Other…** (end of Make or Model) opens a box to type a name. **Clear** empties a field. Save and reopen: values are shown; an older vehicle with a typed make shows it.
+
+**Pop-ups (2.8.1)**
+- [ ] Open every kind of pop-up: Exit (Back on Home), Update, Back up now?, Which parts will you use?, a date picker (Add fill-up ▸ date), Delete confirmations, Generate a password, a drop-down (Make / Station), a Vault entry sheet. Each is **pitch black with a thin white outline**; on the White theme the outline is black. No title, message or button splits into two lines: try Display size / Font size set to the largest and a 320 dp-wide phone (or the S9): text shrinks instead.
+- [ ] Exit pop-up: press Back twice quickly on Home: the app closes.
 
 **Budgets, auto months, password age, search, Home order, widget (2.8.0)**
 - [ ] Finance ▸ Calculator ▸ **Budgets** ▸ *Set monthly limits* ▸ Food 10000, Misc 5000 ▸ Save. Type Food 8500: amber bar, "Close to the limit: Food". Type Misc 6000: red, "Over budget: Other", "1,000 over the limit". Home shows the same note for the current month. Clear a limit: its bar goes. Back up, restore with Replace: limits come back.

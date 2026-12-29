@@ -1,4 +1,4 @@
-# King Break — Eye, Water & Posture Reminders
+# King Break - Eye, Water & Posture
 
 Gentle break reminders for people who sit at a screen all day. Three
 independent timers — 20‑20‑20 eye rest, water and posture — with active hours,
@@ -18,7 +18,7 @@ storage.
 
 ## Version
 
-**1.0.2** — see `CHANGELOG.md` and `RELEASE_NOTES_1.0.2.md`.
+**1.0.3** — see `CHANGELOG.md` and `RELEASE_NOTES_1.0.3.md`.
 
 ## Targets
 
@@ -130,7 +130,7 @@ build.sh                    Builds both standalone zips into dist/
 index.html                  Product page
 privacy-policy.html         Privacy policy (required by both stores)
 terms-of-service.html       Terms of service
-README.md  CHANGELOG.md  RELEASE_NOTES_1.0.2.md  TESTING.md  LICENSE
+README.md  CHANGELOG.md  RELEASE_NOTES_1.0.3.md  TESTING.md  LICENSE
 icons/                      icon-16/32/48/128.png  (shipped in the extension)
 docs/store_description.txt  all store listing copy, both stores
 docs/app_icons/             amo_listing_icon_32x32/64x64, icon16/48/128/512
@@ -157,8 +157,8 @@ branches on a browser name.
 `./build.sh` produces two **full standalone source zips** in `dist/`, both in
 flat layout (contents at the root, no wrapper folder):
 
-- `King-Break-Chrome-1.0.2.zip`
-- `King-Break-Firefox-1.0.2.zip`
+- `King-Break-Chrome-1.0.3.zip`
+- `King-Break-Firefox-1.0.3.zip`
 
 The code is identical in both. The differences are:
 

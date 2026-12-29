@@ -9,29 +9,25 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [1.1.3] — 2026-12-25
+## [1.1.4] — 2026-12-28
 
-versionCode 5
-
-### Added
-
-- **Double back press exits.** Back on the Compass tab still opens the exit
-  prompt; pressing back again while it is showing now closes the app. A
-  deliberate double tap therefore leaves immediately, while a single stray
-  press is still caught. Tapping outside or "No, stay" dismisses as before.
-  The prompt's wording now says so.
+versionCode 6
 
 ### Changed
 
-- FAQ entry on the exit prompt rewritten to describe the double-press.
-- `index.html` gains a card covering the calibration shortcut, the in-app
-  changelog and credits, and the exit confirmation.
-- `isDebuggable = false` and `isJniDebuggable = false` stated explicitly on the
-  release build type. Both were already the defaults — this just makes it
-  visible that production builds are never debuggable.
+- **Every popup now uses the same panel.** The Reset settings prompt in
+  Settings was still a stock Material `AlertDialog` on a grey background with
+  no outline — it is now a `KingConfirmDialog` like the rest. All four popups
+  (Exit, Update available, Reset settings, and the Changelog and Credits
+  sheets) are pitch black `#000000` with a 1 px white stroke.
+- **Exit prompt wording** is now "Exit App?" / "Are you sure you want to close
+  the application?" with "No, Stay" and "Yes, Exit".
+- **No text wraps to a second line.** Every button label across the app, and
+  every popup title, is pinned to a single line, so narrow screens cannot
+  break a label mid-phrase. Only the body sentence of a popup wraps, which is
+  what it is meant to do.
 
-### Unchanged
+### Unchanged but confirmed
 
-- `privacy-policy.html` and `terms-of-service.html` are untouched. Nothing in
-  this release affects data handling or the terms, so their "Last updated"
-  dates deliberately stay where they are.
+- Double back press still closes the app: back on Compass opens the prompt,
+  back again exits.

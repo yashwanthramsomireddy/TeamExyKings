@@ -7,11 +7,12 @@ check WCAG contrast between any two colours.
 
 Free. No ads, no login, no telemetry, no remote code. Nothing ever leaves the browser.
 
-- **Version:** 1.0.1
+- **Version:** 1.0.4
 - **Targets:** Chrome desktop, Firefox desktop
 - **Not Android in v1** — see [Platform support](#platform-support)
 - **Repo:** private
-- **Site:** https://teamexykings.in/kingcolor/
+- **Licence:** proprietary, All Rights Reserved — see `LICENSE`
+- **Site:** https://teamexykings.in/King-Color/
 
 ---
 
@@ -21,8 +22,8 @@ This project ships as **two full standalone zips** built from the same code:
 
 | Package | Contents |
 | --- | --- |
-| `King-Color-Chrome-v1.0.1.zip` | Complete project with the **Chrome** `manifest.json` |
-| `King-Color-Firefox-v1.0.1.zip` | Complete project with the **Firefox** `manifest.json` |
+| `King-Color-Chrome-v1.0.4.zip` | Complete project with the **Chrome** `manifest.json` |
+| `King-Color-Firefox-v1.0.4.zip` | Complete project with the **Firefox** `manifest.json` |
 
 ### Exactly one file differs: `manifest.json`
 
@@ -126,7 +127,7 @@ One code path, identical results.
 | Firefox for Android (and King Browser via GeckoView) | **Not supported in v1** |
 
 `tabs.captureVisibleTab` is not dependable on Firefox for Android, and without a reliable
-screenshot there is no eyedropper. The Firefox Add-ons listing for v1.0.1 must therefore
+screenshot there is no eyedropper. The Firefox Add-ons listing for v1.0.4 must therefore
 **not** be marked Android-compatible. Everything else in the extension — popup, settings,
 about, history, palettes, contrast — is already built to the Android rules, so when capture
 becomes reliable only the picker needs revisiting.
@@ -167,15 +168,27 @@ permission is needed.
 
 ---
 
-## Pages the browser will not allow
+## Which tabs can be picked from
 
-Browsers block every extension from reading these, so picking is unavailable and the popup
-says so plainly:
+**King Color blocks nothing of its own.** There is no allow-list and no URL check anywhere
+in the extension: `startPick` attempts `scripting.executeScript` on whatever tab is active
+and lets the browser answer. Earlier builds pre-screened the URL and refused before trying,
+which wrongly ruled out tabs that would in fact have worked — that code is gone.
 
-- `chrome://`, `edge://`, `about:` and `moz-extension://` pages
-- The Chrome Web Store, Edge Add-ons and addons.mozilla.org
-- The built-in PDF viewer
-- `file://` URLs and `view-source:`
+What remains is enforced by the browser itself and cannot be worked around by any
+extension, signed or not:
+
+| Tab | Why |
+| --- | --- |
+| `chrome://`, `edge://`, `about:`, `moz-extension://` | Browser-internal pages. Script injection is refused at the engine level. |
+| Chrome Web Store, Edge Add-ons, addons.mozilla.org | Hard-blocked by browser policy so an extension cannot tamper with its own listing. |
+| The built-in PDF viewer | Itself a browser-internal page. |
+| `view-source:` | Browser-internal. |
+
+`file://` pages **do** work — they are not browser-internal, they just need the user to
+switch on *Allow access to file URLs* for King Color (Chrome: `chrome://extensions` →
+Details; Firefox: `about:addons` → Permissions). When a `file://` pick is refused, the popup
+says exactly that rather than calling the page off limits, because the user can fix it.
 
 ---
 
@@ -191,11 +204,12 @@ lib/names.js               Nearest CSS colour name (redmean distance)
 lib/store.js               storage.local wrapper
 lib/clipboard.js           Copy + download helpers
 icons/                     16 / 32 / 48 / 128 PNG — shipped with the extension
-index.html                 Product page for teamexykings.in/kingcolor/
+index.html                 Product page for teamexykings.in/King-Color/
 privacy-policy.html        Privacy policy (also linked from the popup's About view)
 terms-of-service.html      Terms of service (also linked from About)
+LICENSE                    Proprietary — All Rights Reserved
 CHANGELOG.md               Current release only
-RELEASE_NOTES_1.0.1.md     Release notes + submission checklist
+RELEASE_NOTES_1.0.4.md     Release notes + submission checklist
 docs/store_description.txt One set of listing copy used as-is in both stores, plus the
                            Chrome review-form answers
 docs/TEST_STEPS.md         Manual test pass

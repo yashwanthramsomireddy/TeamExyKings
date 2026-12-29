@@ -3,32 +3,55 @@
 All notable changes to this extension. This file keeps only the current release;
 earlier entries are trimmed out at each version.
 
-## [1.0.1] — 2026-12-25
+## [1.0.4] — 2026-12-29
 
-First public release. 1.0.0 was an internal build only; its UI was split between the popup
-and a full-tab manager page, and that page is gone.
+First public release. 1.0.0 to 1.0.3 were internal builds.
 
-### Everything is in the popup now
-- **Removed `palettes.html`, `palettes.css` and `palettes.js`.** History, Palettes and
-  Contrast no longer open a browser tab — they are views inside the popup, reached from the
-  three buttons at the bottom of the main view.
-- Popup is now a six-view shell: **main · history · palettes · contrast · settings · about**,
-  with a back arrow in the header and `Esc` to return.
-- Settings and About stay where they were, on the gear and ⓘ icons.
+### Added
+- **`LICENSE`** — proprietary, All Rights Reserved. Confirms the repo is private and that
+  King Color is not open source, while granting store users the right to run the published
+  extension. Covers the source, assets, icons, artwork, docs and the King Color /
+  TeamExyKings names.
 
 ### Changed
-- **Removed the "Copy as" row from the main view.** The copy icon on each HEX / RGB / HSL
-  row already does the job. The preferred format still lives in Settings, where it controls
-  copy-on-pick and swatch taps.
-- **Recent now shows 10 picks** (was 12), in a single 5 × 2 grid under the last pick.
-- **History shows every stored pick**, not a capped preview — up to the full 100.
-- History tiles carry their own select and delete buttons, always visible rather than
-  hover-only, so they work on touch.
+- **Web page URLs corrected** to `https://teamexykings.in/King-Color/…` (capitalised, with
+  the hyphen) everywhere: both manifests' `homepage_url`, the Open Graph URL on
+  `index.html`, the listing links in `docs/store_description.txt`, the README and the
+  submission checklist. The Firefox add-on ID stays `kingcolor@teamexykings.in` — that is
+  an identifier, not a URL, and changing it would register a different add-on on AMO.
 
 ### Fixed
-- **Scrollbars are black.** `color-scheme: dark` plus explicit track, thumb and corner
-  colours on the popup, and the same treatment on the three web pages. No white gutter
-  anywhere.
+- **Chrome Web Store upload rejection.** `manifest.description` was 152 characters; the
+  store caps it at 132. It is now 121 and matches the SHORT description in
+  `docs/store_description.txt` word for word, in both manifests. `name` (34/45),
+  `short_name` (10/12) and `version` were checked at the same time and are within limits.
+- **The back arrow no longer shows on the main view.** `.icon-btn { display: inline-flex }`
+  was overriding the `hidden` attribute, which the UA stylesheet only enforces with a
+  low-priority `display: none`. A global `[hidden] { display: none !important }` fixes it
+  and two others the same bug was causing: the **Recent block** and the **selection bar**
+  were both on screen when they should have been hidden.
+- **Scrollbars are black** in the popup and on the three web pages — `color-scheme: dark`
+  plus explicit track, thumb and corner colours. No white gutter anywhere.
+
+### Changed
+- **No tab is blocked by the extension any more.** `startPick` used to screen the tab's URL
+  against a scheme and host list and refuse before trying. That pre-screening wrongly ruled
+  out tabs the browser would have allowed, and it is gone: every tab is attempted with
+  `scripting.executeScript`, and only the browser's own refusal stops a pick.
+  - **`file://` pages now work** once the user switches on *Allow access to file URLs* for
+    King Color. The old build refused them outright.
+  - When a pick is refused, the message says the browser blocked it — and for a `file://`
+    tab, names the exact switch to turn on, per browser.
+  - Browser-internal pages (`chrome://`, `about:`, the PDF viewer) and the extension stores
+    are still refused, by the browser. No extension can run there.
+- Everything lives in the popup: **main · history · palettes · contrast · settings · about**,
+  with a back arrow on sub-views and `Esc` to return. The 1.0.0 full-tab manager page
+  (`palettes.html` / `.css` / `.js`) is deleted; nothing opens a browser tab.
+- The main view has **no "Copy as" row** — each HEX / RGB / HSL row has its own copy icon.
+  The preferred format lives in Settings, where it drives copy-on-pick and swatch taps.
+- **Recent shows 10 picks**, in a 5 × 2 grid. **History shows every stored pick**, up to 100.
+- History tiles carry their own select and delete buttons, always visible rather than
+  hover-only, so they work on touch.
 
 ### Features (full list for this first release)
 - **Eyedropper** — full-viewport overlay with an 8× magnifier loupe, pixel grid and centre
@@ -59,7 +82,7 @@ and a full-tab manager page, and that page is gone.
 
 ### Notes
 - Desktop only. Firefox for Android (and King Browser through GeckoView) is **not**
-  supported in 1.0.1 because `tabs.captureVisibleTab` is not dependable there. The Firefox
+  supported in 1.0.4 because `tabs.captureVisibleTab` is not dependable there. The Firefox
   Add-ons listing must not be marked Android-compatible for this version.
 - Permissions: `activeTab`, `scripting`, `storage`, `clipboardWrite`. No host permissions.
 - No network code of any kind. Nothing leaves the browser.

@@ -2,6 +2,14 @@
 
 All notable changes to King Info are documented here.
 
+## [1.5.7] — 2026-12-28
+
+### Changed
+- All popups (Exit App, Update available, Credits, file preview / Rename color) now share one look: pitch-black background with a 1px white outline.
+- Popup and button text is kept on a single line on every screen size — it shrinks slightly instead of breaking into two lines. The Exit App popup now reads: "Exit App?" / "Are you sure you want to close the application?" / "No, Stay" "Yes, Exit".
+- Double back confirmed: pressing back again while the Exit App popup is open closes the app.
+- Update popup text shortened to "A new version is ready on Google Play."
+
 ## [1.5.6] — 2026-12-25
 
 ### Added

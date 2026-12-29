@@ -97,6 +97,11 @@ Build and test on your phone as usual — paste any errors/stack traces back and
 - Tab safety and memory (2.1.21): `Tab.lastRealUrl`, `TabManager.recoverTab` (onKill/onCrash), `discardBackgroundTabs` (onTrimMemory). Not compiled or tested on device.
 - Paint watchdog (2.1.22): `Tab.painted`, `TabManager.watchPaint`, resume hook in `BrowserScreen`. Not compiled or tested on device.
 - Media (2.1.23): `MediaControl` + `MediaPlaybackService` mirror GeckoView `MediaSession` into a media notification; `TabManager.videoFullscreen` + `onUserLeaveHint` picture-in-picture; `SplashOverlay` start-up animation. Not compiled or tested on device.
+- v3.0.2: shared `KingPopupSurface`/`KingPopupTheme`/`FitText` in `KingDialog.kt` (black pop-ups with white outline, one-line titles/buttons); new Exit App? text; native page prompts styled in `PagePrompts.stylePopup`. Not compiled or tested on device.
+- v3.0.1: `SplashOverlay.kt` redesigned (no box; globe + crown as separate vectors `king_logo_globe`/`king_logo_crown`); system splash icon is `king_logo_light`. Not compiled or tested on device.
+- v3.0: engine chip only on start page/BTM page (+ `engineChipEverywhere` setting), `SettingsNav.openGroup` for "Search settings", BTM label clear in `onValueChange`. Not compiled or tested on device.
+- Build fix (2.1.34): `safe()` helper added to `PagePrompts.kt`; `ime` import in `BrowserScreen.kt`. Not compiled or tested on device.
+- BTM label (2.1.33): address bar label `Bookmark Tab Manager`, cleared on focus (`BrowserScreen.kt` onFocusChanged). Not compiled or tested on device.
 - Logo / Translate / logs (2.1.32): `KingMark` now shows `king_logo_light`/`king_logo_dark` vectors; `TabManager.translatePage` uses GeckoView `TranslationsController` (Google Translate fallback); proguard strips `Log.v/d/i` in release. Not compiled or tested on device.
 - Exit (2.1.31): Back pressed while the "Exit App?" dialog shows calls `finish()` (BrowserScreen). Not compiled or tested on device.
 - Icon (2.1.30): red crown in `drawable/ic_launcher_foreground.xml` (white + red path); store icon, feature graphic tile and `icon.png` redrawn. Not compiled or tested on device.

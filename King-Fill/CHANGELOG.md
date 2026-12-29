@@ -1,12 +1,15 @@
 # Changelog — King Fill
 
-## [1.2.7] — 25 December 2026
+## [1.2.8] — 27 December 2026
 
 Fixes the Auto Fill failure found in 1.1.0 testing, moves Settings into the
 toolbar popup, matches the player button to YouTube's own controls, and adds the
 King Ecosystem dark-mode marker.
 
 ### Fixed
+- **The Chrome Web Store refused the upload**: the manifest `description` was
+  over the 132-character limit. It is now 111 characters, and the same text is
+  used in both manifests and as the store summary.
 - **The player button did not match the YouTube control bar.** Measured against a
   real bar, it was wrong in four ways, now all fixed:
   - **It rendered grey while every sibling was white.** `updateYtButton` cleared

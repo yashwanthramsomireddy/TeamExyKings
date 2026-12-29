@@ -2,14 +2,10 @@
 
 All notable changes to King Travel are recorded here.
 
-## [1.2.0] — 2026-12-25
-
-### Added
-- Pressing back twice within two seconds while the Exit prompt is showing closes the app. A single back press shows "Press back again to exit" and keeps the prompt open; Cancel still dismisses it.
+## [1.3.1] — 2026-12-29
 
 ### Changed
-- Release build type explicitly sets `isDebuggable = false` (already the default).
-- FAQ, Changelog screen and website updated.
+- Maintenance release on top of the 1.3.0 pop-up redesign. No feature, data or permission changes.
 
 ### Build
-- versionCode 6, versionName 1.2.0. `targetSdk` / `compileSdk` 36.
+- versionCode 8, versionName 1.3.1. `targetSdk` / `compileSdk` 36.

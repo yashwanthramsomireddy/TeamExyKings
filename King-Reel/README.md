@@ -9,7 +9,7 @@ A TeamExyKings app by Yashwanth Ram Somireddy. **Private repository - not open s
 
 ## Status
 
-**Version 2.1.0 - the reel release.**
+**Version 2.5.2 - the reel release.**
 
 1.x was a photo collage app. 2.0 keeps all of that and adds the timeline, video import,
 music and MP4 export. A single-collage project still exports as a JPEG or PNG exactly as
@@ -17,7 +17,7 @@ before.
 
 ---
 
-## What's in 2.1.0
+## What's in 2.5.2
 
 | Area | What it does |
 | --- | --- |
@@ -218,7 +218,7 @@ child-data-notice.html, cookies-notice.html
 docs/play-assets/      512 icon + 1024x500 feature graphic
 docs/store-assets/     Play listing copy, screenshot and feature-graphic plans
 docs/music-licenses.md
-README.md, CHANGELOG.md, RELEASE_NOTES_2.1.0.md
+README.md, CHANGELOG.md, RELEASE_NOTES_2.5.2.md
 ```
 
 ---

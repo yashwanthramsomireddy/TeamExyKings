@@ -5,7 +5,7 @@ on the phone, lets you batch-uninstall the apps you installed yourself, and show
 dates and last-used dates that Android's own Settings app makes you hunt for one app at a time.
 
 - Package: `com.teamexykings.kingsystemappremover`
-- Version: **1.6.0** (versionCode 7)
+- Version: **1.6.1** (versionCode 8)
 - Min SDK 26 · Target SDK 36 · Compile SDK 36 · Kotlin 2.0.21 · AGP 8.9.1 · Gradle 8.11.1
 - Free forever · no ads · no subscription · no sign-in · no tracking
 
@@ -107,7 +107,7 @@ Then `gradlew bundleRelease` (or Build → Generate Signed Bundle in Android Stu
 ```
 .
 ├── index.html, privacy-policy.html, terms-of-service.html
-├── README.md, CHANGELOG.md, RELEASE_NOTES_1.6.0.md
+├── README.md, CHANGELOG.md, RELEASE_NOTES_1.6.1.md
 ├── build.gradle.kts, settings.gradle.kts, gradle.properties
 ├── gradle/libs.versions.toml, gradle/wrapper/gradle-wrapper.properties
 ├── docs/store-assets/

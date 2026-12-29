@@ -2,10 +2,12 @@
 
 All notable changes to this project are documented here.
 
-## [1.0.2] — 2026-12-25
+## [1.0.3] — 2026-12-29
 
 First public release. Chrome desktop and Firefox desktop.
-(1.0.0 and 1.0.1 were internal builds only and were never published.)
+1.0.2 was the first build published to the Chrome Web Store (29 Dec 2026);
+1.0.0 and 1.0.1 were internal builds only. 1.0.3 renames the extension so
+the Chrome and Firefox listings carry one identical name.
 
 ### Added
 
@@ -44,6 +46,15 @@ First public release. Chrome desktop and Firefox desktop.
   a fresh interval instead of firing late.
 - Pitch‑black TeamExyKings theme throughout, with 44 px touch targets and
   responsive layouts.
+
+### Changed
+
+- Renamed from "King Break — Eye, Water & Posture Reminders" to
+  **"King Break - Eye, Water & Posture"** (33 characters) in both manifests,
+  so the Chrome Web Store and Firefox Add-ons listings carry exactly the same
+  name. The Chrome Web Store takes its listing title from `manifest.name`, so
+  this needs a version upload to take effect there. `short_name` stays
+  "King Break".
 
 ### Fixed before release
 

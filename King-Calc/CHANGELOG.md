@@ -4,7 +4,7 @@ All notable changes to King Calc are documented here. Older released versions ar
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
-## [6.6.5] (versionCode 85)
+## [6.6.6] (versionCode 86)
 
-### Fixed
-- Fixed a visible size "bump" of the logo during the startup splash: the handoff overlay was drawing the icon at 120dp while the native splash drew it at 288dp, so it snapped to a smaller size for a moment. Both now match.
+### Changed
+- Every confirmation pop-up (Exit App, update available, delete/clear confirmations, changelog, credits, chit-group and age-tab name editors, birthday and thank-you messages) now uses one consistent look: a pitch-black card with a white stroke outline, regardless of the active theme. Titles and button labels now also shrink to fit on narrow screens instead of wrapping onto a second line.

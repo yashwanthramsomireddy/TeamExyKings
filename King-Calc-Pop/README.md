@@ -9,7 +9,7 @@ code. Works fully offline — the extension never makes a network request.
 - Brand: TeamExyKings — <https://teamexykings.in>
 - Built by: Yashwanth Ram Somireddy
 - Contact: Yashwanthramsomireddy@gmail.com
-- Version: **1.2.1**
+- Version: **1.2.2**
 - Source: private repository. This project is **not** open source.
 
 ---
@@ -264,7 +264,7 @@ files and zips them.
 ```
 
 The script reads `manifest.json`, works out whether this is the Chrome or the
-Firefox project, and writes `dist/king-calc-pop-<target>-1.2.1.zip` containing
+Firefox project, and writes `dist/king-calc-pop-<target>-1.2.2.zip` containing
 only `manifest.json`, `popup.html`, `popup.css`, `src/` and `icons/`.
 
 ### Regenerating icons and store art

@@ -9,7 +9,7 @@ Built and maintained by **Yashwanth Ram Somireddy** under the TeamExyKings brand
 
 **Everything is free.** No ads, no accounts, no subscriptions, no tracking, nothing locked behind a paywall.
 
-- Version: **1.2.7**
+- Version: **1.2.8**
 - Manifest: **V3**
 - Minimum versions: **Chrome / Edge 111**, **Firefox 140** desktop, **Firefox 142** Android
 - Dependencies: **none** (no frameworks, no remote code, no network calls)
@@ -165,7 +165,7 @@ terms-of-service.html
 manifest.chrome.json    not shipped inside the zips
 manifest.firefox.json   not shipped inside the zips
 CHANGELOG.md
-RELEASE_NOTES_1.2.7.md
+RELEASE_NOTES_1.2.8.md
 LICENSE
 ```
 

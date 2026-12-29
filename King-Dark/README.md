@@ -1,5 +1,7 @@
 # King Dark
 
+**Store name:** King Dark - Dark Mode for Site
+
 Pitch-black (AMOLED) dark mode for every website. Part of the King Ecosystem.
 
 **Built by Yashwanth Ram Somireddy under the TeamExyKings brand.**
@@ -7,7 +9,7 @@ Pitch-black (AMOLED) dark mode for every website. Part of the King Ecosystem.
 Free. No ads, no login, no telemetry, no remote code. Everything it knows lives
 in `storage.local` on your own device, never leaves it, and never expires.
 
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Chrome package:** Chrome on desktop (Chrome for Android has no extension support)
 - **Firefox package:** Firefox desktop, Firefox for Android, and King Browser
 - **Repo:** private
@@ -210,8 +212,9 @@ index.html                 Product page
 privacy-policy.html        Privacy policy (also opened from About)
 terms-of-service.html      Terms (also opened from About)
 CHANGELOG.md
-RELEASE_NOTES_1.1.1.md
+RELEASE_NOTES_1.1.2.md
 README.md
+LICENSE                    All rights reserved - proprietary, closed source
 docs/
   store_description.txt    One set of store copy, used as-is on both stores
   TEST_STEPS.md            Manual test pass for Chrome, Firefox and Android

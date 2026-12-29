@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.6.2 (versionCode 10) — 25 Dec 2026
+## 1.6.3 (versionCode 11) — 28 Dec 2026
 
-- Home: pressing Back twice quickly closes the app (first press closes the "Exit App?" pop-up, the second exits); tapping outside the pop-up no longer dismisses it; added a hint line
-- Release build: `isDebuggable = false` / `isJniDebuggable = false` made explicit, `Log.d`/`Log.v` stripped by R8, and `bundleRelease` now refuses to build without an upload key
-- FAQ: MP3 added to the formats answer, new "How do I close the app?" item
-- Website: privacy policy and terms updated (25 Dec 2026), mention of the bundled MP3 encoder
+- Double Back: Back on Home opens "Exit App?", Back again closes the app (replaces the 1.6.2 timing rule)
+- One pop-up look everywhere (`AppAlertDialog`, `BorderedDialog`, `ExitConfirmDialog`): pitch-black background, 1 dp white outline, white text, on every theme
+- New `FitText`: titles, buttons, chips, top-bar title and short messages stay on one line and shrink slightly instead of wrapping (paragraphs still wrap)
+- "Exit App?" pop-up uses wider layout (side margin 16 dp) and one-line text so it fits small phones
+- Home hero text mentions MP3; FAQ and web pages updated

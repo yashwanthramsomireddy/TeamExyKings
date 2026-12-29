@@ -4,7 +4,7 @@ A free browser extension by **TeamExyKings**, built by **Yashwanth Ram Somireddy
 today's gold and silver rate in the toolbar. No ads, no sign-in, no telemetry, no remote code.
 Private repository.
 
-- **Version:** 1.1.1
+- **Version:** 1.1.3
 - **Targets:** Chrome desktop · Firefox desktop · Firefox for Android (and therefore King Browser)
 - **Stack:** Manifest V3, vanilla ES modules, no framework, no bundler
 - **Storage:** `storage.local` only
@@ -17,7 +17,7 @@ Private repository.
 
 | File | Difference |
 |---|---|
-| `manifest.json` | Firefox has `browser_specific_settings` (add-on id `kingrate@teamexykings.in`, `gecko_android`, `strict_min_version` 128) and `background.scripts`. Chrome has `background.service_worker`. |
+| `manifest.json` | Firefox has `browser_specific_settings` (add-on id `kingrate@teamexykings.in`, `data_collection_permissions` declaring no data collected, `gecko_android`, `strict_min_version` 128) and `background.scripts`. Chrome has `background.service_worker`. |
 
 Everything else — every script, page, style and icon — is byte-identical.
 
@@ -55,7 +55,7 @@ because silver is not quoted in sovereigns.
 2. Pick `manifest.json` inside the `King-Rate-Firefox` folder
 
 ### Firefox for Android / King Browser
-1. Upload `dist/king-rate-firefox-v1.1.1.zip` to Firefox Add-ons and mark the listing
+1. Upload `dist/king-rate-firefox-v1.1.3.zip` to Firefox Add-ons and mark the listing
    **Android compatible** during submission
 2. Install from the Add-ons listing on the phone
 3. In King Browser, install through the **Extensions** button, which opens the same listing.
@@ -88,7 +88,7 @@ node build.mjs
 ```
 
 It reads `manifest.json`, works out which browser the folder targets, and writes the store package
-to `dist/king-rate-chrome-v1.1.1.zip` or `dist/king-rate-firefox-v1.1.1.zip`.
+to `dist/king-rate-chrome-v1.1.3.zip` or `dist/king-rate-firefox-v1.1.3.zip`.
 
 No dependencies — the zip writer uses only `node:zlib`. `docs/`, `tools/`, `build.mjs` and all
 `.md` / `.txt` files are excluded from the store package.
@@ -113,6 +113,7 @@ No `tabs`, no `scripting`, no content scripts, no `<all_urls>`, no page access o
 ```
 manifest.json              MV3 manifest for this folder's browser
 build.mjs                  Packager for this folder
+LICENSE                    All Rights Reserved - proprietary, shipped in the store package
 index.html                 Public page
 privacy-policy.html        Public page
 terms-of-service.html      Public page
@@ -177,4 +178,5 @@ websites it reads are never named in any of them.
 
 Yashwanthramsomireddy@gmail.com · [teamexykings.in](https://teamexykings.in)
 
-© 2026 TeamExyKings. Private repository — not open source.
+© 2026 Yashwanth Ram Somireddy, trading as TeamExyKings. All Rights Reserved.
+Private repository — proprietary, not open source. See `LICENSE`.

@@ -26,7 +26,7 @@
 <div class="wrap">
 
   <h1>Privacy Policy</h1>
-  <p class="meta">King Reel for Android &nbsp;·&nbsp; version 2.1.0 &nbsp;·&nbsp; last updated 24 December 2026</p>
+  <p class="meta">King Reel for Android &nbsp;·&nbsp; version 2.5.2 &nbsp;·&nbsp; last updated 24 December 2026</p>
 
   <div class="card">
     <p style="margin:0">
@@ -93,7 +93,7 @@
   </ul>
   <p>And what it deliberately does <em>not</em> declare:</p>
   <ul>
-    <li>No <code>INTERNET</code> permission, so the app cannot make a network request even if something inside it tried to.</li>
+    <li>No <code>INTERNET</code> permission, so the app cannot make a network request even if something inside it tried to. The build removes this permission explicitly, so it stays absent even if a bundled library declares it.</li>
     <li>No media or storage permission. Photos, clips and audio come from the Android system pickers, which hand the app only the files you select.</li>
     <li>No <code>POST_NOTIFICATIONS</code>. If notifications are off for King Reel the export still runs; you just will not see the progress notification.</li>
     <li>No camera, microphone, location or contacts permission.</li>
@@ -114,6 +114,19 @@
     Credits screen; they are compiled into the app and none of them contacts a server here,
     because the app has no network access.
   </p>
+  <p>
+    <strong>The update check.</strong> When King Reel opens, it asks the Google Play Store
+    app already installed on your phone whether a newer version of King Reel has been
+    published. This happens through Android's on-device app-to-app communication, not over
+    a network connection of King Reel's own: the Play Store performs any lookup, using its
+    own network access and its own privacy policy. King Reel sends it nothing about you,
+    your photos or your reels - only the question of whether its own package has an update.
+    It receives back a version number and nothing else, and it never downloads or installs
+    anything. The check runs at most once every six hours and can be switched off under
+    Settings &gt; Check for updates on launch. With it off, King Reel makes no such request
+    at all.
+  </p>
+
   <p>
     Google Play handles the distribution, installation and updating of the app. That
     relationship is between you and Google, under Google's own policies.

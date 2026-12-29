@@ -3,6 +3,184 @@
 All notable changes to King Player are recorded here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [3.17.7] — 2026-12-29
+
+**versionCode 90 · versionName 3.17.7 · wear versionCode 1090**
+
+### Changed
+
+- **Set as ringtone opens on the section picker.** The picker, the range
+  slider and the preview were all already there, behind a switch that
+  started on "Whole track" — so the dialog said *Whole track*, people
+  pressed Set, and the phone rang with the intro. The switch now starts the
+  other way round. "Use the whole track" is still one tap away for the rare
+  case that wants it.
+
+- **The trimmed clip is saved to Download/King Player.** Two copies are
+  filed from one cut:
+
+  - the **ringtone** in `Ringtones/King Player`, because that is where
+    Android decides a file *is* a ringtone — `IS_RINGTONE` is derived from
+    the folder on modern versions, and a clip filed anywhere else can set
+    correctly from inside the app and still be missing from the system's
+    own ringtone list, or from whichever list the phone's maker puts in its
+    place;
+  - the **keepsake** in `Download/King Player`, which is the copy the user
+    can actually find, keep and send on. `Ringtones/` is a folder most file
+    managers bury.
+
+  The cut runs once into a temporary file and both copies are written from
+  it, so there is no second decode-and-encode pass for a file that would be
+  byte-for-byte the same. A failure on the Download copy is swallowed: a
+  full disk or an OEM that guards `Download/` must not cost the user their
+  ringtone.
+
+  The confirmation message now says where the clip went, because a file
+  saved somewhere the user was not told about is a file they will never
+  find again.
+
+## [3.17.6] — 2026-12-28
+
+**versionCode 89 · versionName 3.17.6 · wear versionCode 1089**
+
+### Fixed
+
+- **The play button on headphones did nothing when the app was open but
+  idle.** Resuming from a cold start already worked: a button press revives
+  the service, Media3 asks `onPlaybackResumption` what to resume, and the
+  last queue comes back.
+
+  The gap was the warm case. Opening King Player connects a controller,
+  which starts the service and creates the session, so from that moment
+  there is a live session holding an **empty** player. A press on the
+  headset then routes straight through to `play()`, ExoPlayer has no items,
+  and nothing happens — and `onPlaybackResumption` is never consulted,
+  because Media3 asks it only when a button revives a session that was
+  *gone*, not when a live one is merely empty. So the button worked after a
+  reboot and stopped working once you had opened the app.
+
+  `WrapNavigationPlayer` now catches a play against an empty queue and
+  restores the last queue and position instead, through the same code
+  `onPlaybackResumption` uses — the logic is shared rather than written
+  twice, so the two routes cannot drift apart. `setPlayWhenReady(true)` is
+  caught as well as `play()`, since some remotes send a combined
+  play/pause that arrives by the other path. A flag guards against the
+  double tap some headsets send starting two restores at once.
+
+  This is the same fault the watch had in 3.16.4, in a different place.
+
+## [3.17.5] — 2026-12-28
+
+**versionCode 88 · versionName 3.17.5 · wear versionCode 1088**
+
+### Fixed
+
+- **A video opened from another app started in the music player.** Reported
+  against a clip exported by King Reel and opened straight from its share
+  sheet: King Player came up on Now Playing with sound, no picture and a
+  blank cover.
+
+  Three faults, stacked. `AppIntents.parse` took only the action and the
+  URI and **dropped the MIME type**, so the one piece of information that
+  settles the question was thrown away at the door. `openUri` then searched
+  the songs first and the videos second, with a loose `endsWith` match that
+  let a track claim a file merely for sharing the end of its path. And the
+  fallback for anything the library did not hold played it as audio
+  unconditionally — which is every file another app has just written,
+  because MediaStore has not indexed it yet.
+
+  The type now travels with the request (falling back to
+  `Intent.resolveType`, then to the file extension, for senders that omit
+  it), decides which half of the library is searched, and decides which
+  player gets the file when neither half has it.
+
+- **A video the scan has not seen now plays anyway.** It gets a stand-in
+  library entry built from the URI — name, size and type through
+  `ContentResolver`, so it works for any provider, not just MediaStore —
+  which is enough for the video player to open it. Duration and frame size
+  are left to the player, which reports both as soon as the file is open.
+  Deleting is not offered for such a file: there is no MediaStore row to
+  delete, and the grant that arrived with the intent is to read it.
+
+## [3.17.4] — 2026-12-28
+
+**versionCode 87 · versionName 3.17.4 · wear versionCode 1087**
+
+### Changed
+
+- **The exit prompt is now two buttons.** "Exit App?" / "Are you sure you
+  want to close the application?" / *No, Stay* · *Yes, Exit*. Back twice
+  still closes the app, and the second press does exactly what "Yes, Exit"
+  does.
+
+- **"Run in background" has been removed** from that prompt. Pressing Home
+  or swiping the app away does the same thing — the foreground service and
+  its notification keep playback and the queue alive either way — so the
+  button was a shortcut to behaviour Android already provides, and dropping
+  it is what lets two short labels replace three long ones. The FAQ now
+  says this.
+
+- **The dialog outline is more visible**, from 16% to 28% white over the
+  panel colour. Still a hairline, no longer one you have to look for.
+
+### Fixed
+
+- **Menus were not King Player's popups at all.** All eight dropdown menus
+  — the three-dot track and video menus, the sort menus, the skin and EQ
+  preset pickers — went straight to Material, so they took their container
+  from the page theme: on the white theme they were pale grey cards with no
+  outline sitting next to black dialogs with hairlines. They now go through
+  one `KingDropdownMenu` shell, with the same pitch-black panel, the same
+  outline and the same corner as every dialog.
+
+- **One dialog was also still Material's own** — the hide/show folder
+  prompt in the video tab — with the same result. It now goes through
+  `KingAlertDialog` like the rest.
+
+- **Popups could be tinted with the accent colour.** `surfaceTint` was left
+  at its default, which is `primary`, and Material lays that over a surface
+  in proportion to the surface's tonal elevation; menus carry 3 dp of it as
+  standard. A "pitch black" panel therefore came out a shade of the accent
+  — the same fault that turned the watch blue in 3.17.1. The scheme now
+  sets `surfaceTint` transparent, which fixes every surface at once
+  including any added later, rather than each one passing
+  `tonalElevation = 0.dp` and the next one forgetting.
+
+- **No button label in the app can wrap any more.** Every label on a
+  `TextButton` is capped at one line — 65 of them across 21 files — so a
+  narrow screen or a raised font or display size can no longer break one
+  mid-phrase. Body text and menu items still wrap, as they must.
+
+## [3.17.3] — 2026-12-28
+
+**versionCode 86 · versionName 3.17.3 · wear versionCode 1086**
+
+### Fixed
+
+- **A button in the exit prompt broke across two lines on some devices.**
+  The platform caps a dialog's width at roughly 280–320 dp; after the
+  panel's 22 dp side padding that leaves about 236–276 dp for the buttons,
+  and the exit prompt is the app's only three-button dialog — *Run in
+  background · Stay · Exit* needs close to 271 dp. It fit on a wide phone
+  at the default font scale and missed on a narrower or denser screen, or
+  on any device whose owner had raised the font or display size, and a
+  plain `Row` answers a miss by squeezing its last-measured children until
+  their labels wrap mid-phrase. The button row is a `FlowRow` now, so a
+  whole button moves to a second line instead, and every label is capped
+  at one line. Every dialog in the app goes through the same shell, so
+  this holds for all of them and for longer labels in future.
+
+### Changed
+
+- **The cover behind the watch controls is blurred** on Wear OS 12 and
+  above. What makes a cover hard to sit text on is its detail rather than
+  its brightness, and a scrim heavy enough to bury detail also buries the
+  colour worth showing; blurring removes the detail and keeps the colour,
+  so the scrim over it drops from 0.34–0.62 to 0.22–0.50 and noticeably
+  more of the artwork comes through. `RenderEffect` needs API 31, so
+  watches below it keep the sharp cover and the original scrim rather than
+  a sharp cover under a scrim tuned for a blurred one.
+
 ## [3.17.2] — 2026-12-25
 
 **versionCode 85 · versionName 3.17.2**

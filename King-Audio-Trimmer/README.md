@@ -3,7 +3,7 @@
 Free, offline audio trimmer, cutter and merger for Android by TeamExyKings (Yashwanth Ram Somireddy).
 
 - Package: `com.teamexykings.kingaudiotrimmer`
-- Version: 1.6.2 (versionCode 10)
+- Version: 1.6.3 (versionCode 11)
 - Min SDK 29 · Target SDK 36 · AGP 8.9.1 · Gradle 8.11.1 · Kotlin 2.0.21
 
 ## Features
@@ -15,7 +15,7 @@ Free, offline audio trimmer, cutter and merger for Android by TeamExyKings (Yash
 - Ringtone maker, notification and alarm destinations (opens Sound settings; no special permission)
 - Video → audio (pick a video, edit its sound)
 - Output: Original (lossless cut for MP3, M4A/AAC, Opus), **MP3**, M4A, AAC (.aac), Opus (OGG), FLAC, WAV; bitrate, sample rate, mono/stereo; title/artist/album tags; share after saving
-- Exit confirmation on Back at Home; About: Changelog, Credits, Rate us, More apps (Play developer page); update notice when a newer version is on Google Play (also a one-time Home pop-up per update)
+- Exit confirmation on Back at Home (Back again exits); About: Changelog, Credits, Rate us, More apps (Play developer page); update notice when a newer version is on Google Play (also a one-time Home pop-up per update)
 - Pitch Black / White / System themes, 5 fonts, 8 accents (Black hidden on dark themes, White hidden on the light theme)
 
 ## Stack
@@ -42,7 +42,7 @@ app/src/main/java/com/teamexykings/kingaudiotrimmer/
   navigation/                routes + NavHost
   update/                    UpdateStatus (Play update check) + openPlayStore
   ui/theme/                  Pitch Black / White / System, fonts, 8 accents
-  ui/components/             PillButton, SectionCard, AppTopBar, Controls, BorderedDialog (1 px outline pop-up)
+  ui/components/             PillButton, SectionCard, AppTopBar, Controls, AppDialog / BorderedDialog / ExitConfirmDialog (pitch-black pop-ups, white outline), FitText (one-line labels)
   ui/export/                 ExportRunner (progress/cancel) + shared result dialogs
   ui/screens/                home, editor (+WaveformView), merge, settings, about, faq
   data/settings|recent|backup  DataStore repos, Backup/Restore (JSON)
@@ -54,7 +54,7 @@ app/src/main/java/com/teamexykings/kingaudiotrimmer/
 index.html, privacy-policy.html,
   terms-of-service.html        website pages (project root) → teamexykings.in/King-Audio-Trimmer/
 docs/store-assets/            icon-512.png, feature-graphic-1024x500.png (Google Play)
-v1.6.2.md                    release notes for the current version (latest only)
+v1.6.3.md                    release notes for the current version (latest only)
 ```
 
 ## How export works

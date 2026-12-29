@@ -9,7 +9,7 @@ sign-in, free forever.
 | | |
 |---|---|
 | Package | `com.teamexykings.kingpdfreader` |
-| Version | 2.5.15 (versionCode 24) |
+| Version | 2.5.16 (versionCode 25) |
 | Min SDK | 26 (Android 8.0) |
 | Target / Compile SDK | 36 |
 | Language | Kotlin 2.1.0 |
@@ -117,7 +117,7 @@ privacy-policy.html
 terms-of-service.html
 README.md
 CHANGELOG.md
-RELEASE_NOTES_2.5.15.md
+RELEASE_NOTES_2.5.16.md
 STORE_LISTING.md
 LICENSE
 docs/store-assets/

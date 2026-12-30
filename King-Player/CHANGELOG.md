@@ -3,6 +3,45 @@
 All notable changes to King Player are recorded here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [3.17.8] — 2026-12-30
+
+**versionCode 91 · versionName 3.17.8 · wear versionCode 1091**
+
+### Fixed
+
+- **A trimmed ringtone played about 1.5× too fast.** Two separate paths in
+  the decode-and-encode loop were throwing decoded audio away, so the clip
+  held less sound than the span it claimed and the same seconds were
+  squeezed into a shorter file.
+
+  The first was a size mismatch. A decoder frame and an encoder input
+  buffer are not the same size — an MP3 frame decodes to 1152 samples where
+  AAC takes 1024 — and the loop copied `min(decoded, room)` and dropped the
+  remainder: a steady 12% loss on every MP3.
+
+  The second was worse because it was intermittent. If `dequeueInputBuffer`
+  found no free encoder buffer at that instant, the whole decoded frame was
+  released unused, with no retry. A fast decoder against a busy encoder
+  loses a great deal that way, and how much depends on the device — which
+  is why the speed-up was not a tidy ratio and why it would have behaved
+  differently on different phones.
+
+  Decoded audio is now copied into a holding buffer before the decoder's
+  buffer is returned, fed across as many encoder buffers as it takes, and a
+  new decoder frame is only collected once the last one is spent. End of
+  stream is queued only after every byte has been handed over. Timestamps
+  are counted from the audio actually submitted rather than from the
+  decoder's clock, so they stay right even if anything ever is dropped
+  again.
+
+### Changed
+
+- **Moving a handle restarts the preview from the new start.** Dragging the
+  start handle and going on hearing the old section is the opposite of what
+  the control is for. The restart waits until the handle has been still for
+  a moment — a `RangeSlider` reports every step of a drag, and restarting a
+  `MediaPlayer` on each one would be a stutter rather than a preview.
+
 ## [3.17.7] — 2026-12-29
 
 **versionCode 90 · versionName 3.17.7 · wear versionCode 1090**

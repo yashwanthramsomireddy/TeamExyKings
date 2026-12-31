@@ -221,19 +221,23 @@ toggle will turn on at all.
 
 ## Startup permission checklist
 
-A full round depends on six permissions, so the first screen is a checklist rather than a
-single prompt. Each row has a tick, a one-line reason and a **Turn on** button going straight to
-the page that grants it; the dialog stays up until all six are on and re-reads every row on
-resume.
+The first screen is a checklist rather than a single prompt. Each row has a tick, a one-line
+reason and a **Turn on** button going straight to the page that grants it, and every row is
+re-read on resume. Only the first four hold the dialog open; it closes on **Start using the
+app**, not on its own.
 
-| Row | Checked with |
-|---|---|
-| Notifications | `NotificationManagerCompat.areNotificationsEnabled()` |
-| Appear on top | `Settings.canDrawOverlays()` |
-| Accessibility — auto-tap | `Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES` |
-| Battery — Unrestricted | `PowerManager.isIgnoringBatteryOptimizations()` |
-| Alarms & reminders | `AlarmManager.canScheduleExactAlarms()` |
-| Modify system settings | `Settings.System.canWrite()` |
+| Row | Checked with | Required |
+|---|---|---|
+| Notifications | `NotificationManagerCompat.areNotificationsEnabled()` | yes |
+| Appear on top | `Settings.canDrawOverlays()` | yes |
+| Battery — Unrestricted | `PowerManager.isIgnoringBatteryOptimizations()` | yes |
+| Alarms & reminders | `AlarmManager.canScheduleExactAlarms()` | yes |
+| Modify system settings | `Settings.System.canWrite()` | no — Keep screen on only |
+| Accessibility — auto-tap | `Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES` | no — tapping only |
+
+Accessibility is deliberately last and never required. An enabled accessibility service makes
+GPay and other banking apps refuse to run, so requiring it would force a choice between them
+and this app. Without it a round opens every app exactly as before.
 
 **Allow restricted settings** is deliberately not a row. Android 13+ blocks a sideloaded app
 from being granted *Appear on top* and *Accessibility* until it is tapped, but exposes no way to

@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.13.0] — 31 Dec 2026
+
+versionCode 19 · versionName 1.13.0
+
+### Changed
+- **The accessibility service is no longer required.** Making it a condition of using the app
+  forced a choice between King Testers and GPay, because banking apps refuse to run while any
+  accessibility service is enabled. It is now the **last** item in the startup checklist, under
+  an **Optional** heading, and never holds the dialog open. Left off, a round opens every app
+  exactly as the older builds did — only tapping inside apps is lost.
+- **Modify system settings is optional too.** It only powers Keep screen on; it was never
+  needed to open apps.
+- Four required permissions remain, all of which the round itself cannot work without:
+
+  | Required | Without it |
+  |---|---|
+  | Notifications | No progress, no Pause / Resume / Stop |
+  | Appear on top | Android blocks the launch; nothing opens at all |
+  | Battery — Unrestricted | Alarms get deferred and a long round stalls |
+  | Alarms & reminders | Gaps drift instead of staying exact |
+
+- **The pop-up now waits for a tap.** It used to vanish the instant the last required item was
+  granted, which whipped the optional rows away before they could be used. It stays until
+  **Start using the app** is pressed; that button is disabled while anything required is still
+  missing, and the dialog does not reappear once dismissed unless something required is off at
+  the next launch.
+
+### Added
+- FAQ entry: *Do I have to turn the accessibility service on?*
+
+---
+
 ## [1.12.0] — 28 Dec 2026
 
 versionCode 18 · versionName 1.12.0

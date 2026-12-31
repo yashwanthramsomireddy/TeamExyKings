@@ -3,6 +3,42 @@
 All notable changes to King Player are recorded here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [3.17.9] — 2026-12-31
+
+**versionCode 92 · versionName 3.17.9 · wear versionCode 1092**
+
+### Fixed
+
+- **The app froze while a trimmed ringtone was being saved.** A hang report
+  from an S22 Ultra on Android 16 caught the main thread six seconds deep
+  inside `MediaCodec.dequeueOutputBuffer`, with `dispatchTouchEvent` and the
+  dialog still on the stack beneath it. `applyRingtone` was being called
+  straight from the Set button's `onClick`, so a touch event ran an entire
+  decode-and-encode pass before it returned. Six seconds past the ANR
+  threshold, and the longer the chosen section the likelier it got.
+
+  The work now runs on `Dispatchers.IO` and the button reads *Saving…*
+  while it does.
+
+  The dialog stays up and refuses to be dismissed until the write
+  finishes — back and taps outside included. That is not only manners: the
+  coroutine lives in the composition's scope, so letting the dialog close
+  would cancel the write part way and leave a half-written file in the
+  user's Ringtones folder.
+
+  Worth noting against 3.17.8: that release removed the audio loss in the
+  same loop, which means it does *more* work than 3.17.7 did, not less. It
+  would have made this hang more likely rather than less.
+
+### Checked, not changed
+
+- Every other user of `MediaCodec`, `MediaMuxer` and
+  `MediaMetadataRetriever` was audited for the same fault. The watch
+  artwork decode in `PlaybackService` already wraps itself in
+  `withContext(Dispatchers.IO)`, and the ringtone preview already uses
+  `prepareAsync`. The Set button was the only main-thread codec call in the
+  app.
+
 ## [3.17.8] — 2026-12-30
 
 **versionCode 91 · versionName 3.17.8 · wear versionCode 1091**

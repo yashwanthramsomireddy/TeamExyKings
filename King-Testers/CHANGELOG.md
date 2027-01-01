@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.13.1] — 1 Jan 2027
+
+versionCode 20 · versionName 1.13.1 · `apps_config.json` configVersion 5, 31 apps
+
+### Added to the config
+Six new apps as two phases:
+
+| Phase | App | Package |
+|---|---|---|
+| 8 | Grocery List: Monthly Kirana | `com.teamexykings.grocery` |
+| 8 | Milk Diary: Maid & Paper Log | `com.teamexykings.milkdiary` |
+| 8 | What to Cook Today: Menu Pick | `com.teamexykings.whattocook` |
+| 9 | Akshara: Kids Learning Games | `com.teamexykings.akshara` |
+| 9 | Baby Vaccine & Growth Tracker | `com.teamexykings.babylog` |
+| 9 | Kolam Maker: Rangoli Designer | `com.teamexykings.kolam` |
+
+`playLink` and `optInLink` are empty on all six — none is on Play yet, so they read *Not
+installed* until sideloaded.
+
+### Changed
+- **Every app is tappable.** The eight previously held back — Recruit Lens, King Log,
+  Dream Loop, King Six, King App Backup, King System App Remover, Milk Diary and Baby Vaccine
+  & Growth Tracker — are now `"autoTap": true`. Closed-testing purchases are test
+  transactions, not real money, which was the reason behind half the exclusions.
+- **Corrected two stale claims.** The Settings note and the FAQ both still said apps holding
+  real data or paid items "stay switched off in the config", which stopped being true the
+  moment the flags flipped. Both now say every app is tappable and point at the per-app
+  `autoTap` flag as the way to exclude one.
+
 ## [1.13.0] — 31 Dec 2026
 
 versionCode 19 · versionName 1.13.0

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to Cook — TeamExyKings</title>
+<meta name="description" content="What to Cook is a free, offline Android app that answers one question — what should we cook today. 494 Indian, Indo-Chinese and Western dishes. Shuffle, vote, plan the week.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="What to Cook">
+<meta property="og:description" content="Decide tonight's menu in seconds. Free, offline, no ads, no sign-in.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#000;
+    --panel:#0b0b0d;
+    --line:#22222a;
+    --text:#f2f2f5;
+    --muted:#a8a8b3;
+    --accent:#ff8a34;
+    --accent-soft:rgba(255,138,52,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+  header{padding:64px 0 40px;text-align:center}
+  .icon{
+    width:104px;height:104px;border-radius:26px;margin:0 auto 22px;
+    background:#000;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .icon svg{width:76px;height:76px;display:block}
+  h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  .tagline{color:var(--muted);font-size:1.08rem;margin:0 auto;max-width:620px}
+  .badges{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .badge{
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.84rem;color:var(--muted);
+  }
+  .cta{margin-top:28px}
+  .btn{
+    display:inline-block;background:var(--accent);color:#1a1004;
+    font-weight:700;padding:13px 26px;border-radius:14px;
+  }
+  .btn:hover{text-decoration:none;opacity:.92}
+  .note{color:var(--muted);font-size:.85rem;margin-top:12px}
+
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.32rem;margin:0 0 18px;letter-spacing:-.01em}
+  h3{font-size:1.02rem;margin:0 0 6px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:18px 18px 20px;
+  }
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+  .dot{
+    display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--accent);margin-right:9px;vertical-align:middle;
+  }
+  ul.plain{margin:0;padding-left:20px;color:var(--muted)}
+  ul.plain li{margin-bottom:7px}
+  .callout{
+    background:var(--accent-soft);border:1px solid rgba(255,138,52,.3);
+    border-radius:16px;padding:18px;color:var(--text);font-size:.95rem;
+  }
+  footer{
+    border-top:1px solid var(--line);padding:30px 0 52px;
+    color:var(--muted);font-size:.88rem;text-align:center;
+  }
+  footer nav{margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+  @media (max-width:560px){
+    header{padding:44px 0 30px}
+    h1{font-size:1.72rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="icon">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g>
+          <path d="M42,26 C46.5,20.5 37.5,16.5 42,10" fill="none" stroke="#ffd7a8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M54,22 C58.5,16.5 49.5,12.5 54,6" fill="none" stroke="#ffe8cc" stroke-width="5" stroke-linecap="round"/>
+          <path d="M66,26 C70.5,20.5 61.5,16.5 66,10" fill="none" stroke="#ffd7a8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="54" cy="30" r="5" fill="#ff8a34"/>
+          <path d="M21,46 C21,46 31,36.5 54,36.5 C77,36.5 87,46 87,46 L87,51.5 C87,53 85.8,54.2 84.3,54.2 L23.7,54.2 C22.2,54.2 21,53 21,51.5 Z" fill="#ffb067"/>
+          <path d="M17,59.5 L29,59.5 L29,68.5 L17,68.5 C14.5,68.5 12.5,66.5 12.5,64 C12.5,61.5 14.5,59.5 17,59.5 Z" fill="#ff8a34"/>
+          <path d="M91,59.5 L79,59.5 L79,68.5 L91,68.5 C93.5,68.5 95.5,66.5 95.5,64 C95.5,61.5 93.5,59.5 91,59.5 Z" fill="#ff8a34"/>
+          <path d="M25.5,57.5 L82.5,57.5 L78,83.5 C77.4,87 74.4,89.5 70.9,89.5 L37.1,89.5 C33.6,89.5 30.6,87 30,83.5 Z" fill="#ff8a34"/>
+          <path d="M38,63 L44,63 L40.5,82 L34.5,82 Z" fill="#ffffff" opacity="0.22"/>
+        </g>
+      </svg>
+    </div>
+    <h1>What to Cook</h1>
+    <p class="tagline">
+      The daily question, settled in seconds. 494 dishes across six kitchens —
+      shuffle one, let the family vote, or plan the whole week, entirely offline.
+    </p>
+    <div class="badges">
+      <span class="badge">Free forever</span>
+      <span class="badge">No ads</span>
+      <span class="badge">No sign-in</span>
+      <span class="badge">Works offline</span>
+      <span class="badge">No analytics or ad SDKs</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.teamexykings.whattocook">Get it on Google Play</a>
+      <p class="note">Android 10 and above</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot"></span>Pick for me</h3>
+        <p>A shuffle that runs through your dish library and lands on one. It honours your
+           cuisine, meal, diet and effort filters, and leaves out whatever you cooked in the
+           last few days.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Family vote</h3>
+        <p>Pass the phone around. Everyone picks up to three dishes from the same shortlist
+           and the top dish wins. One phone, no accounts, nothing sent anywhere.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Weekly planner</h3>
+        <p>Monday to Sunday with a slot for breakfast, lunch, snack and dinner.
+           Auto-fill the empty slots, then share the week as plain text.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Your dish library</h3>
+        <p>494 everyday dish names to start with — South, North, East and West Indian,
+           Indo-Chinese and Western — tagged by cuisine, meal, diet and effort. Edit any of
+           them, hide what you never cook, add your own.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Cooked history</h3>
+        <p>Mark what you actually cooked. The picker then skips it for a while, and anything
+           cooked twice in a month is flagged for you.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Backup and restore</h3>
+        <p>Everything exports to a single JSON file you choose the location for, so moving
+           to a new phone takes one file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Six kitchens</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="dot"></span>South Indian</h3><p>Idli, dosa, ven pongal, bisi bele bath, avial, Chettinad chicken, meen kuzhambu.</p></div>
+      <div class="card"><h3><span class="dot"></span>North Indian</h3><p>Rajma, chole, dal makhani, paneer butter masala, butter chicken, rogan josh.</p></div>
+      <div class="card"><h3><span class="dot"></span>East Indian</h3><p>Luchi, shukto, aloo posto, macher jhol, kosha mangsho, litti chokha, momos.</p></div>
+      <div class="card"><h3><span class="dot"></span>West Indian</h3><p>Dhokla, undhiyu, pav bhaji, misal, dal baati churma, Goan fish curry.</p></div>
+      <div class="card"><h3><span class="dot"></span>Indo-Chinese</h3><p>Hakka noodles, gobi manchurian, chilli paneer, schezwan fried rice.</p></div>
+      <div class="card"><h3><span class="dot"></span>Western</h3><p>Pasta, pizza, burgers, grills, soups, salads, sandwiches and bakes.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>No recipes — on purpose</h2>
+    <div class="callout">
+      This app holds dish <strong>names</strong> and a few tags, nothing else. There are no recipes,
+      no ingredient lists, no cooking steps and no photos anywhere in it. It is built to settle
+      <em>what</em> to cook, on the assumption you already know <em>how</em>.
+    </div>
+  </section>
+
+  <section>
+    <h2>Themes</h2>
+    <p style="color:var(--muted);margin-top:0">
+      Pitch Black by default, which saves power on an AMOLED screen — right down to the popups,
+      which sit on the same black with a clean light outline rather than a grey panel. Dark,
+      White, System and a Custom background are all there too, with a warm orange accent you
+      can swap for any of ten colours.
+    </p>
+  </section>
+
+  <section>
+    <h2>Your data stays put</h2>
+    <ul class="plain">
+      <li>Everything you enter is stored on your own device, in the app's private storage.</li>
+      <li>No account, no sign-in, no profile.</li>
+      <li>No analytics SDKs and no advertising SDKs are bundled.</li>
+      <li>The app requests no Android permissions at all.</li>
+      <li>The app opens no network connections of its own. Google Play checks for app updates.</li>
+    </ul>
+    <p style="margin-bottom:0"><a href="privacy-policy.html">Read the full privacy policy</a></p>
+  </section>
+
+  <section>
+    <h2>Support</h2>
+    <p style="color:var(--muted);margin-top:0">
+      Questions, bugs or a feature you would like?
+      Write to <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>,
+      or use About → Support / Contact inside the app, which fills in your version and device details for you.
+    </p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+      <a href="child-data-notice.html">Child data notice</a>
+      <a href="cookies-notice.html">Cookies</a>
+      <a href="https://play.google.com/store/apps/dev?id=7185590779622470067">More apps</a>
+    </nav>
+    <div>What to Cook — a TeamExyKings product by Yashwanth Ram Somireddy.</div>
+    <div>Last updated 1 January 2027.</div>
+  </footer>
+
+</div>
+</body>
+</html>

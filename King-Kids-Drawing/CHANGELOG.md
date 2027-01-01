@@ -2,15 +2,17 @@
 
 All notable changes to King Kids Drawing are documented here.
 
-## [1.1.5] - 2026-12-28
+## [1.2.0] - 2027-01-01
+
+### Added
+- Done! button: saves the drawing, then says what it is ("It's a bird!") using the phone's offline text-to-speech
+- 3D pop-out card celebration (swinging layered card + confetti) after Done!
+- Coloring pages know their own name; free drawings use a "What did you draw?" picture picker
+- 10 new brushes (Crayon, Pencil, Watercolor, Spray, Glitter, Rainbow, Neon, Stars, Hearts, Bubbles), drawn deterministically so undo/redo and saved drawings replay identically
+- 8 colour palettes plus a custom colour button
+- Settings > Sound > Say the name out loud (on by default, included in backup)
 
 ### Changed
-- New shared popup (`KingDialog`) used by every popup in the app (Exit App?, Update available,
-  Rename, Delete, Clear, Save before leaving, Custom colour): pitch-black background (white on
-  the White theme) with a 1dp outline in the opposite colour; Credits and Changelog popups
-  use the same background
-- Popup titles, messages and buttons are single-line and shrink to fit the width, so text
-  never breaks onto two lines on small screens or with large system fonts; the same applies
-  to the About/Settings pill buttons and the canvas tool labels
-- Exit App? popup text: "Are you sure you want to close the application?" with No, Stay and
-  Yes, Exit; pressing back again on the popup closes the app (tapping outside does nothing)
+- Kid-friendly canvas: larger tool buttons, 44dp colour dots with a selection ring, brush picker sheet with live previews, controls shown only for the active tool
+- Marker brush is slightly translucent
+- Manifest: `<queries>` entry so text-to-speech can be found on Android 11+

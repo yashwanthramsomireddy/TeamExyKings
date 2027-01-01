@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Cinema Player — pitch-black video player with true ultrawide fill</title>
+<meta name="description" content="A free, pitch-black video player for Windows. No black bars on 21:9 and 32:9 displays, without distorting the middle of the picture. No ads, no sign-in, no telemetry.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="docs/assets/icon-48.png" type="image/png">
+<meta property="og:title" content="King Cinema Player">
+<meta property="og:description" content="Pitch-black video player for Windows with true ultrawide fill. Free forever.">
+<meta property="og:image" content="docs/assets/website-hero-1200x630.png">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#000; --raised:#0b0b0b; --border:#1e1e1e; --border-strong:#2e2e2e;
+    --fg:#fff; --fg2:#8e8e93; --fg3:#5a5a5f; --warn:#ffb020;
+    --r-card:16px; --r-btn:14px;
+    --font:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg); font-family:var(--font);
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--fg); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px}
+
+  header{border-bottom:1px solid var(--border); position:sticky; top:0;
+         background:rgba(0,0,0,.88); backdrop-filter:blur(10px); z-index:10}
+  .nav{display:flex; align-items:center; gap:14px; height:62px}
+  .nav img{width:30px; height:30px; border-radius:8px}
+  .nav .name{font-weight:700; letter-spacing:-.2px}
+  .nav .spacer{flex:1}
+  .nav a.small{color:var(--fg2); font-size:14px}
+  .nav a.small:hover{color:var(--fg)}
+
+  .hero{text-align:center; padding:76px 0 56px}
+  .hero img.icon{width:128px; height:128px; border-radius:30px}
+  .hero h1{font-size:46px; line-height:1.12; margin:26px 0 12px; font-weight:800;
+           letter-spacing:-1px}
+  .hero p.lede{font-size:19px; color:var(--fg2); max-width:620px;
+               margin:0 auto 10px}
+  .pill{display:inline-block; margin-top:18px; padding:6px 14px;
+        border:1px solid var(--border); border-radius:999px;
+        font-size:13px; color:var(--fg2)}
+
+  .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+        margin-top:30px}
+  .btn{display:inline-flex; align-items:center; justify-content:center;
+       gap:10px; min-width:240px; height:54px; padding:0 22px;
+       border-radius:var(--r-btn); border:1px solid var(--border);
+       font-size:16px; font-weight:500; transition:.14s}
+  .btn:hover{background:#0a0a0a; border-color:var(--border-strong);
+             text-decoration:none}
+  .btn.primary{background:#fff; color:#000; border-color:#fff; font-weight:600}
+  .btn.primary:hover{background:#d9d9d9; border-color:#d9d9d9}
+
+  section{padding:54px 0; border-top:1px solid var(--border)}
+  h2{font-size:26px; font-weight:700; letter-spacing:-.4px; margin:0 0 8px}
+  .sub{color:var(--fg2); margin:0 0 26px; max-width:680px}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(272px,1fr));
+        gap:14px}
+  .card{border:1px solid var(--border); border-radius:var(--r-card);
+        padding:22px; background:transparent}
+  .card h3{margin:0 0 6px; font-size:17px; font-weight:600}
+  .card p{margin:0; color:var(--fg2); font-size:14.5px}
+
+  table{width:100%; border-collapse:collapse; font-size:14.5px}
+  th,td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--border);
+        vertical-align:top}
+  th{color:var(--fg2); font-weight:500; font-size:13px;
+     text-transform:uppercase; letter-spacing:.6px}
+  td.mode{font-weight:600; white-space:nowrap}
+
+  .shots{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .shots figure{margin:0}
+  .shots img{width:100%; border:1px solid var(--border);
+             border-radius:var(--r-card); display:block}
+  .shots figcaption{color:var(--fg3); font-size:13px; padding-top:8px}
+
+  .hash{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;
+        font-size:12.5px; color:var(--fg3); word-break:break-all}
+
+  .note{border:1px solid var(--warn); border-radius:var(--r-card);
+        padding:18px 20px; color:var(--warn); font-size:14.5px;
+        background:#120b00}
+
+  footer{border-top:1px solid var(--border); padding:34px 0 52px;
+         color:var(--fg3); font-size:13.5px; text-align:center}
+  footer a{color:var(--fg2)}
+  footer .links{display:flex; gap:18px; justify-content:center;
+                flex-wrap:wrap; margin-bottom:14px}
+
+  @media (max-width:760px){
+    .hero h1{font-size:34px}
+    .shots{grid-template-columns:1fr}
+    .btn{min-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <img src="docs/assets/icon-48.png" alt="">
+    <span class="name">King Cinema Player</span>
+    <span class="spacer"></span>
+    <a class="small" href="#features">Features</a>
+    <a class="small" href="#download">Download</a>
+    <a class="small" href="https://github.com/yashwanthramsomireddy/King-Cinema-Player">Source</a>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <img class="icon" src="docs/assets/icon-256.png" alt="King Cinema Player icon">
+  <h1>No black bars on ultrawide.<br>Without the funhouse mirror.</h1>
+  <p class="lede">
+    A pitch-black video player for Windows that fills a 21:9 or 32:9 screen by
+    keeping the middle of the picture true and pushing the stretch out to the
+    edges, where nobody is looking.
+  </p>
+  <p class="lede">Free forever. No ads, no sign-in, no telemetry.</p>
+  <div class="pill">Version 0.1.0 &middot; phase 0 preview &middot; Windows 10 22H2 and Windows 11, 64-bit</div>
+
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/yashwanthramsomireddy/King-Cinema-Player/releases">Download installer</a>
+    <a class="btn" href="https://github.com/yashwanthramsomireddy/King-Cinema-Player/releases">Portable zip</a>
+  </div>
+</div>
+
+<section id="fill">
+  <div class="wrap">
+    <h2>Five ways to fill the screen</h2>
+    <p class="sub">
+      Press <strong>A</strong> to cycle them, or right-click for the radial
+      quick menu. The choice is remembered per monitor, so the ultrawide and
+      the laptop panel can each keep their own.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Mode</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mode">Fit</td><td>The whole frame, bars where the shapes disagree.</td></tr>
+        <tr><td class="mode">Fill</td><td>Scales up uniformly until the frame covers the window. Edges are cropped.</td></tr>
+        <tr><td class="mode">Stretch</td><td>Fills everything, distorts everything, evenly.</td></tr>
+        <tr><td class="mode">Smart Stretch</td><td>The centre of the picture stays geometrically correct; the stretch ramps up progressively towards the edges. Strength 0&ndash;100%.</td></tr>
+        <tr><td class="mode">Custom</td><td>Pick an aspect (16:9, 21:9, 4:3 or free), then zoom and pan by hand.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="smart">
+  <div class="wrap">
+    <h2>What Smart Stretch actually does</h2>
+    <p class="sub">
+      The frame is stretched uniformly to fill the window, then one axis is
+      re-mapped so the middle samples faster than the edges. The two cancel out
+      in the centre. Net effect: faces in the middle of the shot keep their
+      proportions, and the difference is spent on the outer thirds.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Both directions</h3>
+        <p>A 16:9 film on a 32:9 screen would pillarbox, so the horizontal axis is corrected. A 21:9 film on a 16:9 laptop would letterbox, so the vertical axis is. Same maths, same slider.</p>
+      </div>
+      <div class="card">
+        <h3>Aspect Lab</h3>
+        <p>Press <strong>L</strong> to see the video shape against the window shape, the curve actually being applied, and a strip where brighter means more stretched. No guessing what the slider did.</p>
+      </div>
+      <div class="card">
+        <h3>It tells you when it can't</h3>
+        <p>Some shapes need more correction than one pass can give without folding the edges back on themselves. On those, the app says so and suggests Fill or Custom instead of quietly looking wrong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>The rest of it</h2>
+    <p class="sub">
+      Version 0.1.0 is the phase 0 spike: the engine and the fill work are
+      done, and the rest of v1.0.0 is being built on top.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Plays what you have</h3>
+        <p>MP4, MKV, AVI, MOV, WMV, FLV, WebM, TS, M2TS, MPEG, VOB, OGV, 3GP, RMVB. H.264, HEVC, AV1, VP9, MPEG-2, 10-bit, 8K, high frame rate.</p>
+      </div>
+      <div class="card">
+        <h3>Hardware decoding</h3>
+        <p>d3d11va or nvdec where the GPU offers it, software fallback where it doesn't. Intel, AMD, NVIDIA or none.</p>
+      </div>
+      <div class="card">
+        <h3>Pitch black, properly</h3>
+        <p>True #000000, including the title bar on Windows 11. On an OLED panel the picture is the only thing lit.</p>
+      </div>
+      <div class="card">
+        <h3>Nothing leaves the machine</h3>
+        <p>No account, no analytics, no crash reporting. Recently played files and resume positions stay local. The one optional network call is the update check, and it can be switched off.</p>
+      </div>
+      <div class="card">
+        <h3>Portable if you want</h3>
+        <p>The portable zip keeps its settings in a file next to the executable. Nothing in the registry, nothing in AppData.</p>
+      </div>
+      <div class="card">
+        <h3>Open source</h3>
+        <p>GNU GPL v3 or later. The full source is on GitHub, and every third-party component is credited in the app with its licence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>Screens</h2>
+    <p class="sub">Captured on a 21:9 panel and a 1366&times;768 laptop.</p>
+    <div class="shots">
+      <figure>
+        <img src="docs/assets/screenshot-1-player-16x9.png" alt="Player window">
+        <figcaption>The player, controls visible</figcaption>
+      </figure>
+      <figure>
+        <img src="docs/assets/screenshot-2-smart-stretch-21x9.png" alt="Smart Stretch on a 21:9 display">
+        <figcaption>Smart Stretch on 21:9</figcaption>
+      </figure>
+      <figure>
+        <img src="docs/assets/screenshot-3-aspect-lab.png" alt="Aspect Lab panel">
+        <figcaption>Aspect Lab</figcaption>
+      </figure>
+      <figure>
+        <img src="docs/assets/screenshot-4-about.png" alt="About screen">
+        <figcaption>About</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">
+      64-bit only. The installer is per-user and asks for no administrator
+      rights. Check the SHA-256 before you run either file.
+    </p>
+
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn primary" href="https://github.com/yashwanthramsomireddy/King-Cinema-Player/releases">King-Cinema-Player-0.1.0-setup.exe</a>
+      <a class="btn" href="https://github.com/yashwanthramsomireddy/King-Cinema-Player/releases">King-Cinema-Player-0.1.0-portable.zip</a>
+    </div>
+
+    <table style="margin-top:26px">
+      <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>King-Cinema-Player-0.1.0-setup.exe</td>
+          <td class="hash">PASTE_SETUP_SHA256_HERE</td>
+        </tr>
+        <tr>
+          <td>King-Cinema-Player-0.1.0-portable.zip</td>
+          <td class="hash">PASTE_PORTABLE_SHA256_HERE</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:26px" class="note">
+      Windows 11 does not let an installer set the default video player &mdash;
+      the choice is yours to make. After installing, open Settings, go to Apps,
+      then Default apps, find King Cinema Player and pick the file types you
+      want it to handle.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+      <a href="child-data-notice.html">Children's data</a>
+      <a href="cookies-notice.html">Cookies</a>
+      <a href="https://github.com/yashwanthramsomireddy/King-Cinema-Player">Source code</a>
+      <a href="https://teamexykings.in">TeamExyKings</a>
+    </div>
+    <p>
+      Built by Yashwanth Ram Somireddy &middot; A TeamExyKings product<br>
+      Licensed under the GNU GPL v3 or later &middot;
+      <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

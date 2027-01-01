@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vaccine-Track - TeamExyKings</title>
+<meta name="description" content="A free, offline Android app for parents to keep their baby's vaccination schedule and growth log on the phone. No ads, no sign-in, no analytics SDKs." />
+<style>
+  :root{
+    --bg:#000; --surface:#0a0a0a; --line:#2a2a2a;
+    --text:#f2f2f2; --muted:#b9b9b9; --accent:#7fd9cb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;text-align:center}
+  .badge{width:86px;height:86px;margin:0 auto 20px;border-radius:24px;
+    background:var(--surface);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center}
+  .badge svg{width:44px;height:44px;fill:var(--accent)}
+  h1{font-size:2rem;margin:0 0 8px;letter-spacing:-.02em}
+  .tagline{color:var(--muted);margin:0 0 18px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:5px 14px;
+    font-size:.82rem;color:var(--muted)}
+  .cta{display:inline-block;background:var(--text);color:#000;text-decoration:none;
+    font-weight:600;padding:13px 28px;border-radius:14px}
+  .notice{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;margin:34px 0;color:var(--muted);font-size:.93rem}
+  .notice strong{color:var(--text)}
+  h2{font-size:1.25rem;margin:44px 0 14px;letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:1rem}
+  .card p{margin:0;color:var(--muted);font-size:.92rem}
+  ul{color:var(--muted);padding-left:20px}
+  a{color:var(--accent)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 48px;
+    color:var(--muted);font-size:.87rem;text-align:center}
+  footer a{margin:0 9px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2l8 3.2v6C20 16.2 16.6 20.6 12 22 7.4 20.6 4 16.2 4 11.2v-6L12 2zm0 2.15L6 6.55v4.65c0 3.9 2.5 7.4 6 8.68 3.5-1.28 6-4.78 6-8.68V6.55l-6-2.4z"/>
+        <path d="M12 7.2s3.4 3.8 3.4 6.2a3.4 3.4 0 1 1-6.8 0c0-2.4 3.4-6.2 3.4-6.2z"/>
+      </svg>
+    </div>
+    <h1>Vaccine-Track</h1>
+    <p class="tagline">Your baby's vaccination schedule and growth log, kept on your phone.</p>
+    <div class="pills">
+      <span class="pill">Free forever</span>
+      <span class="pill">No ads</span>
+      <span class="pill">No sign-in</span>
+      <span class="pill">Works offline</span>
+      <span class="pill">No analytics or ad SDKs</span>
+    </div>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.teamexykings.babylog">Get it on Google Play</a>
+  </header>
+
+  <div class="notice">
+    <strong>Not medical advice - follow your doctor.</strong><br />
+    This app is a record keeper. It is not a medical device, it does not diagnose and it does not
+    give medical advice. Always follow the schedule and advice your doctor or immunisation centre
+    gives you. The app is made for parents and guardians, not for children to use.
+  </div>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Several babies, one app</h3>
+      <p>Add a profile for each child with a name and date of birth, and switch between them.</p>
+    </div>
+    <div class="card">
+      <h3>The official schedule</h3>
+      <p>Doses come from the National Immunization Schedule published by the Universal Immunization
+         Programme, Ministry of Health and Family Welfare, Government of India. The source and the
+         data version are shown inside the app.</p>
+    </div>
+    <div class="card">
+      <h3>Due dates worked out for you</h3>
+      <p>Every dose date is calculated from the date of birth, with overdue doses highlighted.</p>
+    </div>
+    <div class="card">
+      <h3>Mark doses as given</h3>
+      <p>Record the date a dose was given, with the clinic and batch number if you want them.</p>
+    </div>
+    <div class="card">
+      <h3>Optional reminders</h3>
+      <p>Get a notification before a dose is due. Off until you switch it on.</p>
+    </div>
+    <div class="card">
+      <h3>Growth log and charts</h3>
+      <p>Track weight, height and head circumference and see them as simple line charts.</p>
+    </div>
+    <div class="card">
+      <h3>Photos of the paper card</h3>
+      <p>Keep up to 10 pictures per baby of the physical vaccination card, a prescription or a
+         clinic slip. They stay inside the app rather than your gallery.</p>
+    </div>
+    <div class="card">
+      <h3>Vaccination card to share</h3>
+      <p>Export the card as a PDF or a PNG image to print or send to your doctor.</p>
+    </div>
+    <div class="card">
+      <h3>Backup and restore</h3>
+      <p>Save everything to one JSON file through the system file picker and restore it on a new phone.</p>
+    </div>
+    <div class="card">
+      <h3>Optional app lock</h3>
+      <p>Lock the app behind your fingerprint, face unlock or screen lock.</p>
+    </div>
+  </div>
+
+  <h2>A note on the schedule data</h2>
+  <ul>
+    <li>The default list is the Government of India National Immunization Schedule, including the
+        dose, route and site published with it.</li>
+    <li>A second list of vaccines commonly advised by paediatricians can be switched on. It is off
+        by default, lists timing only, and is not part of the free government programme.</li>
+    <li>Japanese encephalitis doses are marked because they are given only in districts notified by
+        the government.</li>
+    <li>This version does not include percentile or standard growth curves. Charts plot only the
+        measurements you enter.</li>
+  </ul>
+
+  <h2>Your data</h2>
+  <ul>
+    <li>Everything you enter stays on your phone.</li>
+    <li>No personal data is collected, and there are no analytics or advertising SDKs.</li>
+    <li>The app itself does not declare the internet permission. Update checking is handled by the
+        Google Play Store app - see the <a href="privacy-policy.html">privacy policy</a> for the detail.</li>
+    <li>No account, no login, no in-app purchases.</li>
+  </ul>
+
+  <footer>
+    <p>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of use</a>
+      <a href="child-data-notice.html">Children's data notice</a>
+      <a href="cookies-notice.html">Cookies</a>
+      <a href="https://play.google.com/store/apps/dev?id=7185590779622470067">More apps</a>
+    </p>
+    <p>Built by Yashwanth Ram Somireddy - A TeamExyKings product<br />
+       <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

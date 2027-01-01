@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery List — TeamExyKings</title>
+<meta name="description" content="A free, offline monthly grocery list for Indian kitchens. Item library with Tamil, Telugu and Hindi names, monthly history, spend totals and WhatsApp sharing. No ads, no sign-in.">
+<style>
+  :root{
+    --bg:#000; --panel:#0a0a0a; --line:#242424;
+    --text:#f2f2f2; --muted:#9a9a9a; --accent:#2ec27e;
+    --radius:20px; --max:1060px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header{padding:26px 0;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+  .mark{width:38px;height:38px;border-radius:11px;background:#151515;
+    display:grid;place-items:center;border:1px solid var(--line)}
+  nav a{color:var(--muted);margin-left:20px;font-size:14.5px}
+  nav a:hover{color:var(--text);text-decoration:none}
+  .hero{padding:62px 0 52px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  h1{font-size:40px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+  .lede{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:46ch}
+  .pills{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--muted)}
+  .pill.on{background:var(--accent);color:#07130d;border-color:var(--accent);font-weight:600}
+  .shot{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:22px}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--muted);flex:none}
+  .box.done{background:var(--accent);border-color:var(--accent)}
+  .nm{flex:1;font-size:15px}
+  .nm small{display:block;color:var(--muted);font-size:12.5px}
+  .qty{color:var(--muted);font-size:13.5px;white-space:nowrap}
+  .strike{color:var(--muted);text-decoration:line-through}
+  h2{font-size:26px;margin:0 0 10px;letter-spacing:-.3px}
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:62ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--panel)}
+  .card h3{margin:0 0 7px;font-size:16.5px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  ul.clean{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+  ul.clean li{margin-bottom:7px}
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted)}
+  .flinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr;padding:40px 0}
+    .grid,.two{grid-template-columns:1fr}
+    h1{font-size:31px}
+    nav a{margin:0 16px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="mark">
+        <svg width="21" height="21" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+          <path d="M42 48 A12 12 0 0 1 66 48" stroke="#2ec27e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M30 51 L78 51" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          <path d="M34 57 L74 57 L68 82 L40 82 Z" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M46 61 L48 78" stroke="#2ec27e" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M54 61 L54 78" stroke="#2ec27e" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M62 61 L60 78" stroke="#2ec27e" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      Grocery List
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="https://teamexykings.in/">TeamExyKings</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>Your monthly kirana list,<br>written once.</h1>
+      <p class="lede">
+        Build one list a month, tick items off as you buy them, note what they cost,
+        and start next month from the same list instead of writing it out again.
+        Works fully offline.
+      </p>
+      <div class="pills">
+        <span class="pill on">Free forever</span>
+        <span class="pill">No ads</span>
+        <span class="pill">No sign-in</span>
+        <span class="pill">Works offline</span>
+        <span class="pill">Tamil · Telugu · Hindi names</span>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+        <strong style="font-size:18px">January 2027</strong>
+        <span style="color:var(--accent);font-size:14px">₹4,280</span>
+      </div>
+      <div class="row">
+        <span class="box done"></span>
+        <span class="nm strike">Toor Dal<small>துவரம் பருப்பு</small></span>
+        <span class="qty">2 kg</span>
+      </div>
+      <div class="row">
+        <span class="box"></span>
+        <span class="nm">Sunflower Oil<small>சூரியகாந்தி எண்ணெய்</small></span>
+        <span class="qty">5 L</span>
+      </div>
+      <div class="row">
+        <span class="box"></span>
+        <span class="nm">Onion<small>வெங்காயம்</small></span>
+        <span class="qty">3 kg</span>
+      </div>
+      <div class="row">
+        <span class="box done"></span>
+        <span class="nm strike">Detergent Powder</span>
+        <span class="qty">2 kg</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="sub">Built around how a monthly kirana run actually works, not a generic to-do list.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>An item library that knows kirana</h3>
+        <p>98 common items across grains, dal, oil, masala, vegetables, dairy, cleaning, personal care and more — with optional Tamil, Telugu and Hindi names. Add your own too.</p>
+      </div>
+      <div class="card">
+        <h3>Quantities, units and prices</h3>
+        <p>kg, g, L, ml, pcs or packet. Enter what each line cost and the month totals itself up. Prices are always optional.</p>
+      </div>
+      <div class="card">
+        <h3>Sort by category or by shop</h3>
+        <p>Group the list the way you shop — by aisle, or split across kirana shop, vegetable vendor and supermarket.</p>
+      </div>
+      <div class="card">
+        <h3>Start new month in one tap</h3>
+        <p>Copies last month's list with ticks cleared. Optionally carry prices over, scale weekly and fortnightly items up for the month, or copy only the monthly staples.</p>
+      </div>
+      <div class="card">
+        <h3>History and month-to-month compare</h3>
+        <p>Every past month with its total, plus a side-by-side compare showing what went up, what went down, what was added and what was dropped.</p>
+      </div>
+      <div class="card">
+        <h3>Share to WhatsApp, export as JSON</h3>
+        <p>Send the list as plain text to whoever is going to the shop. Export everything to one file to move to a new phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy, plainly</h2>
+    <p class="sub">There is nothing to opt out of, because nothing is collected.</p>
+    <div class="two">
+      <div class="card">
+        <h3>What stays on your phone</h3>
+        <ul class="clean">
+          <li>Your lists, quantities and prices</li>
+          <li>Your item library and your own item names</li>
+          <li>Your month history and totals</li>
+          <li>Your theme and language settings</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What the app does not do</h3>
+        <ul class="clean">
+          <li>No account, no sign-in, no ads</li>
+          <li>No analytics, advertising or crash-reporting SDKs</li>
+          <li>No personal data collected, and nothing uploaded</li>
+          <li>No storage permission — export and import go through the Android file picker</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:22px">
+      The app is distributed through Google Play, and the Play in-app update library it uses adds the
+      internet permission so Play can tell you when a newer version is out. The app's own code never
+      opens a network connection. Full detail is in the
+      <a href="privacy-policy.html">privacy policy</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Themes</h2>
+    <p class="sub">
+      Pitch Black by default, made for AMOLED screens. Dark, White, System and a Custom background are
+      all there, with an accent colour picker. White accents are offered on dark themes only and black
+      on light themes only, so text always stays readable.
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Grocery List · A TeamExyKings product · Built by Yashwanth Ram Somireddy</div>
+    <div class="flinks">
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of use</a>
+      <a href="child-data-notice.html">Children's data</a>
+      <a href="cookies-notice.html">Cookies</a>
+      <a href="mailto:Yashwanthramsomireddy@gmail.com">Support</a>
+      <a href="https://teamexykings.in/">teamexykings.in</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

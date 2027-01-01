@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolam Maker — TeamExyKings</title>
+<meta name="description" content="Offline kolam and rangoli designer for Android. Dot-grid kolams, radial-symmetry rangolis, PNG export. Free, no ads, no sign-in.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><path d='M50 22 C54 37 63 46 78 50 C63 54 54 63 50 78 C46 63 37 54 22 50 C37 46 46 37 50 22 Z' fill='none' stroke='%23FFF7EC' stroke-width='5'/></svg>">
+<style>
+  :root{
+    --bg:#000; --panel:#0b0b0b; --line:#1e1e1e;
+    --ink:#f4f4f4; --muted:#9a9a9a; --rice:#FFF7EC; --saffron:#FF9933;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);z-index:10}
+  .bar{display:flex;align-items:center;gap:12px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .mark{width:30px;height:30px;flex:none}
+  nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px}
+  nav a:hover{color:var(--rice)}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:62px 0 54px}
+  h1{font-size:40px;line-height:1.15;letter-spacing:-.5px}
+  h1 span{color:var(--saffron)}
+  .lede{color:var(--muted);font-size:17px;margin-top:16px;max-width:52ch}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--muted)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-block;padding:13px 22px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--rice);color:#000}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .art{aspect-ratio:1;border:1px solid var(--line);border-radius:24px;background:#000;display:grid;place-items:center;padding:18px}
+  h2{font-size:24px;margin-bottom:8px;letter-spacing:-.2px}
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  .sub{color:var(--muted);max-width:62ch;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--panel)}
+  .card h3{font-size:16px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14px}
+  ul.plain{list-style:none;color:var(--muted);font-size:15px}
+  ul.plain li{padding:7px 0;border-bottom:1px solid var(--line)}
+  ul.plain li:last-child{border-bottom:0}
+  .note{border:1px solid var(--line);border-left:3px solid var(--saffron);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:14px;background:var(--panel)}
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--rice)}
+  .flinks{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding:40px 0}
+    h1{font-size:31px}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="24" fill="#0b0b0b"/>
+        <path d="M50 22 C54 37 63 46 78 50 C63 54 54 63 50 78 C46 63 37 54 22 50 C37 46 46 37 50 22 Z" fill="none" stroke="#FFF7EC" stroke-width="3.2"/>
+        <path d="M50 37 C52 44 56 48 63 50 C56 52 52 56 50 63 C48 56 44 52 37 50 C44 48 48 44 50 37 Z" fill="none" stroke="#FF9933" stroke-width="2.4"/>
+      </svg>
+      Kolam Maker
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#privacy-short">Privacy</a>
+      <a href="privacy-policy.html">Policy</a>
+      <a href="terms-of-service.html">Terms</a>
+      <a href="mailto:Yashwanthramsomireddy@gmail.com">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>Draw a kolam.<br><span>Keep it on your phone.</span></h1>
+      <p class="lede">
+        An offline kolam and rangoli designer — rice-flour white lines on a pitch-black floor.
+        Set out a pulli dot grid and draw along it, or go freehand and let radial symmetry finish
+        the pattern for you. Press play on any design and it redraws line by line, dot to dot,
+        slowly enough to copy on the floor while it runs.
+      </p>
+      <div class="pills">
+        <span class="pill">Free forever</span>
+        <span class="pill">No ads</span>
+        <span class="pill">No sign-in</span>
+        <span class="pill">Works offline</span>
+        <span class="pill">Android 10+</span>
+        <span class="pill">7 languages</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.teamexykings.kolam">Get it on Google Play</a>
+        <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=7185590779622470067">More TeamExyKings apps</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 200 200" width="100%" aria-label="Example kolam pattern">
+        <g fill="none" stroke="#FFF7EC" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M100 38 C124 66 130 74 162 100 C130 126 124 134 100 162 C76 134 70 126 38 100 C70 74 76 66 100 38 Z"/>
+          <path d="M100 64 C114 82 118 86 136 100 C118 114 114 118 100 136 C86 118 82 114 64 100 C82 86 86 82 100 64 Z"/>
+        </g>
+        <g fill="none" stroke="#FF9933" stroke-width="1.8">
+          <circle cx="100" cy="100" r="16"/>
+          <circle cx="100" cy="100" r="74" stroke-dasharray="3 9"/>
+        </g>
+        <g fill="#FFF7EC">
+          <circle cx="70" cy="70" r="2.4"/><circle cx="100" cy="70" r="2.4"/><circle cx="130" cy="70" r="2.4"/>
+          <circle cx="70" cy="100" r="2.4"/><circle cx="130" cy="100" r="2.4"/>
+          <circle cx="70" cy="130" r="2.4"/><circle cx="100" cy="130" r="2.4"/><circle cx="130" cy="130" r="2.4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="sub">Two ways to draw, and symmetry doing most of the work in both.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Dot-grid kolam</h3>
+        <p>Square and diamond pulli grids from 3×3 to 21×21. Straight or curved connections that
+          snap to the nearest dot — turn snapping off when you want to draw past the grid.</p>
+      </div>
+      <div class="card">
+        <h3>Symmetry</h3>
+        <p>Mirror ↔, mirror ↕, mirror ✛, 4-way and 8-way on the grid; 6, 8 and 12-fold radial in
+          freehand. Set per stroke, so one design can mix several.</p>
+      </div>
+      <div class="card">
+        <h3>Freehand rangoli</h3>
+        <p>Brush sizes from a fine rice line to a thick colour band, a 12-colour palette with a
+          custom picker, closed-shape fill, and a soft glow for a diya-lit look.</p>
+      </div>
+      <div class="card">
+        <h3>Read it in your language</h3>
+        <p>Tap the info button on a pattern to read what the design is and what that state's
+          floor art is known for — in English, Tamil, Telugu, Kannada, Malayalam, Hindi or
+          Gujarati, and read aloud by your phone's own offline voice.</p>
+      </div>
+      <div class="card">
+        <h3>Draw along</h3>
+        <p>Press play and the design is drawn again line by line, dot to dot. The next dot is
+          ringed before the line reaches it, so you can copy it on the floor at the same time.
+          Four speeds, step controls, and the screen stays awake.</p>
+      </div>
+      <div class="card">
+        <h3>62 patterns, by state</h3>
+        <p>Tamil Nadu, Andhra Pradesh, Karnataka, Kerala, Maharashtra, West Bengal, Bihar,
+          Odisha, Rajasthan, Gujarat, Punjab and a Modern set — each tagged Easy, Medium or
+          Complex, many in full colour.</p>
+      </div>
+      <div class="card">
+        <h3>Export and share</h3>
+        <p>Square PNG at 1080 or 2048, on black, white or transparent. Saved to
+          Pictures/Kolam Maker and shareable in one step.</p>
+      </div>
+      <div class="card">
+        <h3>Yours to keep</h3>
+        <p>Designs save themselves as you draw, and Backup writes every project into one file you
+          can restore on a new phone.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:22px">
+      <strong>About the patterns.</strong> All 62 starter designs are AI-generated by the app
+      from its own maths — petals, star polygons, loops, lattices and spirals placed by formula.
+      A state's name on a design says which style family it takes after, that region's grids,
+      motifs and colours, not that it is an authentic or canonical example of the tradition.
+      Nothing is scanned, traced or copied from a book, a website or another app.
+    </p>
+  </section>
+
+  <section id="privacy-short">
+    <h2>Privacy, briefly</h2>
+    <p class="sub">The long version is on the <a href="privacy-policy.html" style="color:var(--saffron)">privacy policy</a> page.</p>
+    <ul class="plain">
+      <li>No account, no sign-in, nothing to register.</li>
+      <li>No analytics SDK and no advertising SDK in the app.</li>
+      <li>No personal data is collected, and nothing is uploaded — designs live in the app's own
+        storage on your device.</li>
+      <li>Exported images go only where you send them: your gallery, then whatever you share to.</li>
+      <li>Uninstalling the app removes its designs. Exported PNGs stay in your gallery.</li>
+    </ul>
+    <p class="note" style="margin-top:20px">
+      The app declares no permissions of its own. Google Play's in-app update library adds the
+      internet permission to the installed app so Play can tell you when a newer version exists —
+      that request is made by Google Play Services, and nothing of yours goes with it.
+    </p>
+  </section>
+
+  <section>
+    <h2>About kolams</h2>
+    <p class="sub">
+      Kolams and rangolis are drawn at the threshold of the home, traditionally in rice flour:
+      every morning in many households, and for festivals such as Pongal, Diwali, Navaratri and
+      Onam, as well as weddings and other celebrations. Regional names differ — kolam, rangoli,
+      muggu, alpana, aripan. This app is somewhere to plan one before you kneel down with the
+      flour, or simply to draw for the pleasure of it.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of use</a>
+      <a href="child-data-notice.html">Children's data</a>
+      <a href="cookies-notice.html">Cookies</a>
+      <a href="https://teamexykings.in">TeamExyKings</a>
+      <a href="mailto:Yashwanthramsomireddy@gmail.com">Yashwanthramsomireddy@gmail.com</a>
+    </div>
+    <div>Kolam Maker · version 1.2.0 · a TeamExyKings app by Yashwanth Ram Somireddy.</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -286,9 +286,12 @@ cold-starting — and every one of these has to be true before a tap happens:
 
 It never touches text or password fields, so nothing is typed, and it skips controls labelled
 *delete, clear, buy, pay, sign out* and similar. **That is a guard, not a guarantee** — an
-icon-only button carries no label to read. The per-app flag is the real protection, which is why
-King Log, Recruit Lens, Dream Loop, King Six, King App Backup and King System App Remover ship
-with it off: each holds real data, uninstalls things, or has live Play Billing.
+icon-only button carries no label to read.
+
+All 31 apps currently ship with `"autoTap": true`. The per-app flag is still the way to exclude
+one: set it to `false`, upload the config and press **Check for app list update** — no rebuild.
+Worth remembering that King System App Remover can uninstall apps and King Log holds vault
+entries, so those are the two where a stray tap costs the most.
 
 Run a tapping round on a spare device or a test account, not on the phone holding live King Log
 data.

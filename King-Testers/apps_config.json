@@ -1,6 +1,6 @@
 {
-  "configVersion": 3,
-  "updatedAt": "2026-12-27",
+  "configVersion": 6,
+  "updatedAt": "2027-01-02",
   "apps": [
     {
       "name": "King Calc - Calculator",
@@ -31,7 +31,7 @@
       "optInLink": "",
       "latestVersionCode": 0,
       "latestVersionName": "",
-      "autoTap": false,
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Sign in (email, Google or Microsoft) and reach the home screen",
@@ -89,7 +89,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kinglog",
       "latestVersionCode": 0,
       "latestVersionName": "",
-      "autoTap": false,
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Add a bank account, a card and a WiFi/password entry, then reopen them",
@@ -108,7 +108,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.dreamloop",
       "latestVersionCode": 0,
       "latestVersionName": "",
-      "autoTap": false,
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Sign in with Google and reach the home screen",
@@ -184,7 +184,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsix",
       "latestVersionCode": 0,
       "latestVersionName": "",
-      "autoTap": false,
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Sign in with Google",
@@ -412,7 +412,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingappbackup",
       "latestVersionCode": 0,
       "latestVersionName": "",
-      "autoTap": false,
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Back up one app's APK to storage",
@@ -431,7 +431,7 @@
       "optInLink": "https://play.google.com/apps/testing/com.teamexykings.kingsystemappremover",
       "latestVersionCode": 0,
       "latestVersionName": "",
-      "autoTap": false,
+      "autoTap": true,
       "enabled": true,
       "checklist": [
         "Browse the installed app list and search it",
@@ -478,6 +478,126 @@
         "Export at the highest quality and find the file in your gallery",
         "Try a long clip and note how long the export takes",
         "Note any crash, lost quality or audio out of sync"
+      ]
+    },
+    {
+      "name": "Grocery List: Monthly Kirana",
+      "package": "com.teamexykings.grocery",
+      "category": "closed",
+      "phase": 8,
+      "playLink": "",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "autoTap": true,
+      "enabled": true,
+      "checklist": [
+        "Build a list from the item library across a few categories",
+        "Add a custom item with quantity, unit and price",
+        "Tick items off as bought and check the running total",
+        "Sort by shop and then by category, confirm both group correctly",
+        "Use Start new month and check last month's list is copied",
+        "Share the list as text, then export and re-import the JSON"
+      ]
+    },
+    {
+      "name": "Milk Diary: Maid & Paper Log",
+      "package": "com.teamexykings.milkdiary",
+      "category": "closed",
+      "phase": 8,
+      "playLink": "",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "autoTap": true,
+      "enabled": true,
+      "checklist": [
+        "Add services for milk, newspaper and maid with rates and schedules",
+        "Mark a date range in bulk on the month calendar",
+        "Change a rate with an effective-from date, confirm old months are unchanged",
+        "Check the monthly bill per service and the total, mark one paid",
+        "Check the maid allowed-leaves tally",
+        "Share a bill as text, export the month as CSV, re-import the JSON"
+      ]
+    },
+    {
+      "name": "What to Cook Today: Menu Pick",
+      "package": "com.teamexykings.whattocook",
+      "category": "closed",
+      "phase": 8,
+      "playLink": "",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "autoTap": true,
+      "enabled": true,
+      "checklist": [
+        "Set the diet filter on first run and check it sticks",
+        "Use Pick for me with filters, confirm recent dishes are excluded",
+        "Run a family vote by passing the phone, check the top dish wins",
+        "Fill the weekly planner Mon-Sun by meal",
+        "Add your own dish and confirm it appears in the shuffle",
+        "Share the menu as text, then export and re-import the JSON"
+      ]
+    },
+    {
+      "name": "Akshara: Kids Learning Games",
+      "package": "com.teamexykings.akshara",
+      "category": "closed",
+      "phase": 8,
+      "playLink": "",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "autoTap": true,
+      "enabled": true,
+      "checklist": [
+        "Trace letters in English and one Indian language, check the accuracy scoring",
+        "Try Learn the Clock: move the hands and answer a set-this-time quiz",
+        "Run a tables practice quiz and a timed round",
+        "Open Animals and check the name and sound in each language",
+        "Earn a star and confirm the reward appears",
+        "Check the parental gate blocks the Support email until the maths is answered"
+      ]
+    },
+    {
+      "name": "Baby Vaccine & Growth Tracker",
+      "package": "com.teamexykings.babylog",
+      "category": "closed",
+      "phase": 8,
+      "playLink": "",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "autoTap": true,
+      "enabled": true,
+      "checklist": [
+        "Add a baby profile and check the due dates computed from the date of birth",
+        "Mark a vaccine given with date, clinic and batch",
+        "Add weight, height and head circumference, check the line charts",
+        "Export the vaccination card as PDF and as an image",
+        "Turn on the biometric app lock and reopen the app",
+        "Confirm the schedule names its official source, and the not-medical-advice notice is present"
+      ]
+    },
+    {
+      "name": "Kolam Maker: Rangoli Designer",
+      "package": "com.teamexykings.kolam",
+      "category": "closed",
+      "phase": 8,
+      "playLink": "",
+      "optInLink": "",
+      "latestVersionCode": 0,
+      "latestVersionName": "",
+      "autoTap": true,
+      "enabled": true,
+      "checklist": [
+        "Draw on a square pulli grid and then a diamond one, try curved connections",
+        "Switch to freehand rangoli mode and try radial symmetry",
+        "Use brushes, the colour palette, fill and glow",
+        "Open a few of the starter patterns",
+        "Export a PNG at 1080 and 2048 on black, white and transparent",
+        "Check the exports land in the gallery and share correctly"
       ]
     }
   ]

@@ -1,43 +1,44 @@
 # Changelog
 
-## 1.0.0 - 2027-01-01
+## 1.1.0 - 2027-01-01
 
-First release.
+### New: Rhymes
+- A sixth module. Twenty-one short rhymes, three in each of the seven languages.
+- Every rhyme was written for Akshara. None is a traditional or published rhyme, so there is
+  nothing to licence and nothing that can be taken down.
+- Tap any line to hear it on its own, or "Read it all" to hear the whole rhyme.
+- A plain English meaning under each line, so a parent who does not read the script can
+  follow along. Toggle it from the top bar.
 
-### Letter tracing
-- English capitals A-Z and small letters a-z.
-- Numbers 0 to 20.
-- Tamil vowels (uyir ezhuthu) and consonants (mei ezhuthu).
-- Telugu vowels (achchulu) and consonants (hallulu).
-- Hindi swar and vyanjan.
-- Dotted guide taken from the glyph outline at runtime, a faded letter that can be hidden,
-  undo and clear, a letter strip with per-letter stars, and lenient accuracy scoring.
+### Three more scripts
+- Kannada vowels and consonants (swaragalu, vyanjanagalu).
+- Gujarati vowels and consonants (swar, vyanjan).
+- Malayalam vowels and consonants (swarangal, vyanjanangal).
+- Fifteen tracing sets in all, across English, Tamil, Telugu, Hindi, Kannada, Gujarati and
+  Malayalam, with a language filter on the set list.
 
-### Learn the Clock
-- Draggable hour and minute hands on a Canvas clock face.
-- Play, "Set the time" and "Match it" modes.
-- Four levels: o'clock, half past, quarter, five minutes.
-
-### Tables and Math
-- Tables 1 to 20, tap any row to hear it.
-- Practice quiz on a chosen table.
-- Sixty-second timed round.
-- Add and take away within 20.
+### Tracing
+- A Next button sits beside Check. Next scores the attempt first, so the stars earned always
+  appear before the letter changes.
+- A letter is read aloud the moment the trace passes, tying the shape to the sound.
 
 ### Animals
-- 25 animals named in English, Tamil, Telugu and Hindi, each read aloud.
-- Optional bundled sound clips, with speech as the fallback.
+- Grown from 25 to 55, grouped into home and farm, wild, birds, in the water, and small
+  creatures.
+- Every animal is now named in all seven languages.
 
-### Rewards
-- Stars from every activity, awarded only for an improvement on the child's own best.
-- 12 stickers, all drawn for Akshara.
+### Look and feel
+- Animated splash screen: the A draws itself stroke by stroke, then the star spins into place.
+  The home screen settles in behind it rather than snapping on.
+- Every popup in the app is pitch black with a white outline, matching the theme. On the White
+  theme they flip to white with a dark outline so that theme stays readable.
 
-### App
-- Parental gate in front of the support email, the web pages, Rate us, More apps and the
-  Google Play update flow.
-- Pitch Black (default), Dark, White, System and Custom themes with an accent picker.
-- About, FAQ with search, Settings, Changelog and Credits.
-- Update check on launch, update card and a one-time "what's new" popup per version.
-- "Exit App?" confirmation on Back at the home screen.
-- Manual progress export and import as a single JSON file through the system file picker.
-- No ads, no sign-in, no analytics or ad SDKs, no in-app purchases, nothing leaves the device.
+### Behaviour
+- From the Exit popup, pressing Back a second time closes the app.
+- "More TeamExyKings apps" opens straight away with no parental question. The support email,
+  the website, the legal pages, Rate us and the Play update flow are all still gated.
+
+### Build
+- Release signing reads `AKSHARA_UPLOAD_STORE_FILE`, `AKSHARA_UPLOAD_STORE_PASSWORD`,
+  `AKSHARA_UPLOAD_KEY_ALIAS` and `AKSHARA_UPLOAD_KEY_PASSWORD`. If any is blank, or the
+  keystore is not at that path, the release build stays unsigned instead of failing.

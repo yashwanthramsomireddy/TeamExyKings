@@ -55,7 +55,8 @@
   <h2>Information the app stores on your device</h2>
   <p>Everything below is written to the app's own private storage on your device and stays there:</p>
   <ul>
-    <li>Your dish library — dish names and their meal, diet and effort tags, including dishes you add, edit or hide, and any short note you attach to a dish.</li>
+    <li>Your dish library — dish names and their cuisine, meal, diet and effort tags, including dishes you add, edit or hide, and any short note you attach to a dish.</li>
+    <li>Any cooking method you write or edit yourself. The methods that ship with the app are part of the app itself and are not stored as your data.</li>
     <li>Your cooked history — which dish you marked as cooked, for which meal, on which date.</li>
     <li>Your weekly plans — the dish chosen for each day and meal.</li>
     <li>Your settings — theme, accent colour, default diet and the number of days the picker skips recent dishes.</li>
@@ -68,6 +69,20 @@
     Uninstalling the app removes this data along with it. Automatic cloud backup by Android is
     switched off for this app, so your data is not copied to a Google account. Export a backup
     file first if you want to keep your library.
+  </p>
+
+  <h2>Read aloud and text-to-speech</h2>
+  <p>
+    When you use read aloud, the app passes the text of that method to the text-to-speech
+    engine already installed on your phone, and the engine speaks it. <strong>The app itself
+    sends nothing anywhere</strong>, records nothing, and does not use the microphone.
+  </p>
+  <p>
+    What that engine then does is governed by the engine, not by this app. Some
+    text-to-speech engines work entirely offline; others may use a network connection for
+    certain voices. Which engine your phone uses, and how it behaves, is set in your phone's
+    own settings under Accessibility or Language and input, and is covered by that engine
+    provider's privacy policy rather than this one.
   </p>
 
   <h2>Permissions</h2>
@@ -91,9 +106,9 @@
 
   <h2>Files you choose to create or open</h2>
   <ul>
-    <li><strong>Export.</strong> When you export a backup, Android's system file picker asks where to save it and the app writes one JSON file to the location you chose. The app has no other access to your storage.</li>
+    <li><strong>Export.</strong> When you export a backup, Android's system file picker asks where to save it and the app writes one JSON file to the location you chose. It contains your dishes, history, plans and any methods you wrote yourself. The app has no other access to your storage.</li>
     <li><strong>Restore.</strong> When you restore, the system file picker hands the app the single file you selected, and nothing else.</li>
-    <li><strong>Share.</strong> When you share a menu, the text is handed to Android's share sheet and you choose which app receives it. Whatever you send it to is then governed by that app's own privacy policy.</li>
+    <li><strong>Share.</strong> When you share a dish or a menu, the text is handed to Android's share sheet and you choose which app receives it. Whatever you send it to is then governed by that app's own privacy policy.</li>
   </ul>
 
   <h2>Analytics, advertising and tracking technologies</h2>

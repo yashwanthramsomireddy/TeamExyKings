@@ -4,7 +4,7 @@ A free, offline Android app for parents to keep a baby's vaccination schedule an
 the phone. Built with Kotlin and Jetpack Compose under the TeamExyKings brand.
 
 - **Package:** `com.teamexykings.babylog`
-- **Version:** 1.0.1 (versionCode 2)
+- **Version:** 1.0.2 (versionCode 3)
 - **Local folder:** `C:\Users\Yash\Downloads\Vaccine-Track`
 - **Min SDK:** 29 - **Target SDK:** 36
 - **Stack:** Kotlin, Jetpack Compose, Material 3, MVVM with manual factories, Room, DataStore,
@@ -75,7 +75,7 @@ docs/keystore/          upload.jks goes here (not in this zip)
 docs/PLAY_STORE_NOTES.md
 README.md
 CHANGELOG.md
-RELEASE_NOTES_1.0.1.md
+RELEASE_NOTES_1.0.2.md
 STORE_LISTING.md
 ```
 

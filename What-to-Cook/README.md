@@ -4,7 +4,7 @@ An offline Android app that settles the daily question — *what should we cook 
 Shuffle a dish, hold a family vote, or plan the whole week.
 
 **Package:** `com.teamexykings.whattocook`
-**Version:** 1.1.0 (versionCode 2)
+**Version:** 1.2.0 (versionCode 3)
 **Brand:** TeamExyKings · Yashwanth Ram Somireddy
 
 ---
@@ -13,7 +13,10 @@ Shuffle a dish, hold a family vote, or plan the whole week.
 
 | Feature | Notes |
 |---|---|
-| Dish library | 494 everyday dish **names** across South, North, East and West India, Indo-Chinese and Western cooking, tagged by cuisine, meal, diet and effort. Add, edit, hide or delete any of them. |
+| Dish library | 494 everyday dishes across South, North, East and West India, Indo-Chinese and Western cooking, tagged by cuisine, meal, diet and effort. Add, edit, hide or delete any of them. |
+| Methods | 50 built-in methods (serves, timing, ingredients, numbered steps, a tip), written from scratch for this app. Users can write their own for any dish or edit a built-in one. |
+| Read aloud | Step-by-step hands-free playback via the system `TextToSpeech` engine, with repeat, back, next, stop, auto-advance and tap-to-jump. |
+| Share a dish | Name, tags and full method as plain text, from the recipe screen, the pick result, the vote winner or the dish list menu. |
 | Pick for me | Shuffle animation that honours the cuisine, meal, diet and effort filters and skips anything cooked in the last *N* days. |
 | Family vote | Pass the phone around, each person picks up to 3, the top dish wins. Local only, no accounts. |
 | Weekly planner | Mon–Sun with breakfast / lunch / snack / dinner slots, plus auto-fill. |
@@ -22,7 +25,7 @@ Shuffle a dish, hold a family vote, or plan the whole week.
 | Backup | Export / import everything as one JSON file via the system file picker. |
 | Themes | Pitch Black (default), Dark, White, System, Custom + accent picker. Popups and bottom sheets use the same background with a light outline. |
 
-**No recipes.** The app stores dish names and tags only — no ingredients, no method, no images.
+**On the recipes.** Every built-in method was written from scratch for this app. Nothing is copied from any cookbook, blog or video, which is why there is no credits list. The `AboutRecipesScreen` says this to users in plain words, and the same statement appears on the website, in the Play description and in the FAQ. Keep it that way.
 
 ---
 
@@ -45,7 +48,7 @@ build.gradle.kts              settings.gradle.kts      gradle.properties
 gradle/libs.versions.toml     gradle/wrapper/
 index.html  privacy-policy.html  terms-of-service.html
 child-data-notice.html        cookies-notice.html
-README.md  CHANGELOG.md  RELEASE_NOTES_1.1.0.md  STORE_LISTING.md
+README.md  CHANGELOG.md  RELEASE_NOTES_1.2.0.md  STORE_LISTING.md
 docs/store-assets/            ← Play listing images
 app/
   build.gradle.kts  proguard-rules.pro
@@ -55,6 +58,9 @@ app/
       MainActivity.kt  WhatToCookApp.kt
       model/Tags.kt                         Cuisine / Meal / Diet / Effort
       data/DishSeed.kt                      the 494 starter dishes
+      data/RecipeSeed.kt                    the 50 built-in methods, keyed by dish name
+      model/Recipe.kt                       recipe model, share text, spoken parts
+      speech/Speaker.kt                     TextToSpeech wrapper for read aloud
       data/SettingsStore.kt                 DataStore
       data/BackupManager.kt                 JSON export / import
       data/local/                           Room: AppDatabase, Daos, Entities
@@ -64,6 +70,7 @@ app/
       ui/common/                            top bar, chips, filters, dish picker, AppDialog
       ui/onboarding/ ui/home/ ui/pick/ ui/vote/
       ui/library/ ui/planner/ ui/history/
+      ui/recipe/                            recipe screen, editor, About the recipes
       ui/settings/ ui/about/ ui/faq/
       update/UpdateManager.kt               Play in-app updates
       util/                                 dates, links, support email, menu text
@@ -107,6 +114,10 @@ The app declares **no** permissions of its own.
 In-App Update library is bundled. Play services performs the update check; the app itself
 opens no connections. This is stated accurately in the privacy policy and the FAQ.
 
+Read aloud uses `android.speech.tts.TextToSpeech`, which needs no permission and no
+microphone. The app hands text to whichever engine the phone has; some engines are fully
+offline, others are not, and the privacy policy says so rather than claiming otherwise.
+
 ---
 
 ## Web pages
@@ -122,6 +133,7 @@ host the pages under a different folder name.
 
 - `versionCode` and `versionName` in `app/build.gradle.kts`
 - Room `version` in `AppDatabase.kt` plus a `Migration` whenever an entity changes
+- `RecipeSeed` keys must exactly match `DishSeed` names, or the method never appears
 - `ChangelogHistory` in `ui/about/ChangelogHistory.kt` (full history, never trimmed)
 - `CHANGELOG.md` (latest version only)
 - `RELEASE_NOTES_<version>.md` and the Play "What's new" text in `STORE_LISTING.md`

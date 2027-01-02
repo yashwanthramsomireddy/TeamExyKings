@@ -2,7 +2,10 @@
 
 ## [1.13.1] — 1 Jan 2027
 
-versionCode 20 · versionName 1.13.1 · `apps_config.json` configVersion 5, 31 apps
+versionCode 20 · versionName 1.13.1 · `apps_config.json` configVersion 6, 31 apps
+
+> **Config update 2 Jan 2027 — configVersion 6.** The six new apps are all in **Phase 8**
+> together rather than split across 8 and 9. No code change; the app stays at 1.13.1.
 
 ### Added to the config
 Six new apps as two phases:
@@ -12,9 +15,9 @@ Six new apps as two phases:
 | 8 | Grocery List: Monthly Kirana | `com.teamexykings.grocery` |
 | 8 | Milk Diary: Maid & Paper Log | `com.teamexykings.milkdiary` |
 | 8 | What to Cook Today: Menu Pick | `com.teamexykings.whattocook` |
-| 9 | Akshara: Kids Learning Games | `com.teamexykings.akshara` |
-| 9 | Baby Vaccine & Growth Tracker | `com.teamexykings.babylog` |
-| 9 | Kolam Maker: Rangoli Designer | `com.teamexykings.kolam` |
+| 8 | Akshara: Kids Learning Games | `com.teamexykings.akshara` |
+| 8 | Baby Vaccine & Growth Tracker | `com.teamexykings.babylog` |
+| 8 | Kolam Maker: Rangoli Designer | `com.teamexykings.kolam` |
 
 `playLink` and `optInLink` are empty on all six — none is on Play yet, so they read *Not
 installed* until sideloaded.

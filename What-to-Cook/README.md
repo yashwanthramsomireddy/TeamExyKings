@@ -4,7 +4,7 @@ An offline Android app that settles the daily question — *what should we cook 
 Shuffle a dish, hold a family vote, or plan the whole week.
 
 **Package:** `com.teamexykings.whattocook`
-**Version:** 1.2.0 (versionCode 3)
+**Version:** 1.2.1 (versionCode 4)
 **Brand:** TeamExyKings · Yashwanth Ram Somireddy
 
 ---
@@ -48,7 +48,7 @@ build.gradle.kts              settings.gradle.kts      gradle.properties
 gradle/libs.versions.toml     gradle/wrapper/
 index.html  privacy-policy.html  terms-of-service.html
 child-data-notice.html        cookies-notice.html
-README.md  CHANGELOG.md  RELEASE_NOTES_1.2.0.md  STORE_LISTING.md
+README.md  CHANGELOG.md  RELEASE_NOTES_1.2.1.md  STORE_LISTING.md
 docs/store-assets/            ← Play listing images
 app/
   build.gradle.kts  proguard-rules.pro

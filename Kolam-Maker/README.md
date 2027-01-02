@@ -7,11 +7,32 @@ symmetry for a rangoli, then export a square PNG to your gallery.
 A **TeamExyKings** app by **Yashwanth Ram Somireddy**.
 
 - Package: `com.teamexykings.kolam`
-- Version: **1.2.0** (versionCode 3)
+- Version: **1.4.0** (versionCode 5)
 - Min SDK 29 · Target SDK 36 · Kotlin 2.1.0 · AGP 8.9.1 · Gradle 8.11.1
 - Free forever · no ads · no sign-in · no in-app purchases · no analytics or ad SDKs
 
 ---
+
+## Features in 1.4.0
+
+**130 starter patterns**
+- 70 state-wise across 12 regions, 60 god-wise across 10 deities — six designs for each god
+- 85 in colour, 45 in white; Easy 43 · Medium 49 · Complex 38
+- No filled white panels anywhere: the home and export buttons are black with a white outline
+
+## Features in 1.3.0
+
+**God-wise kolams**
+- 60 devotional designs across Ganesha, Lakshmi, Vishnu, Shiva, Krishna, Murugan, Durga,
+  Saraswati, Hanuman and Surya — six each
+- Built from each deity's own symbols (modak, lotus, kalash, footprints, conch, chakra,
+  trishul, damaru, bilva, flute, peacock feather, vel, veena, gada, sun rays). No deity is
+  depicted, and the app says so above the list, in every speciality text and in the FAQ
+- The pattern list has a By state / By god switch
+
+**Starter patterns at 1.3.0**
+- 70 state-wise across 12 regions, 30 god-wise across 10 deities
+- 62 in colour, 38 in white; Easy 33 · Medium 39 · Complex 28
 
 ## Features in 1.2.0
 
@@ -41,7 +62,7 @@ A **TeamExyKings** app by **Yashwanth Ram Somireddy**.
 - Screen stays awake while the player is open — session only, never saved
 - Opens from the editor toolbar, a saved design's menu, or a starter pattern's play badge
 
-**62 AI-generated starter patterns**
+**AI-generated starter patterns (62 at 1.1.0, 100 now)**
 - Grouped by state: Tamil Nadu, Andhra Pradesh, Karnataka, Kerala, Maharashtra, West Bengal,
   Bihar, Odisha, Rajasthan, Gujarat, Punjab, plus Modern
 - Tagged Easy / Medium / Complex, with region and difficulty filters
@@ -92,7 +113,7 @@ app/src/main/java/com/teamexykings/kolam/
 ├─ model/Models.kt         Pt, Stroke, KolamDoc, enums, palette
 ├─ engine/
 │   ├─ Geometry.kt         Dot grids, Catmull-Rom smoothing, symmetry, flattening, hit test
-│   ├─ Patterns.kt         62 AI-generated designs by region and difficulty
+│   ├─ Patterns.kt         130 AI-generated designs by region, deity and difficulty
 │   ├─ Playback.kt         Draw-along plan: line lengths, dot stops, partial path walking
 │   └─ Exporter.kt         Bitmap render + MediaStore save + share
 ├─ data/
@@ -190,7 +211,7 @@ title, short description, full description and the "What's new" text for this bu
 ## Originality and the AI-generated label
 
 No stroke, pattern or artwork in this app is traced or copied from a kolam book, a website or
-another app. All 62 starter designs are **AI-generated**: produced by the parametric maths in
+another app. All 130 starter designs are **AI-generated**: produced by the parametric maths in
 `engine/Patterns.kt` — petals, star polygons, loops, lattices, spirals and rings placed by
 formula. The icon, palette and all graphics were drawn for TeamExyKings.
 

@@ -1,5 +1,45 @@
 # Changelog
 
+## [1.14.1] — 2 Jan 2027
+
+versionCode 22 · versionName 1.14.1
+
+### Fixed
+- **1.14.0 did not compile.** The auto-open UI lives in `AutoOpenCard`, a private composable
+  that took only `sections`. The scheduled-start block was inserted there, but `autoStart` and
+  `onAutoStartChange` were added to `SettingsScreen` instead — sixteen unresolved references.
+  `AutoOpenCard` now takes both and `SettingsScreen` passes them down.
+
+---
+
+## [1.14.0] — 2 Jan 2027
+
+versionCode 21 · versionName 1.14.0
+
+### Added
+- **Start automatically.** Settings → Auto-open round → a switch and a time. From then on a
+  round starts at that time every day with nobody pressing Start, and taps inside apps too if
+  that is switched on.
+
+Four details that decide whether a thing like this actually works:
+
+| Detail | Why |
+|---|---|
+| **Exact alarm**, not inexact like the daily reminder | "Start at 9 pm" drifting twenty minutes means the round is still running when it should be done. Falls back to inexact if the exact-alarm permission is off rather than not firing |
+| **Tomorrow is booked on every firing**, skipped ones included | Android has no exact repeating alarm that survives doze, so a missed re-booking would end the schedule silently |
+| **Re-armed on boot and on app update** | Alarms do not survive either. `BootReceiver` now handles the scheduled round as well as the reminder |
+| **Skipped if a round is already running** | Or if nothing is installed to open |
+
+### Implementation
+- `autoopen/AutoStartScheduler.kt` — books the alarm, works out the next occurrence.
+- `AutoOpenReceiver` handles `ACTION_AUTO_START`. The app list lives in DataStore, so this
+  reads asynchronously under `goAsync()` with a 10 s timeout — a stalled read can never hold
+  the broadcast open.
+- `autoStartEnabled` / `autoStartHour` / `autoStartMinute` through `TesterPreferences`,
+  `TesterRepository` and `TestersViewModel`. Default 9:00 pm, off.
+
+---
+
 ## [1.13.1] — 1 Jan 2027
 
 versionCode 20 · versionName 1.13.1 · `apps_config.json` configVersion 6, 31 apps

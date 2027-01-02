@@ -65,6 +65,12 @@ only Android API able to click inside another app. It only taps while a round is
 inside the app the round just launched, and only for apps whose config entry sets
 `"autoTap": true`. Text fields are never touched. See *Tapping, and why it is fenced in* below.
 
+**Start automatically** (optional, off by default)
+Settings holds a switch and a time. A round then begins at that time every day with nobody
+pressing Start, tapping included if that is on. Exact alarm, re-armed after a reboot or an app
+update, and tomorrow's run is booked on every firing — including the ones it skips because a
+round is already going, since Android has no exact repeating alarm that survives doze.
+
 **Test log**
 Local history of opens, ticks, completions, bug notes and store visits. Exportable as plain
 text (share sheet) or as a `.txt` file to send back.

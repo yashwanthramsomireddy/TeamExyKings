@@ -3,6 +3,47 @@
 All notable changes to King Player are recorded here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [3.18.0] — 2027-01-02
+
+**versionCode 93 · versionName 3.18.0 · wear versionCode 1093**
+
+### Added
+
+- **Start and End boxes beside the ringtone range slider.** A slider is
+  quick but not exact — on a three-minute track a pixel is worth about half
+  a second, so picking the bar a chorus starts on means landing near it
+  rather than on it. The boxes take `1:10` and also a bare `65`, because a
+  number keypad does not always offer a colon.
+
+  Each box holds its own text while it has focus rather than being redrawn
+  from the range on every keystroke. Reformatting as you type is what makes
+  a field impossible to edit: delete the `3` from `0:36` and a
+  value-driven field would put back `0:06` before the next key landed. A
+  half-typed `1:` is ignored until it becomes a time, and `1:5` is rejected
+  too — accepting it would jump the handle to 0:05 in the middle of typing
+  0:50.
+
+### Fixed
+
+- **"Volume" was drawn as "Volu / me" on a 360 dp phone.** Six chips sit in
+  that row, and with 14 dp of padding a side they asked for more width than
+  an S22 has. `Arrangement.SpaceEvenly` measures each child at the width it
+  asks for and spreads the *leftover* between them — so with no leftover
+  there is nothing to spread and the children get squeezed instead. The
+  384 dp S22 Ultra had the room, which is why it only ever showed on the
+  smaller phone.
+
+  Each chip now takes an equal sixth of the row through `weight(1f)`,
+  padding is 6 dp a side, and every label is capped at one line with an
+  ellipsis. Label length no longer enters into the arithmetic.
+
+- **Opening the volume slider pushed the play controls into the navigation
+  bar.** Now playing is one column with no scrolling; the volume row is
+  inserted above the transport controls, and the weighted spacers that are
+  meant to give way are already at nothing on a 360×780 dp screen before it
+  opens. The fixed gaps now shrink by 22% while the row is open, which is
+  about what the row and its padding cost.
+
 ## [3.17.9] — 2026-12-31
 
 **versionCode 92 · versionName 3.17.9 · wear versionCode 1092**
